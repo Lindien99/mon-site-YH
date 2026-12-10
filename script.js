@@ -30,7 +30,7 @@ paysData.forEach(p => {
 
     carte.innerHTML = `
         <div class="drapeau"><img src="https://flagcdn.com/w80/${p.iso}.png" alt="Drapeau ${p.nom}" width="80" height="53"></div>
-        <div class="nom-pays">${p.nom}</div>
+        <h2 class="nom-pays">${p.nom}</h2>
         <div style="margin-top:10px; font-size:0.8rem; color:#888;">Explorer le guide</div>
     `;
 
