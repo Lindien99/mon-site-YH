@@ -854,8 +854,8 @@ var TILES = [
     label: 'Couleurs',
     desc: 'Pays europ\u00e9ens color\u00e9s',
     emoji: '🌍',
-    url: 'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
-    opts: {attribution:'© CartoDB', subdomains:'abcd', maxZoom:20}
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    opts: {attribution:'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors', maxNativeZoom:16, maxZoom:20}
   },
   {
     id: 'standard',
@@ -963,8 +963,8 @@ var COUNTRY_INFO={'Germany':{cap:'Berlin',pop:'84 M hab.',popCap:'3,7 M hab.'},'
         }
       });
       var labelTile = L.tileLayer(
-        'https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',
-        {attribution:'© CartoDB', subdomains:'abcd', maxZoom:20, pane:'overlayPane'}
+        'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        {attribution:'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors', maxNativeZoom:16, maxZoom:20, pane:'overlayPane'}
       );
       politicalLayer._labelLayer = labelTile;
       _politicalPending = false;

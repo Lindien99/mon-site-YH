@@ -346,7 +346,7 @@ L.control.zoom({position:'topright'}).addTo(map);
 // Force le recalcul de la taille après rendu complet (corrige bug Android)
 setTimeout(function(){ map.invalidateSize(true); }, 300);
 window.addEventListener('resize', function(){ map.invalidateSize(); });
-var currentTile=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB',subdomains:'abcd',maxZoom:20}).addTo(map);
+var currentTile=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors',maxNativeZoom:16,maxZoom:20}).addTo(map);
 buildPoliticalLayer(function(){if(politicalLayer){politicalLayer.addTo(map);if(politicalLayer._labelLayer)politicalLayer._labelLayer.addTo(map);}});
 
 function mkIcon(svg){return L.divIcon({className:'',html:svg,iconSize:[36,36],iconAnchor:[18,36],popupAnchor:[0,-38]});}
@@ -683,7 +683,7 @@ fc.addTo(map);
 
 // MAP STYLE CONTROL — 5 tuiles
 var TILES=[
-  {id:'political', label:'COULEURS', desc:'Pays européens colorés',    emoji:'🌍', url:'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', opts:{attribution:'© CartoDB',subdomains:'abcd',maxZoom:20}},
+  {id:'political', label:'COULEURS', desc:'Pays européens colorés',    emoji:'🌍', url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', opts:{attribution:'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors',maxNativeZoom:16,maxZoom:20}},
   {id:'standard',  label:'Standard',  desc:'OpenStreetMap classique',   emoji:'🗺️', url:'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', opts:{attribution:'© OpenStreetMap',subdomains:'abc',maxZoom:20}},
   {id:'topo',      label:'Relief',    desc:'Carte topographique',       emoji:'🏔️', url:'https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', opts:{attribution:'© OpenTopoMap',maxZoom:17}},
   {id:'watercolor',label:'Aquarelle', desc:'Style peinture artistique', emoji:'🎨', url:'https://watercolormaps.collection.cooperhewitt.org/tile/watercolor/{z}/{x}/{y}.jpg', opts:{attribution:'© Stamen / Cooper Hewitt',maxZoom:18}},
@@ -726,7 +726,7 @@ var COUNTRY_INFO={'Germany':{cap:'Berlin',pop:'84 M hab.',popCap:'3,7 M hab.'},'
           layer.on('mouseout',function(e){politicalLayer.resetStyle(e.target);});
         }
       });
-      var lt=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',{attribution:'© CartoDB',subdomains:'abcd',maxZoom:20,pane:'overlayPane'});
+      var lt=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',{attribution:'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors',maxNativeZoom:16,maxZoom:20,pane:'overlayPane'});
       politicalLayer._labelLayer=lt;
       _politicalPending=false;
       if(callback)callback();

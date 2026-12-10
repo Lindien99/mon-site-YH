@@ -838,8 +838,8 @@ var currentTile = null;
 
 var TILES = [
   {id:'political', label:'COULEURS', desc:'Pays européens colorés', emoji:'🌍',
-    url:'https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png',
-    opts:{attribution:'© CartoDB',subdomains:'abcd',maxZoom:20}},
+    url:'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}',
+    opts:{attribution:'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors',maxNativeZoom:16,maxZoom:20}},
   {id:'standard', label:'Standard', desc:'OpenStreetMap classique', emoji:'🗺️',
     url:'https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png',
     opts:{attribution:'© OpenStreetMap',subdomains:'abc',maxZoom:20}, active:true},
@@ -916,10 +916,10 @@ var COUNTRY_INFO={'Germany':{cap:'Berlin',pop:'84 M hab.',popCap:'3,7 M hab.'},'
           layer.on('mouseout',function(e){politicalLayer.resetStyle(e.target);});
         }
       });
-      var labelTile=L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png',
-        {attribution:'© CartoDB',subdomains:'abcd',maxZoom:20,pane:'overlayPane'});
+      var labelTile=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}',
+        {attribution:'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors',maxNativeZoom:16,maxZoom:20,pane:'overlayPane'});
       politicalLayer._labelLayer=labelTile;
-      if(currentTile&&currentTile._url&&currentTile._url.indexOf('light_nolabels')!==-1){
+      if(currentTile&&currentTile._url&&currentTile._url.indexOf('World_Light_Gray_Base')!==-1){
         politicalLayer.addTo(map);
         labelTile.addTo(map);
       }
