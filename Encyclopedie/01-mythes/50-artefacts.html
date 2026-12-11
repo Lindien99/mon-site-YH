@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 artefacts légendaires du monde entier : reliques perdues, armes mythiques, objets de pouvoir et trésors de légende.">
+    <title>50 artefacts légendaires — Mythes, Légendes &amp; Mystères — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour aux mythes et légendes</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 artefacts légendaires</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Reliques perdues et trésors de légende</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les artefacts par catégorie">
+            <button class="filtre" type="button" data-filtre="Tous" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="Reliques sacrées" aria-pressed="false">Reliques sacrées</button>
+            <button class="filtre" type="button" data-filtre="Armes légendaires" aria-pressed="false">Armes légendaires</button>
+            <button class="filtre" type="button" data-filtre="Objets de pouvoir" aria-pressed="false">Objets de pouvoir</button>
+            <button class="filtre" type="button" data-filtre="Trésors perdus" aria-pressed="false">Trésors perdus</button>
+            <button class="filtre" type="button" data-filtre="Mystères retrouvés" aria-pressed="false">Mystères retrouvés</button>
+        </div>
+
+        <main class="grille" id="grille" aria-label="Artefacts légendaires"></main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        // Nom | Icône | Origine | Catégorie | Description
+        const artefacts = [
+            ['Le Saint Graal', '🏆', 'Légendes arthuriennes', 'Reliques sacrées', 'Coupe de la Cène qui aurait recueilli le sang du Christ, quête suprême des chevaliers.'],
+            ['L’Arche d’alliance', '📜', 'Israël antique', 'Reliques sacrées', 'Coffre sacré contenant les Tables de la Loi, disparu depuis la chute de Jérusalem.'],
+            ['La Sainte Lance', '🗡️', 'Jérusalem', 'Reliques sacrées', 'Lance qui aurait percé le flanc du Christ sur la croix.'],
+            ['La Couronne d’épines', '👑', 'Jérusalem', 'Reliques sacrées', 'Couronne posée sur la tête du Christ, conservée à Notre-Dame de Paris.'],
+            ['Le Linceul de Turin', '🕊️', 'Turin, Italie', 'Reliques sacrées', 'Linge portant l’image d’un homme crucifié, authenticité débattue depuis des siècles.'],
+            ['Les Tables de la Loi', '🪨', 'Mont Sinaï', 'Reliques sacrées', 'Tables de pierre des Dix Commandements remises à Moïse.'],
+            ['Le bâton de Moïse', '🦯', 'Égypte et Sinaï', 'Reliques sacrées', 'Bâton des miracles : serpent, plaies d’Égypte et mer Rouge ouverte.'],
+            ['La dent de Bouddha', '🦷', 'Sri Lanka', 'Reliques sacrées', 'Relique dentaire du Bouddha, trésor sacré du temple de Kandy.'],
+            ['Le miroir Yata', '🪞', 'Japon', 'Reliques sacrées', 'Miroir sacré du shinto, l’un des trois trésors impériaux du Japon.'],
+            ['Le joyau Yasakani', '📿', 'Japon', 'Reliques sacrées', 'Collier de perles courbes, trésor impérial symbole de bienveillance.'],
+            ['Excalibur', '⚔️', 'Bretagne arthurienne', 'Armes légendaires', 'Épée du roi Arthur offerte par la Dame du Lac, symbole de souveraineté.'],
+            ['Durandal', '🗡️', 'France', 'Armes légendaires', 'Épée indestructible de Roland, contenant des reliques dans son pommeau.'],
+            ['Joyeuse', '👑', 'France', 'Armes légendaires', 'Épée de Charlemagne, conservée parmi les regalia des rois de France.'],
+            ['Gram', '🐉', 'Mythologie nordique', 'Armes légendaires', 'Épée de Sigurd, capable de fendre une enclume et de tuer le dragon Fafnir.'],
+            ['Gungnir', '🎯', 'Mythologie nordique', 'Armes légendaires', 'Lance d’Odin qui ne manque jamais sa cible.'],
+            ['Mjöllnir', '🔨', 'Mythologie nordique', 'Armes légendaires', 'Marteau de Thor qui revient toujours dans sa main après avoir été lancé.'],
+            ['Caladbolg', '🌈', 'Irlande', 'Armes légendaires', 'Épée de Fergus mac Róich, dont le coup pouvait trancher le sommet des collines.'],
+            ['Gáe Bulg', '🌊', 'Irlande', 'Armes légendaires', 'Lance de Cú Chulainn aux blessures impossibles à guérir.'],
+            ['Zulfiqar', '☪️', 'Arabie', 'Armes légendaires', 'Épée à double pointe associée au prophète Mahomet et à Ali.'],
+            ['Kusanagi', '🌾', 'Japon', 'Armes légendaires', 'Épée sacrée du shinto, troisième trésor impérial du Japon.'],
+            ['La Toison d’or', '🐏', 'Grèce antique', 'Objets de pouvoir', 'Toison du bélier volant, conquise par Jason et les Argonautes.'],
+            ['Les pommes d’or des Hespérides', '🍎', 'Grèce antique', 'Objets de pouvoir', 'Fruits d’immortalité gardés par le dragon Ladon, volés par Héraclès.'],
+            ['La corne d’abondance', '🌽', 'Grèce et Rome', 'Objets de pouvoir', 'Corne qui déverse sans fin fruits, fleurs et richesses.'],
+            ['La lampe d’Aladin', '🪔', 'Contes des Mille et Une Nuits', 'Objets de pouvoir', 'Lampe contenant un djinn capable d’exaucer les vœux de son maître.'],
+            ['Le tapis volant', '🧞', 'Orient', 'Objets de pouvoir', 'Tapis magique qui transporte son passager dans les airs, d’un pays à l’autre.'],
+            ['Les bottes de sept lieues', '👢', 'Contes européens', 'Objets de pouvoir', 'Bottes qui font franchir sept lieues à chaque pas.'],
+            ['Le Tarnhelm', '🪖', 'Allemagne', 'Objets de pouvoir', 'Casque magique qui rend invisible et permet de changer d’apparence.'],
+            ['L’anneau d’Andvari', '💍', 'Mythologie nordique', 'Objets de pouvoir', 'Anneau maudit qui produit de l’or et attire le malheur sur ses possesseurs.'],
+            ['Le chaudron du Dagda', '🍲', 'Irlande', 'Objets de pouvoir', 'Chaudron d’abondance qui ne laisse jamais une compagnie repartir affamée.'],
+            ['La harpe du Dagda', '🎵', 'Irlande', 'Objets de pouvoir', 'Harpe magique qui commande les saisons et endort les ennemis.'],
+            ['La pierre de destinée', '🪨', 'Irlande et Écosse', 'Objets de pouvoir', 'Pierre qui criait sous le roi légitime, couronnant les rois d’Irlande puis d’Écosse.'],
+            ['La Table ronde', '⭕', 'Bretagne arthurienne', 'Objets de pouvoir', 'Table des chevaliers d’Arthur, où nul ne préside et tous sont égaux.'],
+            ['La pierre philosophale', '🔴', 'Alchimie européenne', 'Objets de pouvoir', 'Substance mythique qui transmute le plomb en or et donne l’élixir de longue vie.'],
+            ['La fontaine de Jouvence', '⛲', 'Floride légendaire', 'Objets de pouvoir', 'Source dont l’eau rendrait la jeunesse à qui s’y baigne.'],
+            ['Les pêches d’immortalité', '🍑', 'Chine', 'Objets de pouvoir', 'Fruits du jardin de Xiwangmu, reine-mère de l’Ouest, qui donnent la vie éternelle.'],
+            ['Le trésor des Nibelungen', '💰', 'Allemagne', 'Trésors perdus', 'Or immense jeté dans le Rhin par Hagen, jamais retrouvé.'],
+            ['La Chambre d’ambre', '🟠', 'Russie', 'Trésors perdus', 'Salle entière d’ambre offerte à Pierre le Grand, disparue pendant la Seconde Guerre mondiale.'],
+            ['La bibliothèque d’Alexandrie', '📚', 'Égypte', 'Trésors perdus', 'Plus grande bibliothèque du monde antique, dont les rouleaux ont disparu dans les incendies.'],
+            ['Le trésor de Priam', '👑', 'Troie', 'Trésors perdus', 'Or de Troie découvert par Schliemann, déplacé et longtemps caché après la guerre.'],
+            ['L’Eldorado', '🌟', 'Amérique du Sud', 'Trésors perdus', 'Cité d’or mythique cherchée par les conquistadors dans les jungles amazoniennes.'],
+            ['La coiffe de Moctezuma', '🪶', 'Mexique', 'Trésors perdus', 'Somptueuse coiffe de plumes de quetzal, aujourd’hui conservée à Vienne.'],
+            ['Le manuscrit de Voynich', '📖', 'Europe médiévale', 'Mystères retrouvés', 'Livre illustré dans une écriture inconnue, indéchiffré depuis des siècles.'],
+            ['La carte de Piri Reis', '🗺️', 'Empire ottoman', 'Mystères retrouvés', 'Carte de 1513 montrant l’Amérique avec une précision qui intrigue encore.'],
+            ['Le disque de Phaistos', '🌀', 'Crète', 'Mystères retrouvés', 'Disque d’argile aux signes imprimés, écriture jamais déchiffrée.'],
+            ['La machine d’Anticythère', '⚙️', 'Grèce antique', 'Mystères retrouvés', 'Calculateur astronomique en bronze, ordinateur analogique vieux de 2 000 ans.'],
+            ['La pierre de Rosette', '🪨', 'Égypte', 'Mystères retrouvés', 'Stèle trilingue qui a permis à Champollion de déchiffrer les hiéroglyphes.'],
+            ['Le masque d’Agamemnon', '🎭', 'Mycènes', 'Mystères retrouvés', 'Masque funéraire en or découvert par Schliemann dans une tombe royale.'],
+            ['Le trésor de Sutton Hoo', '⛵', 'Angleterre', 'Mystères retrouvés', 'Trésor d’un roi anglo-saxon enterré dans un navire, découvert en 1939.'],
+            ['Les manuscrits de la mer Morte', '📜', 'Qumrân', 'Mystères retrouvés', 'Rouleaux bibliques anciens cachés dans des grottes, retrouvés en 1947.'],
+            ['Le trésor de Toutankhamon', '⚱️', 'Égypte', 'Mystères retrouvés', 'Tombe intacte du jeune pharaon découverte par Howard Carter en 1922.']
+        ];
+
+        const grille = document.getElementById('grille');
+
+        function ajouterTexte(parent, balise, contenu) {
+            const element = document.createElement(balise);
+            element.textContent = contenu;
+            parent.appendChild(element);
+            return element;
+        }
+
+        artefacts.forEach(([nom, icone, origine, categorie, description]) => {
+            const carte = document.createElement('article');
+            carte.className = 'carte';
+            carte.dataset.categorie = categorie;
+
+            ajouterTexte(carte, 'h2', `${icone} ${nom}`);
+
+            const details = document.createElement('p');
+            details.className = 'details';
+            const labelOrigine = ajouterTexte(details, 'strong', 'Origine :');
+            labelOrigine.after(` ${origine}`);
+            details.appendChild(document.createElement('br'));
+            ajouterTexte(details, 'strong', 'Catégorie :');
+            details.append(` ${categorie}`);
+            carte.appendChild(details);
+
+            ajouterTexte(carte, 'p', description);
+
+            const recherche = encodeURIComponent(`${nom} artefact légendaire`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} artefact légendaire (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+            grille.appendChild(carte);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'Tous' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
