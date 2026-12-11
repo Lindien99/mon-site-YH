@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 créatures mythologiques du monde entier, leurs origines et les récits qui les entourent.">
+    <title>50 créatures mythologiques — Mythes, Légendes &amp; Mystères — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour aux mythes et légendes</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 créatures mythologiques</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Ancrées dans l’imaginaire collectif</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les créatures par catégorie">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Toutes</button>
+            <button class="filtre" type="button" data-filtre="mediterranee" aria-pressed="false">Grèce et Méditerranée</button>
+            <button class="filtre" type="button" data-filtre="europe" aria-pressed="false">Europe</button>
+            <button class="filtre" type="button" data-filtre="asie" aria-pressed="false">Asie</button>
+            <button class="filtre" type="button" data-filtre="afrique" aria-pressed="false">Moyen-Orient et Afrique</button>
+            <button class="filtre" type="button" data-filtre="ameriques" aria-pressed="false">Amériques et Océanie</button>
+        </div>
+
+        <main class="grille" aria-label="Créatures mythologiques">
+            <article class="carte" data-categorie="europe"><h2>🐉 Dragon européen</h2><p class="details"><strong>Origine :</strong> Europe<br><strong>Catégorie :</strong> Europe</p><p>Reptile ailé cracheur de feu, gardien de trésors et adversaire des chevaliers.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🦄 Licorne</h2><p class="details"><strong>Origine :</strong> Europe<br><strong>Catégorie :</strong> Europe</p><p>Cheval blanc à corne unique, symbole de pureté et de guérison.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🔥 Phénix</h2><p class="details"><strong>Origine :</strong> Grèce et Égypte<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Oiseau fabuleux qui renaît de ses cendres après s’être consumé dans les flammes.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🦅 Griffon</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Créature à tête et ailes d’aigle, au corps de lion, gardienne de l’or.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🐎 Pégase</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Cheval ailé né du sang de Méduse, monture de héros et symbole d’inspiration.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🏹 Centaure</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Être mi-homme mi-cheval, partagé entre sagesse, nature sauvage et excès.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🐂 Minotaure</h2><p class="details"><strong>Origine :</strong> Crète<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Monstre à tête de taureau enfermé dans le Labyrinthe de Cnossos.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🐍 Méduse</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Gorgone aux cheveux de serpents dont le regard transforme en pierre.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🐙 Hydre de Lerne</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Serpent d’eau à plusieurs têtes qui repoussent lorsqu’on les coupe.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🐕 Cerbère</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Chien à trois têtes gardien des Enfers, empêchant les morts d’en sortir.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🦁 Sphinx</h2><p class="details"><strong>Origine :</strong> Égypte et Grèce<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Créature à corps de lion et tête humaine, célèbre pour ses énigmes.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🐐 Chimère</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Monstre composite mêlant lion, chèvre et serpent, capable de cracher du feu.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🧜‍♀️ Sirène</h2><p class="details"><strong>Origine :</strong> Méditerranée<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Créature au chant irrésistible qui attire les marins vers les récifs.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>🪶 Harpie</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Femme-oiseau ravisseuse, associée aux tempêtes et aux punitions divines.</p></article>
+            <article class="carte" data-categorie="mediterranee"><h2>👁️ Cyclope</h2><p class="details"><strong>Origine :</strong> Grèce antique<br><strong>Catégorie :</strong> Grèce et Méditerranée</p><p>Géant à un seul œil, forgeron ou berger redoutable comme Polyphème.</p></article>
+            <article class="carte" data-categorie="europe"><h2>👑 Basilic</h2><p class="details"><strong>Origine :</strong> Europe<br><strong>Catégorie :</strong> Europe</p><p>Roi des serpents dont le regard ou le souffle peut tuer.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🦑 Kraken</h2><p class="details"><strong>Origine :</strong> Norvège<br><strong>Catégorie :</strong> Europe</p><p>Monstre marin gigantesque capable d’engloutir les navires.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🍄 Korrigan</h2><p class="details"><strong>Origine :</strong> Bretagne<br><strong>Catégorie :</strong> Europe</p><p>Petit être des landes et des mégalithes, farceur, gardien de trésors cachés.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🌕 Loup-garou</h2><p class="details"><strong>Origine :</strong> Europe<br><strong>Catégorie :</strong> Europe</p><p>Humain transformé en loup, surtout les nuits de pleine lune.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🧛 Vampire</h2><p class="details"><strong>Origine :</strong> Europe de l’Est<br><strong>Catégorie :</strong> Europe</p><p>Mort-vivant nocturne qui se nourrit du sang des vivants.</p></article>
+            <article class="carte" data-categorie="europe"><h2>👻 Banshee</h2><p class="details"><strong>Origine :</strong> Irlande<br><strong>Catégorie :</strong> Europe</p><p>Esprit féminin dont le cri annonce une mort dans la famille.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🍀 Leprechaun</h2><p class="details"><strong>Origine :</strong> Irlande<br><strong>Catégorie :</strong> Europe</p><p>Petit cordonnier malicieux gardien d’un chaudron d’or au pied de l’arc-en-ciel.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🪨 Troll</h2><p class="details"><strong>Origine :</strong> Scandinavie<br><strong>Catégorie :</strong> Europe</p><p>Géant des montagnes et des forêts, que la lumière du soleil peut pétrifier.</p></article>
+            <article class="carte" data-categorie="europe"><h2>✨ Elfe</h2><p class="details"><strong>Origine :</strong> Europe du Nord<br><strong>Catégorie :</strong> Europe</p><p>Être gracieux et ancien, lié à la nature, à la lumière et à la magie.</p></article>
+            <article class="carte" data-categorie="europe"><h2>⛏️ Nain</h2><p class="details"><strong>Origine :</strong> Europe du Nord<br><strong>Catégorie :</strong> Europe</p><p>Forgeron souterrain habile, gardien de mines et de trésors.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🌊 Jörmungandr</h2><p class="details"><strong>Origine :</strong> Mythologie nordique<br><strong>Catégorie :</strong> Europe</p><p>Serpent immense entourant le monde, adversaire de Thor lors du Ragnarök.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🐺 Fenrir</h2><p class="details"><strong>Origine :</strong> Mythologie nordique<br><strong>Catégorie :</strong> Europe</p><p>Loup colossal enchaîné par les dieux, destiné à se libérer à la fin du monde.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🐴 Sleipnir</h2><p class="details"><strong>Origine :</strong> Mythologie nordique<br><strong>Catégorie :</strong> Europe</p><p>Cheval à huit jambes d’Odin, capable de voyager entre les mondes.</p></article>
+            <article class="carte" data-categorie="europe"><h2>⚔️ Valkyrie</h2><p class="details"><strong>Origine :</strong> Mythologie nordique<br><strong>Catégorie :</strong> Europe</p><p>Guerrière céleste qui choisit les héros morts au combat pour le Valhalla.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🦊 Kitsune</h2><p class="details"><strong>Origine :</strong> Japon<br><strong>Catégorie :</strong> Asie</p><p>Renard-esprit intelligent, capable de prendre forme humaine et de créer des illusions.</p></article>
+            <article class="carte" data-categorie="asie"><h2>👺 Tengu</h2><p class="details"><strong>Origine :</strong> Japon<br><strong>Catégorie :</strong> Asie</p><p>Esprit des montagnes au long nez, maître des arts martiaux et des vents.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🐢 Kappa</h2><p class="details"><strong>Origine :</strong> Japon<br><strong>Catégorie :</strong> Asie</p><p>Créature des rivières à carapace de tortue, polie mais dangereuse pour les baigneurs.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🐲 Ryū</h2><p class="details"><strong>Origine :</strong> Japon<br><strong>Catégorie :</strong> Asie</p><p>Dragon des eaux et des pluies, bienveillant et porteur de prospérité.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🦌 Qilin</h2><p class="details"><strong>Origine :</strong> Chine<br><strong>Catégorie :</strong> Asie</p><p>Animal auspicieux à corne, signe de paix, de sagesse et de bon gouvernement.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🦚 Fenghuang</h2><p class="details"><strong>Origine :</strong> Chine<br><strong>Catégorie :</strong> Asie</p><p>Oiseau royal multicolore, symbole d’harmonie, de grâce et de vertu.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🦁 Pixiu</h2><p class="details"><strong>Origine :</strong> Chine<br><strong>Catégorie :</strong> Asie</p><p>Bête gardienne qui attire la richesse et protège contre les mauvais esprits.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🦅 Garuda</h2><p class="details"><strong>Origine :</strong> Inde et Asie du Sud-Est<br><strong>Catégorie :</strong> Asie</p><p>Homme-oiseau immense, monture de Vishnou et ennemi des serpents.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🐍 Nāga</h2><p class="details"><strong>Origine :</strong> Inde et Asie du Sud-Est<br><strong>Catégorie :</strong> Asie</p><p>Serpent divin des eaux, gardien de trésors et de lieux sacrés.</p></article>
+            <article class="carte" data-categorie="asie"><h2>🏔️ Yéti</h2><p class="details"><strong>Origine :</strong> Himalaya<br><strong>Catégorie :</strong> Asie</p><p>Homme des neiges mystérieux des hautes montagnes, entre légende et cryptozoologie.</p></article>
+            <article class="carte" data-categorie="afrique"><h2>🧞 Djinn</h2><p class="details"><strong>Origine :</strong> Moyen-Orient<br><strong>Catégorie :</strong> Moyen-Orient et Afrique</p><p>Esprit de feu libre et imprévisible, capable du meilleur comme du pire.</p></article>
+            <article class="carte" data-categorie="afrique"><h2>🪽 Simurgh</h2><p class="details"><strong>Origine :</strong> Perse<br><strong>Catégorie :</strong> Moyen-Orient et Afrique</p><p>Oiseau immense et sage, protecteur des héros et gardien de l’arbre de vie.</p></article>
+            <article class="carte" data-categorie="afrique"><h2>🐋 Léviathan</h2><p class="details"><strong>Origine :</strong> Proche-Orient ancien<br><strong>Catégorie :</strong> Moyen-Orient et Afrique</p><p>Monstre marin primordial incarnant le chaos des eaux.</p></article>
+            <article class="carte" data-categorie="afrique"><h2>🕷️ Anansi</h2><p class="details"><strong>Origine :</strong> Afrique de l’Ouest<br><strong>Catégorie :</strong> Moyen-Orient et Afrique</p><p>Araignée conteuse et rusée, héros de récits transmis jusqu’aux Caraïbes.</p></article>
+            <article class="carte" data-categorie="afrique"><h2>💧 Mami Wata</h2><p class="details"><strong>Origine :</strong> Afrique<br><strong>Catégorie :</strong> Moyen-Orient et Afrique</p><p>Esprit des eaux, séduisant et dangereux, lié à la richesse et à la guérison.</p></article>
+            <article class="carte" data-categorie="ameriques"><h2>🩸 Chupacabra</h2><p class="details"><strong>Origine :</strong> Amérique latine<br><strong>Catégorie :</strong> Amériques et Océanie</p><p>Créature nocturne accusée de vider le sang des animaux d’élevage.</p></article>
+            <article class="carte" data-categorie="ameriques"><h2>🪶 Quetzalcóatl</h2><p class="details"><strong>Origine :</strong> Mésoamérique<br><strong>Catégorie :</strong> Amériques et Océanie</p><p>Serpent à plumes, dieu du vent, de la sagesse et du calendrier.</p></article>
+            <article class="carte" data-categorie="ameriques"><h2>❄️ Wendigo</h2><p class="details"><strong>Origine :</strong> Amérique du Nord<br><strong>Catégorie :</strong> Amériques et Océanie</p><p>Esprit de l’hiver et de la faim insatiable dans les traditions algonquiennes.</p></article>
+            <article class="carte" data-categorie="ameriques"><h2>⛈️ Oiseau-tonnerre</h2><p class="details"><strong>Origine :</strong> Amérique du Nord<br><strong>Catégorie :</strong> Amériques et Océanie</p><p>Oiseau géant dont les ailes produisent le tonnerre et les yeux les éclairs.</p></article>
+            <article class="carte" data-categorie="ameriques"><h2>🌿 Bunyip</h2><p class="details"><strong>Origine :</strong> Australie<br><strong>Catégorie :</strong> Amériques et Océanie</p><p>Créature des marais et des rivières dans les traditions aborigènes.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🦕 Monstre du Loch Ness</h2><p class="details"><strong>Origine :</strong> Écosse<br><strong>Catégorie :</strong> Europe</p><p>Long cou mystérieux aperçu dans les eaux sombres du Loch Ness depuis des siècles.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
