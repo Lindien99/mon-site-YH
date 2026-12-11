@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 sites archéologiques énigmatiques du monde entier : des pierres qui gardent leurs secrets, de Stonehenge à Göbekli Tepe.">
+    <title>50 sites archéologiques énigmatiques — Mythes, Légendes &amp; Mystères — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour aux mythes et légendes</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 sites archéologiques énigmatiques</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Des pierres qui gardent leurs secrets</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les sites par catégorie">
+            <button class="filtre" type="button" data-filtre="Tous" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="Europe" aria-pressed="false">Europe</button>
+            <button class="filtre" type="button" data-filtre="Proche-Orient et Égypte" aria-pressed="false">Proche-Orient et Égypte</button>
+            <button class="filtre" type="button" data-filtre="Asie" aria-pressed="false">Asie</button>
+            <button class="filtre" type="button" data-filtre="Amériques" aria-pressed="false">Amériques</button>
+            <button class="filtre" type="button" data-filtre="Afrique et Océanie" aria-pressed="false">Afrique et Océanie</button>
+        </div>
+
+        <main class="grille" id="grille" aria-label="Sites archéologiques énigmatiques"></main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        // Nom | Icône | Origine | Catégorie | Description
+        const sites = [
+            ['Stonehenge', '🪨', 'Angleterre', 'Europe', 'Cercle de pierres géantes aligné sur les solstices, construit il y a 5 000 ans.'],
+            ['Les alignements de Carnac', '🗿', 'Bretagne, France', 'Europe', 'Plus de 3 000 menhirs alignés sur des kilomètres, fonction encore débattue.'],
+            ['Newgrange', '☀️', 'Irlande', 'Europe', 'Tombeau couloir vieux de 5 200 ans, illuminé par le soleil du solstice d’hiver.'],
+            ['L’hypogée de Ħal Saflieni', '🌀', 'Malte', 'Europe', 'Temple souterrain taillé dans la roche, avec une salle qui amplifie la voix.'],
+            ['Les pierres de Callanish', '🌙', 'Écosse', 'Europe', 'Cercle de pierres dressées lié aux cycles de la lune.'],
+            ['Skara Brae', '🏠', 'Orcades, Écosse', 'Europe', 'Village néolithique de pierre conservé sous le sable pendant 5 000 ans.'],
+            ['Les dolmens d’Antequera', '⛰️', 'Espagne', 'Europe', 'Chambres de pierres colossales orientées vers des montagnes sacrées.'],
+            ['Le cairn de Gavrinis', '🌊', 'Morbihan, France', 'Europe', 'Tombeau couvert de gravures mystérieuses, entouré par la mer.'],
+            ['Lepenski Vir', '🐟', 'Serbie', 'Europe', 'Village du Danube aux maisons trapézoïdales et sculptures d’hommes-poissons.'],
+            ['Su Nuraxi', '🏰', 'Sardaigne, Italie', 'Europe', 'Forteresse de pierre de l’âge du bronze, labyrinthe de tours et de couloirs.'],
+            ['Göbekli Tepe', '🦂', 'Turquie', 'Proche-Orient et Égypte', 'Temples de piliers sculptés vieux de 11 500 ans, avant l’agriculture.'],
+            ['Karahan Tepe', '🗿', 'Turquie', 'Proche-Orient et Égypte', 'Site frère de Göbekli Tepe, avec des statues humaines énigmatiques.'],
+            ['Çatalhöyük', '🏘️', 'Turquie', 'Proche-Orient et Égypte', 'Ville néolithique sans rues, où l’on entrait dans les maisons par les toits.'],
+            ['Derinkuyu', '🕳️', 'Cappadoce, Turquie', 'Proche-Orient et Égypte', 'Ville souterraine de 18 niveaux pouvant abriter 20 000 personnes.'],
+            ['Pétra', '🏜️', 'Jordanie', 'Proche-Orient et Égypte', 'Cité nabatéenne taillée dans la roche rose, cachée dans un canyon.'],
+            ['Baalbek', '🏛️', 'Liban', 'Proche-Orient et Égypte', 'Temple romain sur des blocs de pierre de 800 tonnes, les plus lourds du monde antique.'],
+            ['La Grande Pyramide de Khéops', '🔺', 'Gizeh, Égypte', 'Proche-Orient et Égypte', 'Dernière merveille du monde antique encore debout, précision d’alignement stupéfiante.'],
+            ['Le Sphinx de Gizeh', '🦁', 'Égypte', 'Proche-Orient et Égypte', 'Lion à tête humaine taillé dans la roche, âge et fonction toujours débattus.'],
+            ['Saqqarah', '🪜', 'Égypte', 'Proche-Orient et Égypte', 'Pyramide à degrés d’Imhotep, première grande construction de pierre de l’histoire.'],
+            ['Le temple d’Abydos', '🌸', 'Égypte', 'Proche-Orient et Égypte', 'Temple aux hiéroglyphes mystérieux que certains lisent comme des machines modernes.'],
+            ['Angkor Vat', '🛕', 'Cambodge', 'Asie', 'Plus grand monument religieux du monde, cité-temple khmère dans la jungle.'],
+            ['Borobudur', '☸️', 'Java, Indonésie', 'Asie', 'Pyramide bouddhiste en terrasses, mandala de pierre de 2 600 reliefs.'],
+            ['Bagan', '🌅', 'Myanmar', 'Asie', 'Plaine de 2 000 temples bouddhistes construits en deux siècles.'],
+            ['Mohenjo-daro', '🧱', 'Pakistan', 'Asie', 'Ville de l’Indus aux rues en grille et égouts, abandonnée sans explication claire.'],
+            ['Les grottes de Longyou', '🕳️', 'Chine', 'Asie', 'Vingt-quatre grottes artificielles immenses, creusées sans laisser de trace dans les textes.'],
+            ['Sanxingdui', '🎭', 'Sichuan, Chine', 'Asie', 'Masques de bronze aux yeux protubérants d’une civilisation inconnue.'],
+            ['L’armée de terre cuite', '🗿', 'Xi’an, Chine', 'Asie', '8 000 soldats de terre cuite grandeur nature gardant le tombeau du premier empereur.'],
+            ['Yonaguni', '🌊', 'Japon', 'Asie', 'Structure sous-marine en terrasses : nature ou cité engloutie, le débat continue.'],
+            ['Sigiriya', '🦁', 'Sri Lanka', 'Asie', 'Palais-forteresse au sommet d’un rocher géant, avec jardins hydrauliques.'],
+            ['Le temple de Kailasa', '🐘', 'Ellora, Inde', 'Asie', 'Temple entier taillé de haut en bas dans une seule montagne de basalte.'],
+            ['Machu Picchu', '⛰️', 'Pérou', 'Amériques', 'Cité inca perchée dans les Andes, fonction exacte encore discutée.'],
+            ['Les lignes de Nazca', '🐒', 'Pérou', 'Amériques', 'Géoglyphes géants dans le désert, visibles seulement du ciel.'],
+            ['Tiwanaku', '☀️', 'Bolivie', 'Amériques', 'Cité des hauts plateaux aux pierres parfaitement ajustées, près du lac Titicaca.'],
+            ['Puma Punku', '🧩', 'Bolivie', 'Amériques', 'Blocs de pierre taillés comme des pièces de puzzle, précision inexpliquée.'],
+            ['Chichén Itzá', '🐍', 'Yucatán, Mexique', 'Amériques', 'Pyramide maya où le serpent d’ombre descend aux équinoxes.'],
+            ['Palenque', '🌿', 'Chiapas, Mexique', 'Amériques', 'Cité maya de la jungle, tombeau du roi Pakal sous le Temple des Inscriptions.'],
+            ['Teotihuacan', '🌞', 'Mexique', 'Amériques', 'Métropole aux pyramides du Soleil et de la Lune, bâtisseurs inconnus.'],
+            ['Cahokia', '🌽', 'Illinois, États-Unis', 'Amériques', 'Plus grande ville précolombienne au nord du Mexique, abandonnée vers 1350.'],
+            ['Mesa Verde', '🏜️', 'Colorado, États-Unis', 'Amériques', 'Villages de pierre accrochés sous les falaises, abandonnés par les Ancestral Pueblo.'],
+            ['Le Serpent Mound', '🐍', 'Ohio, États-Unis', 'Amériques', 'Tertre en forme de serpent de 400 mètres, aligné sur les solstices.'],
+            ['Le Grand Zimbabwe', '🦅', 'Zimbabwe', 'Afrique et Océanie', 'Murailles de pierre sans mortier d’un royaume africain médiéval.'],
+            ['Les églises de Lalibela', '⛪', 'Éthiopie', 'Afrique et Océanie', 'Onze églises taillées dans le roc, reliées par des tunnels.'],
+            ['Les obélisques d’Axoum', '🗼', 'Éthiopie', 'Afrique et Océanie', 'Stèles géantes sculptées comme des immeubles, tombeaux de rois antiques.'],
+            ['Les pyramides de Méroé', '🔺', 'Soudan', 'Afrique et Océanie', 'Pyramides nubiennes plus nombreuses qu’en Égypte, tombes des pharaons noirs.'],
+            ['Le Tassili n’Ajjer', '🎨', 'Algérie', 'Afrique et Océanie', '15 000 peintures rupestres dans le Sahara, quand il était verdoyant.'],
+            ['Les moaï de l’île de Pâques', '🗿', 'Rapa Nui', 'Afrique et Océanie', 'Statues géantes aux yeux de corail, transportées sans roues ni animaux de trait.'],
+            ['Nan Madol', '🌊', 'Micronésie', 'Afrique et Océanie', 'Cité de pierre bâtie sur des îlots artificiels dans un lagon du Pacifique.'],
+            ['Les monnaies de pierre de Yap', '🪙', 'Micronésie', 'Afrique et Océanie', 'Disques de pierre géants servant de monnaie, valeur fondée sur leur histoire.'],
+            ['Les cercles de pierre de Sénégambie', '⭕', 'Sénégal et Gambie', 'Afrique et Océanie', 'Plus de 1 000 cercles de pierres dressées, nécropoles mystérieuses.'],
+            ['Les tombes de Mapungubwe', '🦏', 'Afrique du Sud', 'Afrique et Océanie', 'Royaume de l’or du XIe siècle, rhinocéros d’or et commerce jusqu’en Chine.']
+        ];
+
+        const grille = document.getElementById('grille');
+
+        function ajouterTexte(parent, balise, contenu) {
+            const element = document.createElement(balise);
+            element.textContent = contenu;
+            parent.appendChild(element);
+            return element;
+        }
+
+        sites.forEach(([nom, icone, origine, categorie, description]) => {
+            const carte = document.createElement('article');
+            carte.className = 'carte';
+            carte.dataset.categorie = categorie;
+
+            ajouterTexte(carte, 'h2', `${icone} ${nom}`);
+
+            const details = document.createElement('p');
+            details.className = 'details';
+            const labelOrigine = ajouterTexte(details, 'strong', 'Origine :');
+            labelOrigine.after(` ${origine}`);
+            details.appendChild(document.createElement('br'));
+            ajouterTexte(details, 'strong', 'Catégorie :');
+            details.append(` ${categorie}`);
+            carte.appendChild(details);
+
+            ajouterTexte(carte, 'p', description);
+
+            const recherche = encodeURIComponent(`${nom} site archéologique`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} site archéologique (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+            grille.appendChild(carte);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'Tous' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
