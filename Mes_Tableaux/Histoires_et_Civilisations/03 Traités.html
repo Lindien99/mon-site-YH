@@ -222,9 +222,51 @@
     outline: 3px solid var(--gold);
     outline-offset: 3px;
   }
+  [data-theme="dark"] {
+    --sepia-dark:  #f2e1bd;
+    --sepia-mid:   #d7bc92;
+    --sepia-light: #b99869;
+    --parch-bg:    #171009;
+    --parch-card:  #261b12;
+    --ink:         #f2e4cc;
+    --gold:        #d9ad54;
+    --gold-light:  #f3d48b;
+    --red-accent:  #efa782;
+    --shadow:      rgba(0,0,0,0.5);
+  }
+
+  .theme-toggle {
+    display: block;
+    margin: 0 auto 1.2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.1rem;
+    border: 1.5px solid var(--gold);
+    background: var(--parch-card);
+    color: var(--sepia-dark);
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .theme-toggle:hover { background: #2c1a0e; color: var(--gold-light); }
+
+  [data-theme="dark"] thead tr { background: #1a110b; }
+  [data-theme="dark"] tbody tr { border-bottom-color: #59442e; }
+  [data-theme="dark"] tbody tr:nth-child(even) { background: #302116; }
+  [data-theme="dark"] tbody tr:hover,
+  [data-theme="dark"] tbody tr:nth-child(even):hover { background: #49331f; }
+  [data-theme="dark"] .lieu-cell { color: #ead7ba; }
+  [data-theme="dark"] .effet-cell { color: #bdd9a2; }
+  [data-theme="dark"] a.g-parties:hover { color: #ffd0a6; border-bottom-color: #ffd0a6; }
+  [data-theme="dark"] .btn-back { background: #392819; }
+  [data-theme="dark"] .btn-back:hover { background: var(--gold); color: #1a110b; }
 </style>
 </head>
 <body>
+
+<button class="theme-toggle" id="themeToggle" type="button">🌙 Écran sombre</button>
 
 <a href="index.html" class="btn-back">← Retour à Histoires &amp; Civilisations</a>
 
@@ -274,6 +316,26 @@
 </footer>
 
 <script>
+const themeBtn = document.getElementById('themeToggle');
+function applyTheme(theme) {
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    themeBtn.textContent = '☀️ Écran clair';
+  } else {
+    document.documentElement.removeAttribute('data-theme');
+    themeBtn.textContent = '🌙 Écran sombre';
+  }
+}
+const savedTheme = localStorage.getItem('theme-50-traites') ||
+  (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+applyTheme(savedTheme);
+themeBtn.addEventListener('click', () => {
+  const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  localStorage.setItem('theme-50-traites', next);
+});
+
+
 const G = "https://www.google.com/search?q=";
 const q = s => encodeURIComponent(s);
 
