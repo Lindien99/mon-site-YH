@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez l'Encyclopédie des Inventions et des Réalisations Humaines : 10 sections consacrées aux savoirs, aux découvertes et aux créations humaines.">
+    <title>Encyclopédie des Inventions et des Réalisations Humaines — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle { cursor: pointer; }
+
+        .retour:hover, .theme-toggle:hover {
+            background: var(--carte);
+        }
+
+        .retour:focus-visible, .theme-toggle:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 205px;
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte h2 {
+            margin: 0 0 1rem;
+            font-size: 1.35rem;
+            line-height: 1.35;
+        }
+
+        .nombre {
+            margin: 0 0 1.5rem;
+            color: var(--secondaire);
+            font-size: 1.1rem;
+        }
+
+        .avenir {
+            margin: auto 0 0;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+            .carte { min-height: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="../index.html">← Retour à l’accueil</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>Encyclopédie des Inventions et des Réalisations Humaines</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">10 sections · 50 listes · 2 500 sujets à découvrir</p>
+        </header>
+
+        <main class="grille" aria-label="Sections de l’encyclopédie">
+            <article class="carte">
+                <h2>🔮 Mythes, Légendes &amp; Mystères</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>🎵 Voix, Sons &amp; Divertissements</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>📜 Langues, Écritures &amp; Communications</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>⚡ Événements, Crises &amp; Tournants</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>⚙️ Industrie, Transports &amp; Architecture</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>🌌 Univers, Cosmos &amp; Exploration spatiale</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>🛠️ Outils, Objets &amp; Innovations du Quotidien</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>💼 Économie, Travail &amp; Commerce</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>🕹️ Jeux, Loisirs &amp; Stratégies</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+            <article class="carte">
+                <h2>🗺️ Explorations intérieures &amp; Savoirs cachés</h2>
+                <p class="nombre">5 listes de 50</p>
+                <p class="avenir">À venir</p>
+            </article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+    </script>
+</body>
+</html>

@@ -93,7 +93,7 @@
         /* ── CARTES DE CHOIX ── */
         .choix-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 28px;
             animation: fadeUp 0.9s 0.35s ease both;
         }
@@ -210,9 +210,13 @@
         }
 
         /* ── RESPONSIVE ── */
+        @media (max-width: 900px) {
+            .choix-grid { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 640px) {
             .container { padding: 60px 22px; }
-            .choix-grid { grid-template-columns: 1fr; gap: 18px; }
+            .choix-grid { gap: 18px; }
             .choix-carte { min-height: 230px; padding: 44px 26px; }
         }
     </style>
@@ -240,6 +244,13 @@
                 <h2 class="carte-titre">Collections Thématiques</h2>
                 <p class="carte-desc">Empires, sciences, arts, gastronomie et bien plus</p>
                 <span class="carte-cta">Consulter</span>
+            </a>
+
+            <a href="Encyclopedie/index.html" class="choix-carte">
+                <div class="carte-num">III</div>
+                <h2 class="carte-titre">Encyclopédie des Inventions et des Réalisations Humaines</h2>
+                <p class="carte-desc">10 sections, 50 listes et 2 500 sujets à découvrir</p>
+                <span class="carte-cta">Découvrir</span>
             </a>
 
         </div>
