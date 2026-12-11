@@ -34,7 +34,6 @@
 
   body {
     background-color: var(--parch-bg);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
     font-family: 'EB Garamond', serif;
     color: var(--ink);
     min-height: 100vh;
@@ -120,11 +119,8 @@
     border-radius: 2px;
     transition: all 0.2s;
   }
-  .filter-btn:hover, .filter-btn.active {
-    background: var(--sepia-dark);
-    color: var(--gold-light);
-    border-color: var(--gold);
-  }
+  .filter-btn:hover { background:#24344a; color:#f5ead8; border-color:var(--gold); }
+  .filter-btn.active { background:var(--gold); color:#0d1b2a; border-color:var(--gold); font-weight:700; }
   body.dark-mode .filter-btn {
     background: #201a12;
     color: var(--sepia-mid);
