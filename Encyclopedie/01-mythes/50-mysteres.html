@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 grands mystères non résolus : disparitions, crimes, phénomènes inexpliqués, codes indéchiffrés et énigmes historiques.">
+    <title>50 grands mystères non résolus — Mythes, Légendes &amp; Mystères — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour aux mythes et légendes</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 grands mystères non résolus</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Énigmes historiques et phénomènes inexpliqués</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les mystères par catégorie">
+            <button class="filtre" type="button" data-filtre="Tous" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="Disparitions" aria-pressed="false">Disparitions</button>
+            <button class="filtre" type="button" data-filtre="Identités et crimes" aria-pressed="false">Identités et crimes</button>
+            <button class="filtre" type="button" data-filtre="Phénomènes" aria-pressed="false">Phénomènes</button>
+            <button class="filtre" type="button" data-filtre="Codes et textes" aria-pressed="false">Codes et textes</button>
+            <button class="filtre" type="button" data-filtre="Lieux et histoire" aria-pressed="false">Lieux et histoire</button>
+        </div>
+
+        <main class="grille" id="grille" aria-label="Grands mystères non résolus"></main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        // Nom | Icône | Origine | Catégorie | Description
+        const mysteres = [
+            ['Le vol MH370', '✈️', 'Malaisie, 2014', 'Disparitions', 'Un Boeing 777 et ses 239 occupants disparaissent des radars; seuls des débris ont été retrouvés.'],
+            ['Amelia Earhart', '🛩️', 'Pacifique, 1937', 'Disparitions', 'L’aviatrice disparaît pendant son tour du monde, sans épave retrouvée.'],
+            ['La colonie de Roanoke', '🏚️', 'Caroline du Nord, 1590', 'Disparitions', 'Les colons anglais disparaissent, ne laissant que le mot CROATOAN gravé sur un poteau.'],
+            ['La Mary Celeste', '⛵', 'Atlantique, 1872', 'Disparitions', 'Un navire retrouvé intact et à la dérive, sans aucun membre d’équipage.'],
+            ['Le col Dyatlov', '🏔️', 'Oural, 1959', 'Disparitions', 'Neuf randonneurs meurent dans la neige après avoir fui leur tente déchirée de l’intérieur.'],
+            ['Les enfants de Hamelin', '🎶', 'Allemagne, 1284', 'Disparitions', 'Un joueur de flûte aurait emmené 130 enfants qui ne sont jamais revenus.'],
+            ['Jimmy Hoffa', '🚗', 'États-Unis, 1975', 'Disparitions', 'Le chef syndical disparaît sans laisser de trace; son corps n’a jamais été retrouvé.'],
+            ['Lord Lucan', '🎩', 'Angleterre, 1974', 'Disparitions', 'L’aristocrate disparaît après le meurtre de la nounou de ses enfants.'],
+            ['Ambrose Bierce', '🌵', 'Mexique, 1913', 'Disparitions', 'L’écrivain américain disparaît pendant la révolution mexicaine.'],
+            ['La disparition d’Agatha Christie', '🔍', 'Angleterre, 1926', 'Disparitions', 'La reine du polar disparaît 11 jours, puis réapparaît sans expliquer son absence.'],
+            ['D. B. Cooper', '🪂', 'États-Unis, 1971', 'Identités et crimes', 'Un pirate de l’air saute en parachute avec 200 000 dollars et n’est jamais retrouvé.'],
+            ['L’homme de Somerton', '🏖️', 'Australie, 1948', 'Identités et crimes', 'Un inconnu mort sur une plage, avec un bout de papier « Tamám Shud » dans sa poche.'],
+            ['La femme d’Isdal', '🔥', 'Norvège, 1970', 'Identités et crimes', 'Une femme retrouvée brûlée dans une vallée, avec de fausses identités dans ses valises.'],
+            ['Jack l’Éventreur', '🌫️', 'Londres, 1888', 'Identités et crimes', 'Le tueur de Whitechapel n’a jamais été identifié avec certitude.'],
+            ['Le tueur du Zodiaque', '♊', 'Californie, 1969', 'Identités et crimes', 'Ses lettres codées aux journaux défient encore les enquêteurs.'],
+            ['L’homme au masque de fer', '🎭', 'France, XVIIe siècle', 'Identités et crimes', 'Prisonnier mystérieux de Louis XIV, mort à la Bastille sans que son identité soit révélée.'],
+            ['Kaspar Hauser', '🚪', 'Allemagne, 1828', 'Identités et crimes', 'Un adolescent apparaît à Nuremberg, disant avoir vécu enfermé dans une cellule sombre.'],
+            ['Anastasia Romanov', '👑', 'Russie, 1918', 'Identités et crimes', 'La rumeur de sa survie a duré un siècle, jusqu’aux analyses ADN.'],
+            ['Le comte de Saint-Germain', '✨', 'Europe, XVIIIe siècle', 'Identités et crimes', 'Aventurier qui prétendait avoir vécu des siècles et connaître le secret de l’immortalité.'],
+            ['Nicolas Flamel', '⚗️', 'Paris, XIVe siècle', 'Identités et crimes', 'Libraire devenu alchimiste légendaire, censé avoir découvert la pierre philosophale.'],
+            ['Le triangle des Bermudes', '🔺', 'Atlantique', 'Phénomènes', 'Zone où navires et avions auraient disparu dans des circonstances étranges.'],
+            ['Le signal Wow!', '📡', 'Ohio, 1977', 'Phénomènes', 'Un signal radio puissant venu de l’espace, jamais répété ni expliqué.'],
+            ['Les lumières de Hessdalen', '💡', 'Norvège', 'Phénomènes', 'Lumières mystérieuses qui apparaissent dans une vallée norvégienne depuis des décennies.'],
+            ['Les lumières de Phoenix', '🛸', 'Arizona, 1997', 'Phénomènes', 'Une formation lumineuse immense traverse le ciel devant des milliers de témoins.'],
+            ['La forêt de Rendlesham', '🌲', 'Angleterre, 1980', 'Phénomènes', 'Des militaires américains observent des lumières et un engin dans une forêt près de leur base.'],
+            ['Roswell', '👽', 'Nouveau-Mexique, 1947', 'Phénomènes', 'Débris d’un engin inconnu, ballon météo selon l’armée, soucoupe volante selon la légende.'],
+            ['Mothman', '🦋', 'Virginie-Occidentale, 1966', 'Phénomènes', 'Une créature ailée aux yeux rouges aperçue avant l’effondrement d’un pont.'],
+            ['Bigfoot', '🦶', 'Amérique du Nord', 'Phénomènes', 'Grand primate mystérieux des forêts, vu par des témoins mais jamais capturé.'],
+            ['Ogopogo', '🐍', 'Lac Okanagan, Canada', 'Phénomènes', 'Serpent lacustre légendaire aperçu depuis des siècles dans les eaux du lac.'],
+            ['Le Bloop', '🔊', 'Pacifique Sud, 1997', 'Phénomènes', 'Un son sous-marin ultra-puissant détecté par les hydrophones, longtemps inexpliqué.'],
+            ['Le codex Rohonc', '📖', 'Hongrie, XIXe siècle', 'Codes et textes', 'Manuscrit illustré dans une écriture inconnue, jamais déchiffré.'],
+            ['L’inscription de Shugborough', '🗿', 'Angleterre', 'Codes et textes', 'Dix lettres gravées sous un bas-relief, énigme vieille de 250 ans.'],
+            ['Kryptos', '🗽', 'Langley, États-Unis', 'Codes et textes', 'Sculpture codée de la CIA dont la quatrième partie résiste depuis 1990.'],
+            ['Cicada 3301', '🦗', 'Internet, 2012', 'Codes et textes', 'Chasse au trésor cryptographique mondiale dont les auteurs restent inconnus.'],
+            ['Le Livre de Soyga', '📕', 'Angleterre, XVIe siècle', 'Codes et textes', 'Traité de magie de John Dee, rempli de tables de lettres indéchiffrables.'],
+            ['Le code de Beale', '💰', 'Virginie, XIXe siècle', 'Codes et textes', 'Trois codes censés révéler l’emplacement d’un trésor d’or et d’argent.'],
+            ['La pierre runique de Kensington', '🪨', 'Minnesota, 1898', 'Codes et textes', 'Pierre runique qui prouverait la présence de Vikings en Amérique avant Colomb.'],
+            ['L’écriture de l’Indus', '🧱', 'Pakistan et Inde', 'Codes et textes', 'Écriture d’une civilisation entière, toujours indéchiffrée faute de texte bilingue.'],
+            ['Le rongorongo', '🗿', 'Île de Pâques', 'Codes et textes', 'Écriture des tablettes de Rapa Nui, dont plus personne ne connaît la lecture.'],
+            ['La tablette de Dispilio', '🌊', 'Grèce, 5200 av. J.-C.', 'Codes et textes', 'Tablette de bois gravée de signes, peut-être la plus ancienne écriture d’Europe.'],
+            ['L’Atlantide', '🌊', 'Platon, Grèce', 'Lieux et histoire', 'Cité insulaire avancée engloutie en un jour et une nuit selon Platon.'],
+            ['Le continent Mu', '🏝️', 'Pacifique', 'Lieux et histoire', 'Continent perdu qui aurait abrité une civilisation mère de l’humanité.'],
+            ['Shambhala', '🏔️', 'Himalaya', 'Lieux et histoire', 'Royaume caché de sagesse et de paix, cherché dans les montagnes d’Asie centrale.'],
+            ['Agartha', '🌍', 'Terre creuse', 'Lieux et histoire', 'Cité souterraine légendaire au centre de la Terre, gardienne d’un savoir ancien.'],
+            ['Paititi', '🌿', 'Amazonie', 'Lieux et histoire', 'Cité inca perdue pleine d’or, cherchée dans la jungle du Pérou et de la Bolivie.'],
+            ['La bibliothèque d’Ivan le Terrible', '📚', 'Moscou', 'Lieux et histoire', 'Collection de manuscrits byzantins cachée dans des souterrains, jamais retrouvée.'],
+            ['Le trésor des Templiers', '✝️', 'France, 1307', 'Lieux et histoire', 'Fortune de l’ordre du Temple disparue lors de l’arrestation des chevaliers.'],
+            ['Les Neuf Inconnus', '👥', 'Inde', 'Lieux et histoire', 'Société secrète fondée par l’empereur Ashoka pour garder les savoirs dangereux.'],
+            ['La mort de Mozart', '🎼', 'Vienne, 1791', 'Lieux et histoire', 'Mort à 35 ans et enterré dans une fosse commune, sa fin nourrit les légendes.'],
+            ['La mort d’Edgar Allan Poe', '🐦‍⬛', 'Baltimore, 1849', 'Lieux et histoire', 'Retrouvé délirant dans la rue, le maître du mystère meurt sans explication claire.']
+        ];
+
+        const grille = document.getElementById('grille');
+
+        function ajouterTexte(parent, balise, contenu) {
+            const element = document.createElement(balise);
+            element.textContent = contenu;
+            parent.appendChild(element);
+            return element;
+        }
+
+        mysteres.forEach(([nom, icone, origine, categorie, description]) => {
+            const carte = document.createElement('article');
+            carte.className = 'carte';
+            carte.dataset.categorie = categorie;
+
+            ajouterTexte(carte, 'h2', `${icone} ${nom}`);
+
+            const details = document.createElement('p');
+            details.className = 'details';
+            const labelOrigine = ajouterTexte(details, 'strong', 'Origine :');
+            labelOrigine.after(` ${origine}`);
+            details.appendChild(document.createElement('br'));
+            ajouterTexte(details, 'strong', 'Catégorie :');
+            details.append(` ${categorie}`);
+            carte.appendChild(details);
+
+            ajouterTexte(carte, 'p', description);
+
+            const recherche = encodeURIComponent(`${nom} mystère non résolu`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} mystère non résolu (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+            grille.appendChild(carte);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'Tous' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
