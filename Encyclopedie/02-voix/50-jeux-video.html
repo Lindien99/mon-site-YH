@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 jeux vidéo qui ont révolutionné l’industrie et l’art interactif, de Pong à la réalité virtuelle.">
+    <title>50 jeux vidéo — Voix, Sons &amp; Divertissements — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Voix, Sons &amp; Divertissements</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 jeux vidéo</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Qui ont révolutionné l’industrie et l’art interactif</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les jeux vidéo par genre">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="arcade" aria-pressed="false">Arcade &amp; Classiques</button>
+            <button class="filtre" type="button" data-filtre="aventure" aria-pressed="false">Aventure &amp; Rôle</button>
+            <button class="filtre" type="button" data-filtre="action" aria-pressed="false">Action</button>
+            <button class="filtre" type="button" data-filtre="strategie" aria-pressed="false">Stratégie &amp; Simulation</button>
+            <button class="filtre" type="button" data-filtre="modernes" aria-pressed="false">Modernes &amp; Art</button>
+        </div>
+
+        <main class="grille" aria-label="Jeux vidéo">
+            <article class="carte" data-categorie="arcade"><h2>🏓 Pong</h2><p class="details"><strong>Créateur :</strong> Atari<br><strong>Année :</strong> 1972<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Deux raquettes et un point blanc : le jeu qui a fait naître l’industrie du jeu vidéo.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>👾 Space Invaders</h2><p class="details"><strong>Créateur :</strong> Taito<br><strong>Année :</strong> 1978<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Les envahisseurs descendent en rangées; le Japon entre en pénurie de pièces de 100 yens.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>🟡 Pac-Man</h2><p class="details"><strong>Créateur :</strong> Namco<br><strong>Année :</strong> 1980<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Un rond jaune, quatre fantômes et des points à manger : la première mascotte mondiale du jeu vidéo.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>🦍 Donkey Kong</h2><p class="details"><strong>Créateur :</strong> Nintendo<br><strong>Année :</strong> 1981<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Un charpentier grimpe secourir sa belle; ce charpentier deviendra Mario.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>🧱 Tetris</h2><p class="details"><strong>Créateur :</strong> Alexeï Pajitnov<br><strong>Année :</strong> 1984<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Des blocs qui tombent, créés en URSS; le jeu le plus vendu de tous les temps, toutes versions confondues.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>🍄 Super Mario Bros.</h2><p class="details"><strong>Créateur :</strong> Nintendo<br><strong>Année :</strong> 1985<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Le plombier sauve la console de salon après le krach de 1983 et invente la plateforme moderne.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>🦔 Sonic the Hedgehog</h2><p class="details"><strong>Créateur :</strong> Sega<br><strong>Année :</strong> 1991<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Le hérisson bleu fonce plus vite que Mario et lance la guerre des consoles.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>🥊 Street Fighter II</h2><p class="details"><strong>Créateur :</strong> Capcom<br><strong>Année :</strong> 1991<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Hadouken! Le jeu de combat devient un sport d’arcade mondial.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>🐉 Mortal Kombat</h2><p class="details"><strong>Créateur :</strong> Midway<br><strong>Année :</strong> 1992<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>Ses « Fatalities » choquent les parents et mènent à la classification des jeux par âge.</p></article>
+            <article class="carte" data-categorie="arcade"><h2>💃 Dance Dance Revolution</h2><p class="details"><strong>Créateur :</strong> Konami<br><strong>Année :</strong> 1998<br><strong>Genre :</strong> Arcade &amp; Classiques</p><p>On danse sur des flèches au sol; l’arcade devient piste de danse et exercice physique.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>⌨️ Zork</h2><p class="details"><strong>Créateur :</strong> Infocom<br><strong>Année :</strong> 1980<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>Une aventure entièrement en texte, où l’imagination dessine les images.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>⚔️ Ultima IV</h2><p class="details"><strong>Créateur :</strong> Origin Systems<br><strong>Année :</strong> 1985<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>Pour la première fois, le héros doit devenir vertueux plutôt que tuer le grand méchant.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>🗡️ The Legend of Zelda</h2><p class="details"><strong>Créateur :</strong> Nintendo<br><strong>Année :</strong> 1986<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>Un monde ouvert à explorer librement, épée et bouclier en main, dès 1986.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>⚡ Pokémon Rouge et Bleu</h2><p class="details"><strong>Créateur :</strong> Game Freak<br><strong>Année :</strong> 1996<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>« Attrapez-les tous! » : 151 créatures à échanger entre amis, un phénomène planétaire.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>🌌 Final Fantasy VII</h2><p class="details"><strong>Créateur :</strong> Square<br><strong>Année :</strong> 1997<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>Cloud, Sephiroth et des cinématiques somptueuses font entrer le jeu de rôle japonais en Occident.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>🎲 Baldur’s Gate</h2><p class="details"><strong>Créateur :</strong> BioWare<br><strong>Année :</strong> 1998<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>Donjons et Dragons sur ordinateur, avec des compagnons qu’on n’oublie pas.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>🌍 World of Warcraft</h2><p class="details"><strong>Créateur :</strong> Blizzard<br><strong>Année :</strong> 2004<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>Des millions de joueurs vivent dans le même monde; le jeu en ligne devient une société.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>🐉 The Elder Scrolls V: Skyrim</h2><p class="details"><strong>Créateur :</strong> Bethesda<br><strong>Année :</strong> 2011<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>« Fus Ro Dah! » Un pays nordique immense où chacun écrit sa propre légende.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>🐺 The Witcher 3: Wild Hunt</h2><p class="details"><strong>Créateur :</strong> CD Projekt Red<br><strong>Année :</strong> 2015<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>Geralt le sorceleur dans un monde adulte où chaque choix a des conséquences.</p></article>
+            <article class="carte" data-categorie="aventure"><h2>🏹 The Legend of Zelda: Breath of the Wild</h2><p class="details"><strong>Créateur :</strong> Nintendo<br><strong>Année :</strong> 2017<br><strong>Genre :</strong> Aventure &amp; Rôle</p><p>Grimper partout, planer partout : la liberté totale redéfinit le monde ouvert.</p></article>
+            <article class="carte" data-categorie="action"><h2>🔫 Doom</h2><p class="details"><strong>Créateur :</strong> id Software<br><strong>Année :</strong> 1993<br><strong>Genre :</strong> Action</p><p>Le jeu de tir à la première personne explose; on s’échange les niveaux par disquettes.</p></article>
+            <article class="carte" data-categorie="action"><h2>🧟 Resident Evil</h2><p class="details"><strong>Créateur :</strong> Capcom<br><strong>Année :</strong> 1996<br><strong>Genre :</strong> Action</p><p>Une demeure, des zombies, peu de munitions : la peur devient un genre.</p></article>
+            <article class="carte" data-categorie="action"><h2>🏺 Tomb Raider</h2><p class="details"><strong>Créateur :</strong> Core Design<br><strong>Année :</strong> 1996<br><strong>Genre :</strong> Action</p><p>Lara Croft explore des ruines en 3D et devient une icône culturelle.</p></article>
+            <article class="carte" data-categorie="action"><h2>🎯 GoldenEye 007</h2><p class="details"><strong>Créateur :</strong> Rare<br><strong>Année :</strong> 1997<br><strong>Genre :</strong> Action</p><p>James Bond prouve qu’un jeu de tir peut briller sur console, à quatre joueurs sur le même écran.</p></article>
+            <article class="carte" data-categorie="action"><h2>🕵️ Metal Gear Solid</h2><p class="details"><strong>Créateur :</strong> Konami<br><strong>Année :</strong> 1998<br><strong>Genre :</strong> Action</p><p>Solid Snake se faufile au lieu de tirer; le jeu devient cinéma interactif.</p></article>
+            <article class="carte" data-categorie="action"><h2>🚀 Half-Life</h2><p class="details"><strong>Créateur :</strong> Valve<br><strong>Année :</strong> 1998<br><strong>Genre :</strong> Action</p><p>Aucune coupure, tout se raconte en jouant; le jeu de tir narratif est né.</p></article>
+            <article class="carte" data-categorie="action"><h2>💣 Counter-Strike</h2><p class="details"><strong>Créateur :</strong> Valve<br><strong>Année :</strong> 2000<br><strong>Genre :</strong> Action</p><p>Terroristes contre antiterroristes : né d’une modification de fans, devenu sport électronique.</p></article>
+            <article class="carte" data-categorie="action"><h2>🪖 Halo: Combat Evolved</h2><p class="details"><strong>Créateur :</strong> Bungie<br><strong>Année :</strong> 2001<br><strong>Genre :</strong> Action</p><p>Master Chief fait de la Xbox une console de salon à part entière.</p></article>
+            <article class="carte" data-categorie="action"><h2>🚗 Grand Theft Auto III</h2><p class="details"><strong>Créateur :</strong> Rockstar<br><strong>Année :</strong> 2001<br><strong>Genre :</strong> Action</p><p>Une ville entière en 3D, libre et criminelle; le monde ouvert moderne commence ici.</p></article>
+            <article class="carte" data-categorie="action"><h2>🏝️ Fortnite</h2><p class="details"><strong>Créateur :</strong> Epic Games<br><strong>Année :</strong> 2017<br><strong>Genre :</strong> Action</p><p>100 joueurs, une île, des danses : le jeu devient lieu de concert et de rencontre pour une génération.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>🏙️ SimCity</h2><p class="details"><strong>Créateur :</strong> Maxis<br><strong>Année :</strong> 1989<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>Construire une ville plutôt que la détruire; Will Wright invente le jeu-jouet.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>🌍 Civilization</h2><p class="details"><strong>Créateur :</strong> MicroProse<br><strong>Année :</strong> 1991<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>« Encore un tour » : mener un peuple de l’âge de pierre aux étoiles, par Sid Meier.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>🏜️ Dune II</h2><p class="details"><strong>Créateur :</strong> Westwood<br><strong>Année :</strong> 1992<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>Récolter l’épice et commander ses armées en temps réel : le modèle de tous les STR.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>⚔️ Warcraft II</h2><p class="details"><strong>Créateur :</strong> Blizzard<br><strong>Année :</strong> 1995<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>Humains contre orcs, et les premières grandes batailles en réseau.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>🚀 StarCraft</h2><p class="details"><strong>Créateur :</strong> Blizzard<br><strong>Année :</strong> 1998<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>Trois races parfaitement équilibrées; la Corée en fait un sport national télévisé.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>🏰 Age of Empires II</h2><p class="details"><strong>Créateur :</strong> Ensemble Studios<br><strong>Année :</strong> 1999<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>Le Moyen Âge en stratégie, encore joué et mis à jour plus de 25 ans plus tard.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>🎢 RollerCoaster Tycoon</h2><p class="details"><strong>Créateur :</strong> Chris Sawyer<br><strong>Année :</strong> 1999<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>Un seul programmeur crée le parc d’attractions de rêve de millions de joueurs.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>🏠 Les Sims</h2><p class="details"><strong>Créateur :</strong> Maxis<br><strong>Année :</strong> 2000<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>Des vies ordinaires à diriger; le jeu qui a amené des millions de nouvelles joueuses et joueurs.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>⛏️ Minecraft</h2><p class="details"><strong>Créateur :</strong> Mojang<br><strong>Année :</strong> 2011<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>Des cubes, une pioche et l’imagination : le jeu le plus vendu de l’histoire, un monde à bâtir.</p></article>
+            <article class="carte" data-categorie="strategie"><h2>✈️ Microsoft Flight Simulator</h2><p class="details"><strong>Créateur :</strong> Asobo Studio<br><strong>Année :</strong> 2020<br><strong>Genre :</strong> Stratégie &amp; Simulation</p><p>La Terre entière recréée par satellite; on survole sa propre maison, en vrai.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>📖 Myst</h2><p class="details"><strong>Créateur :</strong> Cyan<br><strong>Année :</strong> 1993<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Une île mystérieuse et des livres-portails; le jeu qui a vendu le lecteur CD-ROM.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🐴 Shadow of the Colossus</h2><p class="details"><strong>Créateur :</strong> Team Ico<br><strong>Année :</strong> 2005<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Seize géants à abattre, et une tristesse qu’aucun jeu n’avait osé montrer.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🌀 Portal</h2><p class="details"><strong>Créateur :</strong> Valve<br><strong>Année :</strong> 2007<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Deux portails, une intelligence artificielle moqueuse et un gâteau mensonger : le casse-tête parfait.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🌊 BioShock</h2><p class="details"><strong>Créateur :</strong> 2K Boston<br><strong>Année :</strong> 2007<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Rapture, la cité sous-marine, et la question : « Voudriez-vous, s’il vous plaît… »</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🏜️ Journey</h2><p class="details"><strong>Créateur :</strong> thatgamecompany<br><strong>Année :</strong> 2012<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Un voyage sans paroles, avec un inconnu en ligne; le jeu comme poème.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🍄 The Last of Us</h2><p class="details"><strong>Créateur :</strong> Naughty Dog<br><strong>Année :</strong> 2013<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Joel et Ellie traversent un monde brisé; l’émotion d’un grand film, manette en main.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>💀 Undertale</h2><p class="details"><strong>Créateur :</strong> Toby Fox<br><strong>Année :</strong> 2015<br><strong>Genre :</strong> Modernes &amp; Art</p><p>On peut finir le jeu sans tuer personne; les monstres s’en souviennent.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🍓 Celeste</h2><p class="details"><strong>Créateur :</strong> Maddy Makes Games<br><strong>Année :</strong> 2018<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Grimper une montagne et affronter son anxiété, saut après saut.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🔥 Hades</h2><p class="details"><strong>Créateur :</strong> Supergiant Games<br><strong>Année :</strong> 2020<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Mourir fait avancer l’histoire; les dieux grecs deviennent une famille dysfonctionnelle attachante.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🎱 Pinball FX VR</h2><p class="details"><strong>Créateur :</strong> Zen Studios<br><strong>Année :</strong> 2016<br><strong>Genre :</strong> Modernes &amp; Art</p><p>Le flipper en réalité virtuelle : de vraies tables devant soi, dans le casque — une petite faiblesse bien connue.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} jeu vidéo`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} jeu vidéo (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
