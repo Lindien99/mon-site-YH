@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 spectacles, opéras et pièces de théâtre intemporels, de Shakespeare au Cirque du Soleil.">
+    <title>50 spectacles, opéras et pièces de théâtre — Voix, Sons &amp; Divertissements — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Voix, Sons &amp; Divertissements</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 spectacles, opéras et pièces de théâtre</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Intemporels, de la scène à la légende</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les spectacles par genre">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="operas" aria-pressed="false">Opéras</button>
+            <button class="filtre" type="button" data-filtre="theatre" aria-pressed="false">Théâtre</button>
+            <button class="filtre" type="button" data-filtre="musicales" aria-pressed="false">Comédies musicales</button>
+            <button class="filtre" type="button" data-filtre="danse" aria-pressed="false">Danse &amp; Cirque</button>
+            <button class="filtre" type="button" data-filtre="legendaires" aria-pressed="false">Spectacles légendaires</button>
+        </div>
+
+        <main class="grille" aria-label="Spectacles, opéras et pièces de théâtre">
+            <article class="carte" data-categorie="operas"><h2>🎼 Les Noces de Figaro</h2><p class="details"><strong>Créateur :</strong> Wolfgang Amadeus Mozart<br><strong>Année :</strong> 1786<br><strong>Genre :</strong> Opéras</p><p>Une journée de folie au château du comte Almaviva; la comédie parfaite, en musique.</p></article>
+            <article class="carte" data-categorie="operas"><h2>🎼 Don Giovanni</h2><p class="details"><strong>Créateur :</strong> Wolfgang Amadeus Mozart<br><strong>Année :</strong> 1787<br><strong>Genre :</strong> Opéras</p><p>Le séducteur qui défie le ciel finit entraîné en enfer par la statue du Commandeur.</p></article>
+            <article class="carte" data-categorie="operas"><h2>🪈 La Flûte enchantée</h2><p class="details"><strong>Créateur :</strong> Wolfgang Amadeus Mozart<br><strong>Année :</strong> 1791<br><strong>Genre :</strong> Opéras</p><p>Tamino, Papageno et la Reine de la nuit : un conte de fées pour tous les âges.</p></article>
+            <article class="carte" data-categorie="operas"><h2>💈 Le Barbier de Séville</h2><p class="details"><strong>Créateur :</strong> Gioachino Rossini<br><strong>Année :</strong> 1816<br><strong>Genre :</strong> Opéras</p><p>Figaro le barbier entremetteur, et l’air « Largo al factotum » que tout le monde connaît.</p></article>
+            <article class="carte" data-categorie="operas"><h2>🌹 La Traviata</h2><p class="details"><strong>Créateur :</strong> Giuseppe Verdi<br><strong>Année :</strong> 1853<br><strong>Genre :</strong> Opéras</p><p>Violetta, la dame aux camélias, meurt d’amour et de phtisie; Verdi au plus tendre.</p></article>
+            <article class="carte" data-categorie="operas"><h2>🏺 Aïda</h2><p class="details"><strong>Créateur :</strong> Giuseppe Verdi<br><strong>Année :</strong> 1871<br><strong>Genre :</strong> Opéras</p><p>L’Égypte des pharaons, les trompettes triomphales et un amour impossible.</p></article>
+            <article class="carte" data-categorie="operas"><h2>💃 Carmen</h2><p class="details"><strong>Créateur :</strong> Georges Bizet<br><strong>Année :</strong> 1875<br><strong>Genre :</strong> Opéras</p><p>La gitane libre qui préfère mourir plutôt que d’appartenir à Don José; l’opéra le plus joué au monde.</p></article>
+            <article class="carte" data-categorie="operas"><h2>🗡️ Tosca</h2><p class="details"><strong>Créateur :</strong> Giacomo Puccini<br><strong>Année :</strong> 1900<br><strong>Genre :</strong> Opéras</p><p>Amour, jalousie et politique à Rome; un drame haletant du début à la fin.</p></article>
+            <article class="carte" data-categorie="operas"><h2>🦋 Madame Butterfly</h2><p class="details"><strong>Créateur :</strong> Giacomo Puccini<br><strong>Année :</strong> 1904<br><strong>Genre :</strong> Opéras</p><p>Cio-Cio-San attend le retour de l’officier américain qui l’a abandonnée.</p></article>
+            <article class="carte" data-categorie="operas"><h2>🎷 Porgy and Bess</h2><p class="details"><strong>Créateur :</strong> George Gershwin<br><strong>Année :</strong> 1935<br><strong>Genre :</strong> Opéras</p><p>L’opéra américain, né du jazz et des chants afro-américains : « Summertime ».</p></article>
+            <article class="carte" data-categorie="theatre"><h2>💀 Hamlet</h2><p class="details"><strong>Créateur :</strong> William Shakespeare<br><strong>Année :</strong> vers 1603<br><strong>Genre :</strong> Théâtre</p><p>« Être ou ne pas être » : le prince du Danemark hésite, et le théâtre change pour toujours.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>🗡️ Macbeth</h2><p class="details"><strong>Créateur :</strong> William Shakespeare<br><strong>Année :</strong> 1606<br><strong>Genre :</strong> Théâtre</p><p>L’ambition, les sorcières et le sang qui ne s’efface pas des mains de Lady Macbeth.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>💘 Roméo et Juliette</h2><p class="details"><strong>Créateur :</strong> William Shakespeare<br><strong>Année :</strong> 1597<br><strong>Genre :</strong> Théâtre</p><p>Les amants de Vérone, victimes de la haine de leurs familles.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>🎭 Le Tartuffe</h2><p class="details"><strong>Créateur :</strong> Molière<br><strong>Année :</strong> 1664<br><strong>Genre :</strong> Théâtre</p><p>L’hypocrite dévot qui s’installe chez Orgon; Molière se bat cinq ans pour le faire jouer.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>🤒 Le Malade imaginaire</h2><p class="details"><strong>Créateur :</strong> Molière<br><strong>Année :</strong> 1673<br><strong>Genre :</strong> Théâtre</p><p>Argan se croit mourant; Molière meurt le soir de la quatrième représentation.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>🏺 Phèdre</h2><p class="details"><strong>Créateur :</strong> Jean Racine<br><strong>Année :</strong> 1677<br><strong>Genre :</strong> Théâtre</p><p>La passion interdite d’une reine, en alexandrins d’une beauté brûlante.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>👃 Cyrano de Bergerac</h2><p class="details"><strong>Créateur :</strong> Edmond Rostand<br><strong>Année :</strong> 1897<br><strong>Genre :</strong> Théâtre</p><p>Le nez, la tirade, les lettres d’amour pour un autre : le panache à la française.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>🚃 Un tramway nommé Désir</h2><p class="details"><strong>Créateur :</strong> Tennessee Williams<br><strong>Année :</strong> 1947<br><strong>Genre :</strong> Théâtre</p><p>Blanche DuBois s’effondre à La Nouvelle-Orléans; Marlon Brando devient une star.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>💼 Mort d’un commis voyageur</h2><p class="details"><strong>Créateur :</strong> Arthur Miller<br><strong>Année :</strong> 1949<br><strong>Genre :</strong> Théâtre</p><p>Willy Loman, le rêve américain qui s’éteint à petit feu.</p></article>
+            <article class="carte" data-categorie="theatre"><h2>🌳 En attendant Godot</h2><p class="details"><strong>Créateur :</strong> Samuel Beckett<br><strong>Année :</strong> 1953<br><strong>Genre :</strong> Théâtre</p><p>Deux clochards attendent quelqu’un qui ne vient pas; le théâtre de l’absurde est né.</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🌸 My Fair Lady</h2><p class="details"><strong>Créateur :</strong> Lerner et Loewe<br><strong>Année :</strong> 1956<br><strong>Genre :</strong> Comédies musicales</p><p>Eliza Doolittle apprend à parler comme une dame; « I Could Have Danced All Night ».</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🏙️ West Side Story</h2><p class="details"><strong>Créateur :</strong> Leonard Bernstein<br><strong>Année :</strong> 1957<br><strong>Genre :</strong> Comédies musicales</p><p>Roméo et Juliette chez les gangs de New York, sur une musique éblouissante.</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🎩 Cabaret</h2><p class="details"><strong>Créateur :</strong> Kander et Ebb<br><strong>Année :</strong> 1966<br><strong>Genre :</strong> Comédies musicales</p><p>Le Berlin des années 1930 danse pendant que l’ombre nazie grandit.</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🎷 Chicago</h2><p class="details"><strong>Créateur :</strong> Kander et Ebb<br><strong>Année :</strong> 1975<br><strong>Genre :</strong> Comédies musicales</p><p>Meurtre, jazz et célébrité : « All That Jazz ».</p></article>
+            <article class="carte" data-categorie="musicales"><h2>⭐ Starmania</h2><p class="details"><strong>Créateur :</strong> Berger et Plamondon<br><strong>Année :</strong> 1978<br><strong>Genre :</strong> Comédies musicales</p><p>L’opéra-rock franco-québécois : « Le monde est stone », « SOS d’un terrien en détresse ».</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🇫🇷 Les Misérables</h2><p class="details"><strong>Créateur :</strong> Boublil et Schönberg<br><strong>Année :</strong> 1980<br><strong>Genre :</strong> Comédies musicales</p><p>Jean Valjean et Javert, de Paris à Broadway; le spectacle musical le plus durable.</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🐱 Cats</h2><p class="details"><strong>Créateur :</strong> Andrew Lloyd Webber<br><strong>Année :</strong> 1981<br><strong>Genre :</strong> Comédies musicales</p><p>Des chats qui dansent et chantent « Memory »; dix-huit ans à Broadway.</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🎭 Le Fantôme de l’Opéra</h2><p class="details"><strong>Créateur :</strong> Andrew Lloyd Webber<br><strong>Année :</strong> 1986<br><strong>Genre :</strong> Comédies musicales</p><p>Le lustre qui tombe, le masque et l’amour souterrain de l’Opéra de Paris.</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🦁 Le Roi Lion</h2><p class="details"><strong>Créateur :</strong> Elton John et Tim Rice<br><strong>Année :</strong> 1997<br><strong>Genre :</strong> Comédies musicales</p><p>Des marionnettes géantes et la savane sur scène; un émerveillement pour tous les âges.</p></article>
+            <article class="carte" data-categorie="musicales"><h2>🏛️ Hamilton</h2><p class="details"><strong>Créateur :</strong> Lin-Manuel Miranda<br><strong>Année :</strong> 2015<br><strong>Genre :</strong> Comédies musicales</p><p>Les pères fondateurs des États-Unis racontés en hip-hop; un phénomène culturel.</p></article>
+            <article class="carte" data-categorie="danse"><h2>🩰 Giselle</h2><p class="details"><strong>Créateur :</strong> Adolphe Adam<br><strong>Année :</strong> 1841<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>La jeune paysanne trahie devient esprit de la forêt; le ballet romantique par excellence.</p></article>
+            <article class="carte" data-categorie="danse"><h2>🦢 Le Lac des cygnes</h2><p class="details"><strong>Créateur :</strong> Piotr Ilitch Tchaïkovski<br><strong>Année :</strong> 1877<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>Odette, princesse-cygne; l’image même du ballet classique.</p></article>
+            <article class="carte" data-categorie="danse"><h2>👑 La Belle au bois dormant</h2><p class="details"><strong>Créateur :</strong> Piotr Ilitch Tchaïkovski<br><strong>Année :</strong> 1890<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>Le conte de Perrault en trois actes de pure féerie dansée.</p></article>
+            <article class="carte" data-categorie="danse"><h2>🎄 Casse-Noisette</h2><p class="details"><strong>Créateur :</strong> Piotr Ilitch Tchaïkovski<br><strong>Année :</strong> 1892<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>Le ballet de Noël par excellence, de la Danse de la fée Dragée au Royaume des friandises.</p></article>
+            <article class="carte" data-categorie="danse"><h2>🌋 Le Sacre du printemps</h2><p class="details"><strong>Créateur :</strong> Igor Stravinski<br><strong>Année :</strong> 1913<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>La première provoque une émeute à Paris; la musique moderne naît dans le scandale.</p></article>
+            <article class="carte" data-categorie="danse"><h2>💃 Le Boléro</h2><p class="details"><strong>Créateur :</strong> Maurice Ravel<br><strong>Année :</strong> 1928<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>Un seul thème qui enfle pendant quinze minutes, jusqu’à l’explosion finale.</p></article>
+            <article class="carte" data-categorie="danse"><h2>⚔️ Roméo et Juliette</h2><p class="details"><strong>Créateur :</strong> Sergueï Prokofiev<br><strong>Année :</strong> 1938<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>La Danse des chevaliers et les amants de Vérone en ballet monumental.</p></article>
+            <article class="carte" data-categorie="danse"><h2>🎪 Alegria</h2><p class="details"><strong>Créateur :</strong> Cirque du Soleil<br><strong>Année :</strong> 1994<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>Le cirque québécois sans animaux, en poésie, acrobaties et musique envoûtante.</p></article>
+            <article class="carte" data-categorie="danse"><h2>🍀 Riverdance</h2><p class="details"><strong>Créateur :</strong> Bill Whelan<br><strong>Année :</strong> 1994<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>Sept minutes de danse irlandaise à l’Eurovision deviennent un spectacle mondial.</p></article>
+            <article class="carte" data-categorie="danse"><h2>💧 O</h2><p class="details"><strong>Créateur :</strong> Cirque du Soleil<br><strong>Année :</strong> 1998<br><strong>Genre :</strong> Danse &amp; Cirque</p><p>À Las Vegas, des acrobates plongent dans une piscine-scène; le cirque devient rêve aquatique.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🎸 Le concert sur le toit des Beatles</h2><p class="details"><strong>Créateur :</strong> The Beatles<br><strong>Année :</strong> 1969<br><strong>Genre :</strong> Spectacles légendaires</p><p>Quarante-deux minutes sur le toit d’Apple Corps, avant que la police ne les arrête; leur dernier concert.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>☮️ Woodstock</h2><p class="details"><strong>Créateur :</strong> Festival de Woodstock<br><strong>Année :</strong> 1969<br><strong>Genre :</strong> Spectacles légendaires</p><p>Trois jours de paix et de musique dans la boue; 400 000 jeunes et une génération marquée à vie.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🎤 Le Concert pour le Bangladesh</h2><p class="details"><strong>Créateur :</strong> George Harrison et invités<br><strong>Année :</strong> 1971<br><strong>Genre :</strong> Spectacles légendaires</p><p>Le premier grand concert caritatif de l’histoire du rock, au Madison Square Garden.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🌺 Aloha from Hawaii</h2><p class="details"><strong>Créateur :</strong> Elvis Presley<br><strong>Année :</strong> 1973<br><strong>Genre :</strong> Spectacles légendaires</p><p>Elvis en direct par satellite devant un milliard de téléspectateurs, une première mondiale.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🌟 Ziggy Stardust, le dernier concert</h2><p class="details"><strong>Créateur :</strong> David Bowie<br><strong>Année :</strong> 1973<br><strong>Genre :</strong> Spectacles légendaires</p><p>Bowie « tue » son personnage sur scène à Londres, au sommet de sa gloire.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🌍 Live Aid</h2><p class="details"><strong>Créateur :</strong> Bob Geldof et Midge Ure<br><strong>Année :</strong> 1985<br><strong>Genre :</strong> Spectacles légendaires</p><p>Londres et Philadelphie en simultané pour la famine en Éthiopie; Queen y livre une prestation légendaire.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🧱 The Wall à Berlin</h2><p class="details"><strong>Créateur :</strong> Roger Waters et invités<br><strong>Année :</strong> 1990<br><strong>Genre :</strong> Spectacles légendaires</p><p>Le mur de Pink Floyd reconstruit puis abattu, quelques mois après la chute du vrai mur.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🎆 Paris La Défense</h2><p class="details"><strong>Créateur :</strong> Jean-Michel Jarre<br><strong>Année :</strong> 1990<br><strong>Genre :</strong> Spectacles légendaires</p><p>Plus de deux millions de spectateurs pour un concert gratuit aux lasers, un record mondial.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🎤 Blond Ambition Tour</h2><p class="details"><strong>Créateur :</strong> Madonna<br><strong>Année :</strong> 1990<br><strong>Genre :</strong> Spectacles légendaires</p><p>Le spectacle pop devient théâtre total, cônes et chorégraphies à l’appui.</p></article>
+            <article class="carte" data-categorie="legendaires"><h2>🌙 Motown 25 : le moonwalk</h2><p class="details"><strong>Créateur :</strong> Michael Jackson<br><strong>Année :</strong> 1983<br><strong>Genre :</strong> Spectacles légendaires</p><p>En une chanson, « Billie Jean », Michael Jackson glisse en arrière et entre dans la légende.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} spectacle`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} spectacle (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
