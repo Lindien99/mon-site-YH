@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 inventions et révolutions du sport moderne, du basketball de James Naismith à l’arbitrage vidéo.">
+    <title>50 inventions et révolutions du sport moderne — Voix, Sons &amp; Divertissements — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Voix, Sons &amp; Divertissements</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 inventions et révolutions du sport moderne</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Qui ont changé le jeu pour toujours</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les inventions par genre">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="inventions" aria-pressed="false">Sports inventés</button>
+            <button class="filtre" type="button" data-filtre="regles" aria-pressed="false">Règles &amp; Formats</button>
+            <button class="filtre" type="button" data-filtre="equipement" aria-pressed="false">Équipement</button>
+            <button class="filtre" type="button" data-filtre="evenements" aria-pressed="false">Grands événements</button>
+            <button class="filtre" type="button" data-filtre="revolutions" aria-pressed="false">Révolutions modernes</button>
+        </div>
+
+        <main class="grille" aria-label="Inventions et révolutions du sport moderne">
+            <article class="carte" data-categorie="inventions"><h2>🏉 Le rugby</h2><p class="details"><strong>Créateur :</strong> William Webb Ellis, selon la légende<br><strong>Année :</strong> 1823<br><strong>Genre :</strong> Sports inventés</p><p>Un écolier prend le ballon de football dans ses mains et court : la légende fondatrice du rugby.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>⚾ Les règles du baseball</h2><p class="details"><strong>Créateur :</strong> Alexander Cartwright<br><strong>Année :</strong> 1845<br><strong>Genre :</strong> Sports inventés</p><p>Les Knickerbocker Rules fixent le losange, les trois retraits et les neuf manches.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>⚽ Les règles du football</h2><p class="details"><strong>Créateur :</strong> La Football Association, Londres<br><strong>Année :</strong> 1863<br><strong>Genre :</strong> Sports inventés</p><p>On interdit de prendre le ballon à la main : le soccer moderne se sépare du rugby.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>🏸 Le badminton</h2><p class="details"><strong>Créateur :</strong> Officiers britanniques aux Indes<br><strong>Année :</strong> 1873<br><strong>Genre :</strong> Sports inventés</p><p>Un volant, des raquettes légères et un filet : le jeu de Poona devient le badminton.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>🎾 Le tennis moderne</h2><p class="details"><strong>Créateur :</strong> Walter Clopton Wingfield<br><strong>Année :</strong> 1874<br><strong>Genre :</strong> Sports inventés</p><p>Il brevète son « sphairistikè » et vend le jeu en boîte, filet et balles compris.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>🏒 Le hockey sur glace organisé</h2><p class="details"><strong>Créateur :</strong> Université McGill, Montréal<br><strong>Année :</strong> 1875<br><strong>Genre :</strong> Sports inventés</p><p>Le premier match intérieur avec des règles écrites, à Montréal, au Québec.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>🏓 Le tennis de table</h2><p class="details"><strong>Créateur :</strong> Angleterre, années 1880<br><strong>Année :</strong> vers 1880<br><strong>Genre :</strong> Sports inventés</p><p>Des bouchons de champagne et des livres comme filet : le ping-pong naît après le souper.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>🏀 Le basketball</h2><p class="details"><strong>Créateur :</strong> James Naismith, un Canadien<br><strong>Année :</strong> 1891<br><strong>Genre :</strong> Sports inventés</p><p>Treize règles tapées à la machine et deux paniers de pêches, pour occuper ses élèves l’hiver.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>🏐 Le volleyball</h2><p class="details"><strong>Créateur :</strong> William G. Morgan<br><strong>Année :</strong> 1895<br><strong>Genre :</strong> Sports inventés</p><p>Un sport moins brutal que le basketball, pour les hommes d’affaires plus âgés.</p></article>
+            <article class="carte" data-categorie="inventions"><h2>🏂 Le snowboard</h2><p class="details"><strong>Créateur :</strong> Sherman Poppen<br><strong>Année :</strong> 1965<br><strong>Genre :</strong> Sports inventés</p><p>Deux skis collés pour sa fille : le « snurfer » devient un sport olympique.</p></article>
+            <article class="carte" data-categorie="regles"><h2>🟨 Le carton jaune et le carton rouge</h2><p class="details"><strong>Créateur :</strong> Ken Aston<br><strong>Année :</strong> 1970<br><strong>Genre :</strong> Règles &amp; Formats</p><p>Inspirés des feux de circulation, ils rendent les sanctions de l’arbitre visibles par tous.</p></article>
+            <article class="carte" data-categorie="regles"><h2>🎾 Le tie-break</h2><p class="details"><strong>Créateur :</strong> James Van Alen<br><strong>Année :</strong> 1970<br><strong>Genre :</strong> Règles &amp; Formats</p><p>Fini les sets interminables : le tennis se joue désormais à l’heure de la télévision.</p></article>
+            <article class="carte" data-categorie="regles"><h2>⏱️ Le chronomètre des 24 secondes</h2><p class="details"><strong>Créateur :</strong> Danny Biasone, NBA<br><strong>Année :</strong> 1954<br><strong>Genre :</strong> Règles &amp; Formats</p><p>Il sauve le basketball professionnel en forçant les équipes à tirer au panier.</p></article>
+            <article class="carte" data-categorie="regles"><h2>🏀 La ligne des trois points</h2><p class="details"><strong>Créateur :</strong> NBA<br><strong>Année :</strong> 1979<br><strong>Genre :</strong> Règles &amp; Formats</p><p>Un arc dessiné au sol qui, quarante ans plus tard, a complètement transformé le basketball.</p></article>
+            <article class="carte" data-categorie="regles"><h2>🚩 Le hors-jeu</h2><p class="details"><strong>Créateur :</strong> Football anglais<br><strong>Année :</strong> 1866<br><strong>Genre :</strong> Règles &amp; Formats</p><p>Une règle d’équilibre entre attaquants et défenseurs, discutée depuis plus de 150 ans.</p></article>
+            <article class="carte" data-categorie="regles"><h2>📸 La photo-finish</h2><p class="details"><strong>Créateur :</strong> Athlétisme et courses<br><strong>Année :</strong> années 1930<br><strong>Genre :</strong> Règles &amp; Formats</p><p>L’appareil photo tranche les arrivées trop serrées pour l’œil humain.</p></article>
+            <article class="carte" data-categorie="regles"><h2>📺 L’arbitrage vidéo (VAR)</h2><p class="details"><strong>Créateur :</strong> FIFA<br><strong>Année :</strong> 2018<br><strong>Genre :</strong> Règles &amp; Formats</p><p>La Coupe du monde de Russie l’adopte : l’arbitre peut revoir l’action, au grand débat des partisans.</p></article>
+            <article class="carte" data-categorie="regles"><h2>💀 La mort subite</h2><p class="details"><strong>Créateur :</strong> Plusieurs sports<br><strong>Année :</strong> XXe siècle<br><strong>Genre :</strong> Règles &amp; Formats</p><p>Le prochain point gagne tout : la tension à son maximum.</p></article>
+            <article class="carte" data-categorie="regles"><h2>🔄 Les remplacements de joueurs</h2><p class="details"><strong>Créateur :</strong> Football<br><strong>Année :</strong> 1965-1970<br><strong>Genre :</strong> Règles &amp; Formats</p><p>Avant, un joueur blessé laissait son équipe à dix; les remplaçants changent la tactique.</p></article>
+            <article class="carte" data-categorie="regles"><h2>🏆 Les séries éliminatoires</h2><p class="details"><strong>Créateur :</strong> Amérique du Nord<br><strong>Année :</strong> fin XIXe siècle<br><strong>Genre :</strong> Règles &amp; Formats</p><p>La saison régulière ne suffit plus : il faut survivre aux éliminatoires pour être champion.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>🚲 La bicyclette de sécurité</h2><p class="details"><strong>Créateur :</strong> John Kemp Starley<br><strong>Année :</strong> 1885<br><strong>Genre :</strong> Équipement</p><p>Deux roues égales et une chaîne : le vélo moderne, et le Tour de France devient possible.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>🥊 Les gants de boxe</h2><p class="details"><strong>Créateur :</strong> Règles du marquis de Queensberry<br><strong>Année :</strong> 1867<br><strong>Genre :</strong> Équipement</p><p>Des gants rembourrés et des rounds de trois minutes : la boxe devient un sport.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>👟 Les chaussures à crampons</h2><p class="details"><strong>Créateur :</strong> Football et rugby<br><strong>Année :</strong> fin XIXe siècle<br><strong>Genre :</strong> Équipement</p><p>De l’adhérence dans la boue : les joueurs cessent de glisser partout.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>🏒 Le masque de gardien de but</h2><p class="details"><strong>Créateur :</strong> Jacques Plante, Canadien de Montréal<br><strong>Année :</strong> 1959<br><strong>Genre :</strong> Équipement</p><p>Après un tir au visage, Plante refuse de revenir sans masque; il change le hockey pour toujours.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>🎿 Les fixations de sécurité en ski</h2><p class="details"><strong>Créateur :</strong> Hjalmar Hvam<br><strong>Année :</strong> 1937<br><strong>Genre :</strong> Équipement</p><p>Le ski se détache lors d’une chute au lieu de briser la jambe.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>🏋️ La perche en fibre de verre</h2><p class="details"><strong>Créateur :</strong> Années 1960<br><strong>Année :</strong> 1960<br><strong>Genre :</strong> Équipement</p><p>Les records du saut à la perche bondissent d’un coup, au grand débat des puristes.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>🎾 La raquette en graphite</h2><p class="details"><strong>Créateur :</strong> Années 1980<br><strong>Année :</strong> 1980<br><strong>Genre :</strong> Équipement</p><p>Plus légère, plus puissante : le bois disparaît des courts en quelques années.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>🏊 La combinaison de natation</h2><p class="details"><strong>Créateur :</strong> Speedo, LZR Racer<br><strong>Année :</strong> 2008<br><strong>Genre :</strong> Équipement</p><p>Trop rapide : les records tombent en cascade et la fédération finit par l’interdire.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>⛸️ Les patins à lame détachable</h2><p class="details"><strong>Créateur :</strong> Patinage de vitesse<br><strong>Année :</strong> années 1980<br><strong>Genre :</strong> Équipement</p><p>La lame reste sur la glace plus longtemps : les temps chutent aux Jeux olympiques.</p></article>
+            <article class="carte" data-categorie="equipement"><h2>⛳ Le bâton de golf en métal</h2><p class="details"><strong>Créateur :</strong> TaylorMade<br><strong>Année :</strong> 1979<br><strong>Genre :</strong> Équipement</p><p>Le bois devient métal, puis titane : les balles partent plus loin que jamais.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>🏛️ Les Jeux olympiques modernes</h2><p class="details"><strong>Créateur :</strong> Pierre de Coubertin<br><strong>Année :</strong> 1896<br><strong>Genre :</strong> Grands événements</p><p>Athènes rallume la flamme antique; 241 athlètes de 14 pays, tous des hommes.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>🏃 Le marathon olympique</h2><p class="details"><strong>Créateur :</strong> Jeux d’Athènes<br><strong>Année :</strong> 1896<br><strong>Genre :</strong> Grands événements</p><p>Inspiré du soldat de Marathon, il devient l’épreuve reine des Jeux.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>🏆 La Coupe Stanley</h2><p class="details"><strong>Créateur :</strong> Lord Stanley, gouverneur du Canada<br><strong>Année :</strong> 1893<br><strong>Genre :</strong> Grands événements</p><p>Un bol d’argent offert au meilleur club de hockey du Canada; le plus vieux trophée du sport professionnel.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>🚴 Le Tour de France</h2><p class="details"><strong>Créateur :</strong> Henri Desgrange et le journal L’Auto<br><strong>Année :</strong> 1903<br><strong>Genre :</strong> Grands événements</p><p>Une course inventée pour vendre des journaux, devenue le plus grand rendez-vous du cyclisme.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>❄️ Les Jeux olympiques d’hiver</h2><p class="details"><strong>Créateur :</strong> Chamonix, France<br><strong>Année :</strong> 1924<br><strong>Genre :</strong> Grands événements</p><p>Le hockey, le ski et le patinage ont enfin leurs propres Jeux.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>⚽ La Coupe du monde de football</h2><p class="details"><strong>Créateur :</strong> Jules Rimet, FIFA<br><strong>Année :</strong> 1930<br><strong>Genre :</strong> Grands événements</p><p>Treize équipes en Uruguay pour la première; des milliards de téléspectateurs aujourd’hui.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>🏎️ Le championnat du monde de Formule 1</h2><p class="details"><strong>Créateur :</strong> FIA<br><strong>Année :</strong> 1950<br><strong>Genre :</strong> Grands événements</p><p>Silverstone accueille la première course; la vitesse devient un championnat planétaire.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>♿ Les Jeux paralympiques</h2><p class="details"><strong>Créateur :</strong> Ludwig Guttmann<br><strong>Année :</strong> 1960<br><strong>Genre :</strong> Grands événements</p><p>Nés auprès des blessés de guerre, ils deviennent le deuxième plus grand événement sportif du monde.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>🏈 Le Super Bowl</h2><p class="details"><strong>Créateur :</strong> NFL et AFL<br><strong>Année :</strong> 1967<br><strong>Genre :</strong> Grands événements</p><p>Une finale de football américain devenue la plus grande fête télévisée des États-Unis.</p></article>
+            <article class="carte" data-categorie="evenements"><h2>🏒 La Ligue nationale de hockey</h2><p class="details"><strong>Créateur :</strong> Montréal<br><strong>Année :</strong> 1917<br><strong>Genre :</strong> Grands événements</p><p>Quatre équipes au départ, dont le Canadien; plus d’un siècle plus tard, la LNH règne sur le hockey.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>👩 Le sport féminin de masse</h2><p class="details"><strong>Créateur :</strong> Title IX, États-Unis<br><strong>Année :</strong> 1972<br><strong>Genre :</strong> Révolutions modernes</p><p>Une loi sur l’égalité dans les écoles multiplie par dix le nombre de jeunes sportives.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>💰 Le professionnalisme</h2><p class="details"><strong>Créateur :</strong> Fin XIXe siècle<br><strong>Année :</strong> 1885<br><strong>Genre :</strong> Révolutions modernes</p><p>Le football anglais légalise les joueurs payés; le sport devient un métier, puis une industrie.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>📺 Le sport à la télévision</h2><p class="details"><strong>Créateur :</strong> Années 1950-1960<br><strong>Année :</strong> 1950<br><strong>Genre :</strong> Révolutions modernes</p><p>Les droits de diffusion transforment les ligues en empires et les athlètes en vedettes mondiales.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>🧪 La lutte antidopage</h2><p class="details"><strong>Créateur :</strong> Comité international olympique<br><strong>Année :</strong> 1968<br><strong>Genre :</strong> Révolutions modernes</p><p>Premiers contrôles aux Jeux de Mexico; la course entre tricheurs et laboratoires commence.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>🏔️ L’entraînement en altitude</h2><p class="details"><strong>Créateur :</strong> Après les Jeux de Mexico<br><strong>Année :</strong> 1968<br><strong>Genre :</strong> Révolutions modernes</p><p>À 2 240 mètres, les records de fond s’effondrent : on découvre l’effet de l’air raréfié.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>📊 Les statistiques avancées (Moneyball)</h2><p class="details"><strong>Créateur :</strong> Billy Beane, Oakland<br><strong>Année :</strong> 2002<br><strong>Genre :</strong> Révolutions modernes</p><p>Les chiffres battent l’instinct des recruteurs; toutes les ligues suivent.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>🥗 La nutrition sportive</h2><p class="details"><strong>Créateur :</strong> XXe siècle<br><strong>Année :</strong> 1970<br><strong>Genre :</strong> Révolutions modernes</p><p>Pâtes avant la course, protéines après : manger devient une partie de l’entraînement.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>🌐 Le sport électronique (eSport)</h2><p class="details"><strong>Créateur :</strong> Années 2000<br><strong>Année :</strong> 2000<br><strong>Genre :</strong> Révolutions modernes</p><p>Des stades pleins pour regarder jouer aux jeux vidéo, avec des bourses de millions de dollars.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>🦿 Les prothèses de course</h2><p class="details"><strong>Créateur :</strong> Oscar Pistorius<br><strong>Année :</strong> 2012<br><strong>Genre :</strong> Révolutions modernes</p><p>Un athlète amputé des deux jambes court aux Jeux olympiques; le débat sur l’avantage technologique fait rage.</p></article>
+            <article class="carte" data-categorie="revolutions"><h2>🥽 Le golf en réalité virtuelle</h2><p class="details"><strong>Créateur :</strong> Quest et simulateurs<br><strong>Année :</strong> années 2020<br><strong>Genre :</strong> Révolutions modernes</p><p>Jouer au golf dans son salon, bâtons propres et balles gratuites — certains y font même des amis.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} sport`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} sport (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
