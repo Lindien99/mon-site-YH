@@ -125,16 +125,17 @@
 
         .carte {
             padding: 1.75rem;
-            border: 1px solid var(--bordure);
+            border: 1px solid #2c1a0e;
             border-radius: 6px;
-            background: var(--carte);
+            background: #D8BD8A;
+            color: #2c1a0e;
             box-shadow: 0 4px 16px var(--ombre);
         }
 
         .carte[hidden] { display: none; }
-        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
-        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
-        .details { color: var(--secondaire); }
+        .carte h2 { margin: 0 0 1rem; color: #2c1a0e; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; color: #2c1a0e; font-size: 1.1rem; }
+        .details { color: #2c1a0e; }
 
         .liens-recherche {
             display: flex;
@@ -149,16 +150,17 @@
             justify-content: center;
             min-height: 44px;
             padding: 0.6rem 1rem;
-            border: 1px solid var(--or);
+            border: 2px solid #2c1a0e;
             border-radius: 999px;
-            color: var(--or);
+            background: transparent;
+            color: #2c1a0e;
             font-size: 1rem;
             font-weight: bold;
             text-decoration: none;
         }
 
-        .lien-recherche:hover { background: var(--fond); }
-        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+        .lien-recherche:hover { background: #2c1a0e; color: #D8BD8A; }
+        .lien-recherche:focus-visible { outline: 3px solid #2c1a0e; outline-offset: 3px; }
 
         .bulle-aide {
             position: sticky;
