@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 épidémies et crises sanitaires qui ont bouleversé les sociétés, de la peste noire à la COVID-19, en passant par Grosse-Île et Montréal.">
+    <title>50 épidémies et crises sanitaires qui ont bouleversé les sociétés — Événements, Crises &amp; Tournants — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Blanc cassé (Programme-Couleurs) */
+        .carte { background: #F7F4EE; color: #2c1a0e; border-color: #d8cfc0; }
+        .carte .details { color: #5a4632; }
+        .carte .avenir { color: #2c1a0e; }
+        .carte .lien-recherche { border-color: #8a640a; color: #2c1a0e; }
+        .carte .lien-recherche:hover { background: rgba(138, 100, 10, 0.12); }
+        .carte .lien-recherche:focus-visible { outline-color: #8a640a; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Événements, Crises &amp; Tournants</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 épidémies et crises sanitaires qui ont bouleversé les sociétés</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De la peste noire à la COVID-19, les maladies qui ont changé le cours de l’histoire</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les épidémies et crises sanitaires par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="pestes" aria-pressed="false">Pestes anciennes</button>
+            <button class="filtre" type="button" data-filtre="variole" aria-pressed="false">Variole, choléra et typhus</button>
+            <button class="filtre" type="button" data-filtre="grippe" aria-pressed="false">Grippe, tuberculose et polio</button>
+            <button class="filtre" type="button" data-filtre="recentes" aria-pressed="false">Épidémies récentes</button>
+            <button class="filtre" type="button" data-filtre="reponses" aria-pressed="false">Crises sanitaires et réponses</button>
+        </div>
+
+        <main class="grille" aria-label="Épidémies et crises sanitaires">
+            <article class="carte" data-categorie="pestes"><h2>🏛️ Peste d’Athènes</h2><p class="details"><strong>Origine :</strong> Athènes, 430 av. J.-C.<br><strong>Famille :</strong> Pestes anciennes</p><p>Pendant la guerre du Péloponnèse, une épidémie ravage Athènes assiégée et emporte Périclès. Thucydide la décrit avec une précision qui fonde l’observation médicale des épidémies.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>🏺 Peste antonine</h2><p class="details"><strong>Origine :</strong> Empire romain, 165-180<br><strong>Famille :</strong> Pestes anciennes</p><p>Rapportée par les légions revenant d’Orient, cette épidémie frappe tout l’Empire romain pendant des années. Elle affaiblit durablement Rome, de l’armée aux campagnes.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>⛪ Peste de Justinien</h2><p class="details"><strong>Origine :</strong> Constantinople, 541-542<br><strong>Famille :</strong> Pestes anciennes</p><p>La peste bubonique atteint Constantinople et tue une part énorme de sa population. Elle marque le début d’une pandémie qui reviendra par vagues pendant deux siècles.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>🐀 Peste noire</h2><p class="details"><strong>Origine :</strong> Europe, 1347-1352<br><strong>Famille :</strong> Pestes anciennes</p><p>Venue d’Asie par les routes commerciales, la peste noire tue environ un tiers des Européens. Villages abandonnés, salaires en hausse : la société médiévale en sort transformée.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>⚓ Peste de Marseille</h2><p class="details"><strong>Origine :</strong> Marseille, 1720<br><strong>Famille :</strong> Pestes anciennes</p><p>Un navire venu du Levant apporte la peste malgré la quarantaine. En quelques mois, près de la moitié des Marseillais meurent, et la Provence dresse un mur de la peste.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>🇬🇧 Grande peste de Londres</h2><p class="details"><strong>Origine :</strong> Londres, 1665-1666<br><strong>Famille :</strong> Pestes anciennes</p><p>La dernière grande peste d’Angleterre tue environ 100 000 Londoniens. Le grand incendie de 1666, en détruisant les quartiers insalubres, aide la ville à repartir autrement.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>🇷🇺 Peste de Moscou</h2><p class="details"><strong>Origine :</strong> Moscou, 1771<br><strong>Famille :</strong> Pestes anciennes</p><p>La peste sème la panique dans la capitale russe et provoque une émeute contre les autorités. Catherine II fait réorganiser la santé publique et les quarantaines.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>🔬 Troisième pandémie de peste</h2><p class="details"><strong>Origine :</strong> Yunnan puis Hong Kong, 1855-1894<br><strong>Famille :</strong> Pestes anciennes</p><p>Partie du Yunnan, la peste gagne les ports du monde entier par bateau à vapeur. À Hong Kong en 1894, Alexandre Yersin identifie le bacille responsable.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>🌉 Peste de San Francisco</h2><p class="details"><strong>Origine :</strong> San Francisco, 1900-1904<br><strong>Famille :</strong> Pestes anciennes</p><p>La peste bubonique apparaît dans le quartier chinois et les autorités tentent d’abord de la cacher. La lutte contre les rats et les puces finit par l’enrayer.</p></article>
+            <article class="carte" data-categorie="pestes"><h2>🇲🇬 Peste de Madagascar</h2><p class="details"><strong>Origine :</strong> Madagascar, 2017<br><strong>Famille :</strong> Pestes anciennes</p><p>Une épidémie de peste pulmonaire, forme la plus contagieuse, frappe même la capitale Antananarivo. Les antibiotiques et la surveillance rapide évitent le pire.</p></article>
+            <article class="carte" data-categorie="variole"><h2>🌎 Variole aux Amériques</h2><p class="details"><strong>Origine :</strong> Amériques, XVIe siècle<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Apportée par les Européens, la variole ravage les peuples autochtones qui n’y ont aucune immunité. Des civilisations entières s’effondrent avant même les batailles.</p></article>
+            <article class="carte" data-categorie="variole"><h2>⚜️ Variole de Montréal</h2><p class="details"><strong>Origine :</strong> Montréal, 1885<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Une épidémie de variole tue des milliers de Montréalais, surtout des enfants des quartiers pauvres. Elle provoque des émeutes contre la vaccination obligatoire et marque le Québec.</p></article>
+            <article class="carte" data-categorie="variole"><h2>🚢 Typhus de Grosse-Île</h2><p class="details"><strong>Origine :</strong> Grosse-Île, Québec, 1847<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Fuyant la famine en Irlande, des milliers d’immigrants arrivent malades du typhus à la station de quarantaine de Grosse-Île. Plus de 5 000 y sont enterrés; le lieu est aujourd’hui un mémorial.</p></article>
+            <article class="carte" data-categorie="variole"><h2>🇮🇳 Première pandémie de choléra</h2><p class="details"><strong>Origine :</strong> Inde, 1817-1824<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Le choléra quitte le delta du Gange et se répand en Asie le long des routes commerciales. C’est la première d’une longue série de pandémies de choléra.</p></article>
+            <article class="carte" data-categorie="variole"><h2>🇫🇷 Choléra à Paris</h2><p class="details"><strong>Origine :</strong> Paris, 1832<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Le choléra tue près de 20 000 Parisiens en quelques mois et sème la peur dans les quartiers populaires. Victor Hugo en fera le décor des misères de son époque.</p></article>
+            <article class="carte" data-categorie="variole"><h2>🍁 Choléra à Québec et Montréal</h2><p class="details"><strong>Origine :</strong> Québec et Montréal, 1832<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Arrivé par les navires d’immigrants, le choléra frappe Québec puis Montréal dès 1832. Les autorités créent des bureaux de santé et des hôpitaux temporaires.</p></article>
+            <article class="carte" data-categorie="variole"><h2>💧 John Snow et la pompe de Broad Street</h2><p class="details"><strong>Origine :</strong> Londres, 1854<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Le médecin John Snow cartographie les morts du choléra et accuse l’eau d’une pompe publique. Son enquête fonde l’épidémiologie moderne.</p></article>
+            <article class="carte" data-categorie="variole"><h2>🇩🇪 Choléra à Hambourg</h2><p class="details"><strong>Origine :</strong> Hambourg, 1892<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Hambourg, qui filtre mal son eau, perd plus de 8 000 habitants pendant que sa voisine Altona, mieux équipée, est épargnée. La leçon pousse l’Europe à assainir l’eau potable.</p></article>
+            <article class="carte" data-categorie="variole"><h2>🇭🇹 Choléra en Haïti</h2><p class="details"><strong>Origine :</strong> Haïti, 2010<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Après le séisme de 2010, le choléra réapparaît en Haïti et tue des milliers de personnes. La crise révèle l’importance vitale de l’eau propre et des égouts.</p></article>
+            <article class="carte" data-categorie="variole"><h2>🌍 Éradication de la variole</h2><p class="details"><strong>Origine :</strong> Monde, 1980<br><strong>Famille :</strong> Variole, choléra et typhus</p><p>Après une campagne mondiale de vaccination, l’OMS déclare la variole éradiquée en 1980. C’est la première maladie humaine éliminée de la planète.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>🤧 Grippe russe</h2><p class="details"><strong>Origine :</strong> Russie puis le monde, 1889-1890<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>Première pandémie de grippe bien documentée à l’ère des chemins de fer et du télégraphe, elle fait le tour du monde en quelques mois.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>🕊️ Grippe espagnole</h2><p class="details"><strong>Origine :</strong> Monde, 1918-1919<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>La pire pandémie de grippe connue tue des dizaines de millions de personnes, souvent de jeunes adultes. Elle frappe au sortir de la Première Guerre mondiale.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>⚜️ Grippe espagnole au Québec</h2><p class="details"><strong>Origine :</strong> Québec, automne 1918<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>Au Québec, la grippe espagnole ferme écoles et églises et tue des milliers de personnes en quelques semaines. Les familles se souviennent encore des convois funéraires.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>🫁 Tuberculose, la « peste blanche »</h2><p class="details"><strong>Origine :</strong> Europe et Amérique, XIXe siècle<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>La tuberculose tue lentement, surtout les jeunes des villes industrielles entassés dans des logements insalubres. Elle inspire sanatoriums, littérature et campagnes d’hygiène.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>💉 BCG et sanatoriums</h2><p class="details"><strong>Origine :</strong> France et Québec, 1921<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>Calmette et Guérin mettent au point le vaccin BCG contre la tuberculose. Au Québec, les sanatoriums accueillent les malades à l’air pur des Laurentides.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>🦿 Poliomyélite et vaccin Salk</h2><p class="details"><strong>Origine :</strong> États-Unis et Canada, 1955<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>La polio paralyse chaque été des milliers d’enfants et remplit les poumons d’acier. Le vaccin de Jonas Salk, annoncé en 1955, change tout en quelques années.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>🌏 Grippe asiatique</h2><p class="details"><strong>Origine :</strong> Asie puis le monde, 1957-1958<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>Née en Chine, cette grippe H2N2 se répand par avion et bateau. Les vaccins, produits en vitesse, montrent la nouvelle capacité de réponse des laboratoires.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>✈️ Grippe de Hong Kong</h2><p class="details"><strong>Origine :</strong> Hong Kong puis le monde, 1968-1969<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>Le virus H3N2 fait le tour du monde à l’ère des voyages de masse. Ses descendants circulent encore chaque hiver dans les grippes saisonnières.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>🍁 Grippe H1N1 au Québec</h2><p class="details"><strong>Origine :</strong> Québec, 2009<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>La pandémie H1N1 pousse le Québec à vacciner massivement sa population en quelques semaines. Les cliniques de vaccination deviennent un souvenir collectif.</p></article>
+            <article class="carte" data-categorie="grippe"><h2>🐔 Grippe aviaire H5N1</h2><p class="details"><strong>Origine :</strong> Asie, depuis 1997<br><strong>Famille :</strong> Grippe, tuberculose et polio</p><p>Ce virus des oiseaux infecte parfois les humains qui vivent près des volailles, avec une mortalité élevée. Il est surveillé de près, de peur d’une nouvelle pandémie.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🎗️ VIH et sida</h2><p class="details"><strong>Origine :</strong> Monde, depuis 1981<br><strong>Famille :</strong> Épidémies récentes</p><p>Le sida apparaît en 1981 et tue des millions de personnes avant l’arrivée des traitements efficaces. La mobilisation des malades transforme la recherche et les droits des patients.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🏥 SRAS à Toronto</h2><p class="details"><strong>Origine :</strong> Toronto, 2003<br><strong>Famille :</strong> Épidémies récentes</p><p>Le SRAS, venu d’Asie par avion, frappe les hôpitaux de Toronto et tue 44 personnes au Canada. Il mène à la création de l’Agence de la santé publique du Canada.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🌍 Ébola en Afrique de l’Ouest</h2><p class="details"><strong>Origine :</strong> Guinée, Sierra Leone, Liberia, 2014-2016<br><strong>Famille :</strong> Épidémies récentes</p><p>La plus grande épidémie d’Ébola connue tue plus de 11 000 personnes. Elle révèle la fragilité des systèmes de santé et accélère les vaccins d’urgence.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🦟 Zika</h2><p class="details"><strong>Origine :</strong> Brésil, 2015-2016<br><strong>Famille :</strong> Épidémies récentes</p><p>Transmis par les moustiques, le virus Zika provoque des malformations chez les nouveau-nés au Brésil. Il inquiète le monde entier à la veille des Jeux de Rio.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🐪 MERS, le coronavirus du Moyen-Orient</h2><p class="details"><strong>Origine :</strong> Arabie saoudite, depuis 2012<br><strong>Famille :</strong> Épidémies récentes</p><p>Ce coronavirus, lié aux dromadaires, cause des pneumonies graves mais se transmet peu entre humains. Il sert d’avertissement avant la COVID-19.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>😷 Pandémie de COVID-19</h2><p class="details"><strong>Origine :</strong> Monde, 2020-2023<br><strong>Famille :</strong> Épidémies récentes</p><p>Le coronavirus SARS-CoV-2 se répand en quelques semaines et confine la planète. Vaccins mis au point en un temps record, télétravail, masques : le quotidien bascule.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>⚜️ COVID-19 au Québec</h2><p class="details"><strong>Origine :</strong> Québec, 2020<br><strong>Famille :</strong> Épidémies récentes</p><p>Au Québec, la première vague frappe durement les CHSLD et les aînés. Points de presse quotidiens, couvre-feu et vaccination massive marquent durablement la mémoire collective.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🦟 Dengue en expansion</h2><p class="details"><strong>Origine :</strong> Tropiques et au-delà, XXIe siècle<br><strong>Famille :</strong> Épidémies récentes</p><p>Transmise par les moustiques, la dengue gagne de nouveaux territoires avec le réchauffement et les voyages. Des centaines de millions d’infections surviennent chaque année.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🔴 Retour de la rougeole</h2><p class="details"><strong>Origine :</strong> Monde, 2019 et depuis<br><strong>Famille :</strong> Épidémies récentes</p><p>Maladie qu’on croyait vaincue par le vaccin, la rougeole revient là où la couverture vaccinale baisse. Elle rappelle que l’immunité collective se protège en continu.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🐵 Mpox (variole simienne)</h2><p class="details"><strong>Origine :</strong> Monde, 2022<br><strong>Famille :</strong> Épidémies récentes</p><p>Le mpox se répand soudainement hors d’Afrique en 2022 et touche de nombreux pays. La vaccination ciblée et l’information font reculer l’épidémie.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>🏰 Quarantaine et lazarets de Venise</h2><p class="details"><strong>Origine :</strong> Venise, XIVe-XV navires<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>Venise impose quarante jours d’isolement aux navires suspects et crée les lazarets, îles-hôpitaux. Le mot « quarantaine » vient de cette invention de santé publique.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>🧼 Semmelweis et le lavage des mains</h2><p class="details"><strong>Origine :</strong> Vienne, 1847<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>Ignaz Semmelweis prouve que les mains des médecins transmettent la fièvre puerpérale aux accouchées. Moqué de son vivant, il est aujourd’hui un héros de l’hygiène.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>🧪 Pasteur, microbes et vaccin contre la rage</h2><p class="details"><strong>Origine :</strong> Paris, 1885<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>Louis Pasteur démontre le rôle des microbes et vaccine le jeune Joseph Meister contre la rage. La microbiologie transforme la médecine et l’agriculture.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>💊 Pénicilline et antibiotiques</h2><p class="details"><strong>Origine :</strong> Londres, 1928, diffusion 1940<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>Alexander Fleming découvre la pénicilline; produite en masse pendant la guerre, elle sauve des millions de vies. L’ère des antibiotiques commence.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>🌐 Création de l’OMS</h2><p class="details"><strong>Origine :</strong> Genève, 1948<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>L’Organisation mondiale de la santé naît au lendemain de la guerre pour coordonner la lutte contre les maladies. Elle pilotera l’éradication de la variole.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>💉 Vaccination de masse</h2><p class="details"><strong>Origine :</strong> Monde, depuis 1974<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>Le Programme élargi de vaccination de l’OMS apporte les vaccins d’enfance partout sur la planète. Des millions d’enfants survivent grâce à ces campagnes.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>💊 Crise des opioïdes</h2><p class="details"><strong>Origine :</strong> Amérique du Nord, depuis les années 2000<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>Les médicaments opioïdes puis le fentanyl provoquent une vague de surdoses, aussi au Québec. Naloxone, prévention et traitement deviennent des priorités de santé publique.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>🌡️ Canicule de 2003 en Europe</h2><p class="details"><strong>Origine :</strong> Europe, été 2003<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>Une chaleur extrême tue environ 70 000 personnes en Europe, surtout des aînés isolés. Les pays créent ensuite des plans canicule et des alertes météo-santé.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>🦠 Résistance aux antibiotiques</h2><p class="details"><strong>Origine :</strong> Monde, XXIe siècle<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>À force d’usage, des bactéries résistent aux antibiotiques et rendent des infections simples dangereuses. C’est l’une des grandes menaces sanitaires du siècle.</p></article>
+            <article class="carte" data-categorie="reponses"><h2>🌱 Une seule santé (One Health)</h2><p class="details"><strong>Origine :</strong> Monde, XXIe siècle<br><strong>Famille :</strong> Crises sanitaires et réponses</p><p>Santé humaine, animale et des écosystèmes sont liées : la plupart des nouvelles épidémies viennent des animaux. « Une seule santé » propose de surveiller les trois ensemble.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} épidémie histoire santé`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} épidémie histoire santé (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
