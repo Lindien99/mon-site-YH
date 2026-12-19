@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 dictionnaires, grammaires et grammairiens qui ont fixé les langues, de Pāṇini à Usito, le dictionnaire du français québécois.">
+    <title>50 dictionnaires, grammaires et grammairiens qui ont fixé les langues — Langues, Écritures &amp; Communications — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Turquoise (Programme-Couleurs) */
+        .carte { background: #006B68; color: #ffffff; border-color: #004f4d; }
+        .carte .details { color: #d9f2f0; }
+        .carte .avenir { color: #ffffff; }
+        .carte .lien-recherche { border-color: #ffffff; color: #ffffff; }
+        .carte .lien-recherche:hover { background: rgba(255, 255, 255, 0.18); }
+        .carte .lien-recherche:focus-visible { outline-color: #ffffff; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Langues, Écritures &amp; Communications</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 dictionnaires, grammaires et grammairiens qui ont fixé les langues</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De Pāṇini à Usito, les livres et les savants qui ont donné leurs règles aux langues</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les dictionnaires et grammaires par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="premiers" aria-pressed="false">Premiers grammairiens</button>
+            <button class="filtre" type="button" data-filtre="fondateurs" aria-pressed="false">Dictionnaires fondateurs</button>
+            <button class="filtre" type="button" data-filtre="grammaires" aria-pressed="false">Grammaires des langues</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Français et Québec</button>
+            <button class="filtre" type="button" data-filtre="monde" aria-pressed="false">Langues du monde et linguistes</button>
+        </div>
+
+        <main class="grille" aria-label="Dictionnaires, grammaires et grammairiens">
+            <article class="carte" data-categorie="premiers"><h2>🪷 Pāṇini et l’Aṣṭādhyāyī</h2><p class="details"><strong>Origine :</strong> Inde, vers le IVe siècle av. J.-C.<br><strong>Famille :</strong> Premiers grammairiens</p><p>En près de 4 000 règles très brèves, Pāṇini décrit le sanskrit avec une précision étonnante. Sa grammaire reste un modèle de rigueur, admiré encore par les linguistes et les informaticiens.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>🏛️ Denys le Thrace</h2><p class="details"><strong>Origine :</strong> Grèce, IIe siècle av. J.-C.<br><strong>Famille :</strong> Premiers grammairiens</p><p>Sa Tékhnè grammatikè est la première grammaire grecque qui nous soit parvenue. Elle définit les parties du discours et servira de modèle pendant plus de mille ans.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>🏺 Varron, De lingua latina</h2><p class="details"><strong>Origine :</strong> Rome, Ier siècle av. J.-C.<br><strong>Famille :</strong> Premiers grammairiens</p><p>Varron étudie l’origine des mots latins et les règles de leur formation. Son œuvre, en partie perdue, fonde l’étude savante de la langue latine.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>📜 Donat, Ars grammatica</h2><p class="details"><strong>Origine :</strong> Rome, IVe siècle<br><strong>Famille :</strong> Premiers grammairiens</p><p>Le manuel de Donat enseigne le latin à des générations d’écoliers du Moyen Âge. « Donat » devient même, dans plusieurs langues, un mot pour désigner une grammaire élémentaire.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>🏛️ Priscien, Institutiones grammaticae</h2><p class="details"><strong>Origine :</strong> Constantinople, vers 526<br><strong>Famille :</strong> Premiers grammairiens</p><p>En dix-huit livres, Priscien décrit la grammaire latine en s’appuyant sur les auteurs classiques. Son traité dominera l’enseignement du latin en Europe médiévale.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>🌙 Sībawayh et le Kitāb</h2><p class="details"><strong>Origine :</strong> Irak, VIIIe siècle<br><strong>Famille :</strong> Premiers grammairiens</p><p>Sībawayh rédige la première grande grammaire de l’arabe, fondée sur l’observation des locuteurs. Son Kitāb, « le Livre », fixe les règles de l’arabe classique.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>✒️ Ælfric, grammaire latin-anglais</h2><p class="details"><strong>Origine :</strong> Angleterre, vers 995<br><strong>Famille :</strong> Premiers grammairiens</p><p>Le moine Ælfric écrit en vieil anglais une grammaire du latin pour ses élèves. C’est un des premiers manuels à expliquer une langue savante dans la langue du peuple.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>📖 Alexandre de Villedieu, le Doctrinale</h2><p class="details"><strong>Origine :</strong> France, 1199<br><strong>Famille :</strong> Premiers grammairiens</p><p>Cette grammaire latine en vers rimés aide les étudiants à mémoriser les règles. Elle sera copiée et imprimée partout en Europe pendant trois siècles.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>🇪🇸 Antonio de Nebrija</h2><p class="details"><strong>Origine :</strong> Espagne, 1492<br><strong>Famille :</strong> Premiers grammairiens</p><p>Nebrija publie la première grammaire imprimée d’une langue européenne moderne, le castillan. L’année même du voyage de Colomb, il pressent que la langue accompagne l’empire.</p></article>
+            <article class="carte" data-categorie="premiers"><h2>⚜️ Geoffroy Tory, Champ fleury</h2><p class="details"><strong>Origine :</strong> France, 1529<br><strong>Famille :</strong> Premiers grammairiens</p><p>Imprimeur et humaniste, Tory défend la beauté et la régularité du français. Il propose des accents et une orthographe plus claire pour la langue du roi.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🖨️ Robert Estienne, Thesaurus</h2><p class="details"><strong>Origine :</strong> Paris, 1531-1538<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Robert Estienne publie de grands dictionnaires latin-français et français-latin. Il donne au français ses premiers outils de référence et popularise l’accent aigu.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🇮🇹 John Florio, dictionnaire italien-anglais</h2><p class="details"><strong>Origine :</strong> Londres, 1598<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Florio recueille des dizaines de milliers de mots italiens avec leurs équivalents anglais. Son dictionnaire nourrit l’anglais de Shakespeare et des voyageurs.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🏛️ Dictionnaire de l’Académie française</h2><p class="details"><strong>Origine :</strong> Paris, 1694<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Après des décennies de travail, les académiciens publient le premier dictionnaire officiel du français. Il fixe l’orthographe et l’usage de la langue de la cour.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🇬🇧 Samuel Johnson, A Dictionary</h2><p class="details"><strong>Origine :</strong> Londres, 1755<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Johnson définit plus de 40 000 mots anglais, illustrés par des citations d’auteurs. Son dictionnaire, œuvre d’un seul homme, fait autorité pendant un siècle.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🇺🇸 Noah Webster, dictionnaire américain</h2><p class="details"><strong>Origine :</strong> États-Unis, 1828<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Webster veut une orthographe propre aux États-Unis : color plutôt que colour. Son dictionnaire aide à forger l’identité linguistique américaine.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🇩🇪 Les frères Grimm, Deutsches Wörterbuch</h2><p class="details"><strong>Origine :</strong> Allemagne, 1854<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Jacob et Wilhelm Grimm, conteurs célèbres, entreprennent le grand dictionnaire historique de l’allemand. L’entreprise ne s’achèvera qu’en 1961, plus d’un siècle plus tard.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>📚 Émile Littré, Dictionnaire de la langue française</h2><p class="details"><strong>Origine :</strong> France, 1863-1872<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Littré retrace l’histoire de chaque mot, exemples d’auteurs à l’appui, en quatre volumes. Son dictionnaire reste une référence pour le français classique.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🌍 Pierre Larousse, Grand dictionnaire universel</h2><p class="details"><strong>Origine :</strong> France, 1866-1876<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Larousse mêle langue, histoire, sciences et arts en quinze volumes illustrés. Sa devise : instruire tout le monde, partout.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🦉 Oxford English Dictionary</h2><p class="details"><strong>Origine :</strong> Oxford, 1884-1928<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Des milliers de bénévoles envoient des citations sur fiches pour retracer chaque mot anglais. Le résultat : le plus grand dictionnaire historique de l’anglais.</p></article>
+            <article class="carte" data-categorie="fondateurs"><h2>🇩🇪 Konrad Duden</h2><p class="details"><strong>Origine :</strong> Allemagne, 1880<br><strong>Famille :</strong> Dictionnaires fondateurs</p><p>Duden publie un dictionnaire orthographique qui unifie l’écriture de l’allemand. Son nom devient, en Allemagne, synonyme de référence pour bien écrire.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>👑 Vaugelas, Remarques sur la langue française</h2><p class="details"><strong>Origine :</strong> France, 1647<br><strong>Famille :</strong> Grammaires des langues</p><p>Vaugelas observe l’usage de la cour et des bons auteurs pour dire ce qui se dit et ce qui ne se dit pas. Il fonde l’idée du « bon usage » en français.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>🧠 Grammaire de Port-Royal</h2><p class="details"><strong>Origine :</strong> France, 1660<br><strong>Famille :</strong> Grammaires des langues</p><p>Arnauld et Lancelot cherchent les règles universelles de la pensée derrière les langues. Leur grammaire générale influence la linguistique jusqu’à nos jours.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>🇺🇸 Lindley Murray, English Grammar</h2><p class="details"><strong>Origine :</strong> Angleterre et États-Unis, 1795<br><strong>Famille :</strong> Grammaires des langues</p><p>Le manuel de Murray enseigne l’anglais à des millions d’écoliers des deux côtés de l’Atlantique. Il fixe les règles scolaires de la grammaire anglaise.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>🔍 Franz Bopp, grammaire comparée</h2><p class="details"><strong>Origine :</strong> Allemagne, 1816<br><strong>Famille :</strong> Grammaires des langues</p><p>En comparant sanskrit, grec, latin et allemand, Bopp prouve leur parenté. Il fonde la linguistique historique et la famille des langues indo-européennes.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>🇮🇸 Rasmus Rask</h2><p class="details"><strong>Origine :</strong> Danemark, 1811<br><strong>Famille :</strong> Grammaires des langues</p><p>Rask décrit l’islandais ancien et compare les langues nordiques à leurs cousines. Pionnier de la grammaire comparée, il voyage jusqu’en Inde pour étudier les manuscrits.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>🌎 Andrés Bello, Gramática castellana</h2><p class="details"><strong>Origine :</strong> Chili, 1847<br><strong>Famille :</strong> Grammaires des langues</p><p>Bello écrit une grammaire de l’espagnol pensée pour l’Amérique hispanique. Elle aide les jeunes républiques à garder une langue commune sans renier leur usage.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>🇧🇪 Maurice Grevisse, Le Bon Usage</h2><p class="details"><strong>Origine :</strong> Belgique, 1936<br><strong>Famille :</strong> Grammaires des langues</p><p>Grevisse recueille les exemples des grands écrivains pour guider l’usage du français. Le Bon Usage devient la bible des professeurs et des correcteurs francophones.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>🇩🇰 Otto Jespersen</h2><p class="details"><strong>Origine :</strong> Danemark, 1924<br><strong>Famille :</strong> Grammaires des langues</p><p>Jespersen étudie comment les langues évoluent vers plus de simplicité. Sa Philosophy of Grammar relie grammaire, logique et usage vivant.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>🇺🇸 Leonard Bloomfield, Language</h2><p class="details"><strong>Origine :</strong> États-Unis, 1933<br><strong>Famille :</strong> Grammaires des langues</p><p>Bloomfield décrit les langues avec la rigueur d’une science, à partir de l’observation. Son livre forme toute une génération de linguistes américains.</p></article>
+            <article class="carte" data-categorie="grammaires"><h2>💬 Noam Chomsky, Structures syntaxiques</h2><p class="details"><strong>Origine :</strong> États-Unis, 1957<br><strong>Famille :</strong> Grammaires des langues</p><p>Chomsky propose que l’esprit humain possède une grammaire innée, commune à toutes les langues. Sa théorie transforme la linguistique moderne.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚜️ Jean Nicot, Thresor de la langue françoyse</h2><p class="details"><strong>Origine :</strong> France, 1606<br><strong>Famille :</strong> Français et Québec</p><p>Nicot, qui a donné son nom à la nicotine, publie le premier grand dictionnaire du français. Il y explique les mots français en français, une nouveauté.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>📕 Antoine Furetière, Dictionnaire universel</h2><p class="details"><strong>Origine :</strong> France, 1690<br><strong>Famille :</strong> Français et Québec</p><p>Furetière inclut les mots des métiers, des sciences et de la vie quotidienne. Exclu de l’Académie, il publie son dictionnaire aux Pays-Bas, avec succès.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>📗 Paul Robert, le Petit Robert</h2><p class="details"><strong>Origine :</strong> France, 1967<br><strong>Famille :</strong> Français et Québec</p><p>Robert définit les mots par leurs relations : synonymes, contraires, familles de mots. Le Petit Robert devient le compagnon de millions de francophones.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🕰️ Alain Rey, Dictionnaire historique</h2><p class="details"><strong>Origine :</strong> France, 1992<br><strong>Famille :</strong> Français et Québec</p><p>Alain Rey raconte la naissance et les voyages de chaque mot français à travers les siècles. Un dictionnaire qui se lit comme un roman de la langue.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Louis-Alexandre Bélisle</h2><p class="details"><strong>Origine :</strong> Québec, 1957<br><strong>Famille :</strong> Français et Québec</p><p>Bélisle publie un dictionnaire général de la langue française au Canada, attentif aux mots d’ici. Il reconnaît la légitimité du français parlé en Amérique.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚜️ Office québécois de la langue française</h2><p class="details"><strong>Origine :</strong> Québec, 1961<br><strong>Famille :</strong> Français et Québec</p><p>Créé pour promouvoir le français, l’Office devient le gardien de la Charte de la langue française. Il propose des termes français pour les réalités nouvelles, comme « courriel ».</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🛠️ Grand dictionnaire terminologique</h2><p class="details"><strong>Origine :</strong> Québec, en ligne depuis 2000<br><strong>Famille :</strong> Français et Québec</p><p>Le GDT de l’Office québécois offre des millions de termes techniques en français et en anglais. C’est l’outil des traducteurs et des travailleurs du Québec.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏰 Claude Poirier et le Trésor du français au Québec</h2><p class="details"><strong>Origine :</strong> Université Laval, 1998<br><strong>Famille :</strong> Français et Québec</p><p>Sous la direction de Claude Poirier, le Dictionnaire historique du français québécois retrace quatre siècles de mots d’ici. Il prouve la richesse et l’ancienneté du français québécois.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Lionel Meney, Dictionnaire québécois-français</h2><p class="details"><strong>Origine :</strong> Québec, 1999<br><strong>Famille :</strong> Français et Québec</p><p>Meney recueille des milliers d’expressions québécoises et les explique aux francophones d’ailleurs. Un pont entre le français du Québec et celui de l’Europe.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>💻 Usito, dictionnaire du français québécois</h2><p class="details"><strong>Origine :</strong> Université de Sherbrooke, 2013<br><strong>Famille :</strong> Français et Québec</p><p>Usito est un dictionnaire en ligne qui décrit le français tel qu’il s’écrit au Québec, avec prononciations et exemples. Il montre que le français d’ici a sa propre norme, bien vivante.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🐉 Xu Shen, Shuowen Jiezi</h2><p class="details"><strong>Origine :</strong> Chine, vers 121<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Xu Shen explique l’origine et la composition de plus de 9 000 caractères chinois. Son dictionnaire fonde l’étude de l’écriture chinoise pour deux mille ans.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🪷 Amarasimha, Amarakosha</h2><p class="details"><strong>Origine :</strong> Inde, vers le Ve siècle<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Ce thésaurus sanskrit, écrit en vers pour être mémorisé, classe les mots par thèmes. Il sert encore aux étudiants de la langue sacrée de l’Inde.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🐎 Mahmud al-Kashgari</h2><p class="details"><strong>Origine :</strong> Asie centrale, 1072<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Al-Kashgari compose le premier dictionnaire des langues turques, avec une carte du monde turc. Il veut montrer que le turc vaut l’arabe en richesse.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🇷🇸 Vuk Karadžić</h2><p class="details"><strong>Origine :</strong> Serbie, 1818<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Karadžić recueille la langue du peuple serbe et réforme son alphabet : un son, une lettre. Son dictionnaire fonde le serbe moderne écrit.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🇫🇮 Elias Lönnrot, dictionnaire finnois</h2><p class="details"><strong>Origine :</strong> Finlande, 1866-1880<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Le compilateur du Kalevala publie aussi le grand dictionnaire finnois-suédois. Il donne au finnois, langue du peuple, ses lettres de noblesse.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🇷🇺 Vladimir Dahl, dictionnaire du russe vivant</h2><p class="details"><strong>Origine :</strong> Russie, 1863-1866<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Dahl parcourt l’empire russe et recueille 200 000 mots, proverbes et expressions du peuple. Son dictionnaire reste un trésor de la langue russe parlée.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🇯🇵 Ōtsuki Fumihiko, Genkai</h2><p class="details"><strong>Origine :</strong> Japon, 1891<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Le Genkai est le premier dictionnaire moderne du japonais, inspiré des modèles européens. Il aide le Japon de l’ère Meiji à fixer sa langue écrite.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🇨🇭 Ferdinand de Saussure</h2><p class="details"><strong>Origine :</strong> Genève, 1916<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Son Cours de linguistique générale, publié par ses élèves, distingue la langue du discours et le signe de la chose. Il fonde la linguistique moderne.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🎼 Roman Jakobson</h2><p class="details"><strong>Origine :</strong> Prague puis Harvard, XXe siècle<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>Jakobson étudie les sons des langues et les fonctions du langage, de la poésie aux aphasiques. Il relie linguistique, littérature et communication.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🌐 Ethnologue, catalogue des langues du monde</h2><p class="details"><strong>Origine :</strong> États-Unis, depuis 1951<br><strong>Famille :</strong> Langues du monde et linguistes</p><p>L’Ethnologue recense plus de 7 000 langues vivantes, leur nombre de locuteurs et leur état de santé. C’est la carte mondiale de la diversité linguistique.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} dictionnaire grammaire langue`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} dictionnaire grammaire langue (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
