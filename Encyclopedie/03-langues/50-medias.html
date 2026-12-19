@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 innovations majeures dans les médias et l’information, de l’imprimerie de Gutenberg au web et à l’intelligence artificielle.">
+    <title>50 innovations majeures dans les médias et l’information (de l’imprimerie au web) — Langues, Écritures &amp; Communications — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Turquoise (Programme-Couleurs) */
+        .carte { background: #006B68; color: #ffffff; border-color: #004f4d; }
+        .carte .details { color: #d9f2f0; }
+        .carte .avenir { color: #ffffff; }
+        .carte .lien-recherche { border-color: #ffffff; color: #ffffff; }
+        .carte .lien-recherche:hover { background: rgba(255, 255, 255, 0.18); }
+        .carte .lien-recherche:focus-visible { outline-color: #ffffff; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Langues, Écritures &amp; Communications</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 innovations majeures dans les médias et l’information (de l’imprimerie au web)</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De la presse de Gutenberg au téléphone intelligent, les inventions qui ont relié les humains</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les innovations par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="imprimerie" aria-pressed="false">Imprimerie et presse</button>
+            <button class="filtre" type="button" data-filtre="sons-images" aria-pressed="false">Sons et images</button>
+            <button class="filtre" type="button" data-filtre="radio-tv" aria-pressed="false">Radio et télévision</button>
+            <button class="filtre" type="button" data-filtre="informatique" aria-pressed="false">Informatique et réseaux</button>
+            <button class="filtre" type="button" data-filtre="web" aria-pressed="false">Web et réseaux sociaux</button>
+        </div>
+
+        <main class="grille" aria-label="Innovations majeures dans les médias et l’information">
+            <article class="carte" data-categorie="imprimerie"><h2>🧩 Caractères mobiles de Bi Sheng</h2><p class="details"><strong>Origine :</strong> Chine, vers 1040<br><strong>Famille :</strong> Imprimerie et presse</p><p>Bi Sheng fabrique des caractères mobiles en argile que l’on compose, imprime, puis réutilise. Quatre siècles avant Gutenberg, la Chine invente l’idée de la page recomposable.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>🖨️ Presse de Gutenberg</h2><p class="details"><strong>Origine :</strong> Mayence, Allemagne, vers 1450<br><strong>Famille :</strong> Imprimerie et presse</p><p>Johannes Gutenberg combine caractères mobiles en métal, encre grasse et presse à vis. Le livre cesse d’être copié à la main et se multiplie par centaines.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>📰 Premier journal imprimé</h2><p class="details"><strong>Origine :</strong> Strasbourg, 1605<br><strong>Famille :</strong> Imprimerie et presse</p><p>La Relation de Johann Carolus paraît chaque semaine : c’est le premier journal au monde. Les nouvelles cessent de voyager seulement de bouche à oreille.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>🗞️ La Gazette de Québec</h2><p class="details"><strong>Origine :</strong> Québec, 1764<br><strong>Famille :</strong> Imprimerie et presse</p><p>Fondée par William Brown et Thomas Gilmore, c’est le premier journal du Québec, bilingue dès sa naissance. Il paraît cinq ans après la Conquête.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>⚙️ Presse à vapeur</h2><p class="details"><strong>Origine :</strong> Londres, 1814<br><strong>Famille :</strong> Imprimerie et presse</p><p>Le journal The Times imprime avec une presse mue par la vapeur : 1 100 feuilles à l’heure. Le journal devient un produit de masse, bon marché.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>🔄 Presse rotative</h2><p class="details"><strong>Origine :</strong> États-Unis, 1843<br><strong>Famille :</strong> Imprimerie et presse</p><p>Richard Hoe fait tourner les cylindres en continu : le papier défile sans s’arrêter. Les grands quotidiens tirent bientôt à des centaines de milliers d’exemplaires.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>⌨️ Linotype</h2><p class="details"><strong>Origine :</strong> États-Unis, 1886<br><strong>Famille :</strong> Imprimerie et presse</p><p>La machine d’Ottmar Mergenthaler compose une ligne entière de plomb d’un coup, au clavier. Un seul ouvrier remplace plusieurs typographes.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>✒️ Le Devoir</h2><p class="details"><strong>Origine :</strong> Montréal, 1910<br><strong>Famille :</strong> Imprimerie et presse</p><p>Henri Bourassa fonde un journal d’idées, indépendant des partis. Plus d’un siècle plus tard, Le Devoir reste une voix majeure du Québec francophone.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>🎨 Impression offset</h2><p class="details"><strong>Origine :</strong> États-Unis, 1903<br><strong>Famille :</strong> Imprimerie et presse</p><p>L’image passe d’une plaque à un rouleau de caoutchouc, puis au papier. L’offset rend l’impression en couleurs rapide et abordable pour livres, affiches et journaux.</p></article>
+            <article class="carte" data-categorie="imprimerie"><h2>📄 Photocopieur Xerox</h2><p class="details"><strong>Origine :</strong> États-Unis, 1959<br><strong>Famille :</strong> Imprimerie et presse</p><p>Le Xerox 914 copie une page en quelques secondes, sur papier ordinaire. Bureaux, écoles et bibliothèques peuvent enfin reproduire un document sur-le-champ.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>📸 Photographie de Daguerre</h2><p class="details"><strong>Origine :</strong> Paris, 1839<br><strong>Famille :</strong> Sons et images</p><p>Le daguerréotype fixe l’image sur une plaque argentée. Pour la première fois, un visage peut être conservé tel qu’il était, sans peintre.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>⚡ Télégraphe électrique</h2><p class="details"><strong>Origine :</strong> États-Unis, 1844<br><strong>Famille :</strong> Sons et images</p><p>Samuel Morse envoie « What hath God wrought » de Washington à Baltimore. Le message voyage désormais à la vitesse de l’éclair, en points et en traits.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>☎️ Téléphone de Bell</h2><p class="details"><strong>Origine :</strong> États-Unis et Canada, 1876<br><strong>Famille :</strong> Sons et images</p><p>Alexander Graham Bell fait passer la voix humaine dans un fil. Le téléphone relie bientôt maisons, bureaux et continents entiers.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>🎙️ Phonographe d’Edison</h2><p class="details"><strong>Origine :</strong> États-Unis, 1877<br><strong>Famille :</strong> Sons et images</p><p>Edison grave sa voix sur un cylindre d’étain et la réécoute. Le son peut enfin être conservé, transporté et rejoué à volonté.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>🎬 Cinéma des frères Lumière</h2><p class="details"><strong>Origine :</strong> Paris, 1895<br><strong>Famille :</strong> Sons et images</p><p>Le Cinématographe projette des images en mouvement devant un public payant. En quelques années, le cinéma devient l’art populaire du XXe siècle.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>🎞️ Office national du film (ONF)</h2><p class="details"><strong>Origine :</strong> Canada, 1939<br><strong>Famille :</strong> Sons et images</p><p>Fondé par John Grierson, l’ONF produit documentaires et films d’animation primés dans le monde entier. Norman McLaren y invente des merveilles image par image.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>🧲 Bande magnétique</h2><p class="details"><strong>Origine :</strong> Allemagne, 1935<br><strong>Famille :</strong> Sons et images</p><p>Le Magnetophon d’AEG enregistre le son sur une bande enduite d’oxyde de fer. On peut effacer, recommencer et monter : la radio et le disque en sont transformés.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>💿 Disque microsillon 33 tours</h2><p class="details"><strong>Origine :</strong> États-Unis, 1948<br><strong>Famille :</strong> Sons et images</p><p>Columbia lance le long jeu en vinyle : plus de vingt minutes de musique par face. L’album devient une œuvre qu’on écoute d’un bout à l’autre.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>📼 Cassette audio</h2><p class="details"><strong>Origine :</strong> Pays-Bas, 1963<br><strong>Famille :</strong> Sons et images</p><p>Philips enferme la bande magnétique dans une petite cassette facile à manipuler. On enregistre la radio, on se fait des compilations, on emporte sa musique partout.</p></article>
+            <article class="carte" data-categorie="sons-images"><h2>🎧 Baladeur Walkman</h2><p class="details"><strong>Origine :</strong> Japon, 1979<br><strong>Famille :</strong> Sons et images</p><p>Sony met la cassette dans la poche, avec des écouteurs légers. Écouter sa musique en marchant, seul dans sa bulle, devient un geste de tous les jours.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>📡 Radio transatlantique de Marconi</h2><p class="details"><strong>Origine :</strong> Terre-Neuve, 1901<br><strong>Famille :</strong> Radio et télévision</p><p>Guglielmo Marconi reçoit à Saint-Jean de Terre-Neuve un signal parti de Cornouailles, en Angleterre. Les ondes traversent l’océan : la radio sans fil est née.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>📻 Radiodiffusion régulière</h2><p class="details"><strong>Origine :</strong> Pittsburgh, États-Unis, 1920<br><strong>Famille :</strong> Radio et télévision</p><p>La station KDKA diffuse les résultats d’une élection présidentielle. La radio entre dans les salons et devient le rendez-vous du soir des familles.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>🍁 Radio-Canada</h2><p class="details"><strong>Origine :</strong> Canada, 1936<br><strong>Famille :</strong> Radio et télévision</p><p>La Société Radio-Canada naît pour relier le pays d’un océan à l’autre, en français et en anglais. Elle deviendra le cœur de la culture médiatique québécoise.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>📺 Télévision électronique</h2><p class="details"><strong>Origine :</strong> États-Unis, 1927-1934<br><strong>Famille :</strong> Radio et télévision</p><p>Philo Farnsworth et Vladimir Zworykin mettent au point la télévision tout électronique. L’image animée entre à la maison, en direct.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>🌈 Télévision en couleurs</h2><p class="details"><strong>Origine :</strong> États-Unis, 1953<br><strong>Famille :</strong> Radio et télévision</p><p>Le système NTSC ajoute la couleur sans rendre les vieux téléviseurs inutiles. Le salon familial ne regardera plus jamais le monde en noir et blanc.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>🏠 Téléroman québécois</h2><p class="details"><strong>Origine :</strong> Québec, 1953<br><strong>Famille :</strong> Radio et télévision</p><p>La Famille Plouffe passe de la radio à la télévision et rassemble le Québec chaque semaine. Le téléroman devient un genre bien d’ici, miroir de la société.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>🛰️ Satellite Telstar</h2><p class="details"><strong>Origine :</strong> Espace, 1962<br><strong>Famille :</strong> Radio et télévision</p><p>Telstar relaie les premières images de télévision en direct entre l’Amérique et l’Europe. Le monde entier peut désormais regarder le même événement au même moment.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>⚜️ Télé-Québec</h2><p class="details"><strong>Origine :</strong> Québec, 1968<br><strong>Famille :</strong> Radio et télévision</p><p>Née sous le nom de Radio-Québec, la télévision publique québécoise mise sur l’éducation et la culture. Passe-Partout y marquera des générations d’enfants.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>📼 Magnétoscope VHS</h2><p class="details"><strong>Origine :</strong> Japon, 1976<br><strong>Famille :</strong> Radio et télévision</p><p>JVC lance le VHS : on enregistre une émission pour la regarder plus tard, et les clubs vidéo fleurissent. Le spectateur choisit enfin son heure.</p></article>
+            <article class="carte" data-categorie="radio-tv"><h2>🕐 Chaîne d’information en continu</h2><p class="details"><strong>Origine :</strong> États-Unis, 1980<br><strong>Famille :</strong> Radio et télévision</p><p>CNN diffuse des nouvelles vingt-quatre heures sur vingt-quatre. L’information ne s’arrête plus jamais, et le direct devient la norme.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>🌐 ARPANET</h2><p class="details"><strong>Origine :</strong> États-Unis, 1969<br><strong>Famille :</strong> Informatique et réseaux</p><p>Quatre ordinateurs universitaires échangent leurs premiers messages. Ce réseau de recherche est l’ancêtre direct d’Internet.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>✉️ Courriel</h2><p class="details"><strong>Origine :</strong> États-Unis, 1971<br><strong>Famille :</strong> Informatique et réseaux</p><p>Ray Tomlinson envoie le premier courriel et choisit le symbole @ pour séparer le nom de la machine. La lettre devient instantanée.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>🔌 Ethernet</h2><p class="details"><strong>Origine :</strong> États-Unis, 1973<br><strong>Famille :</strong> Informatique et réseaux</p><p>Robert Metcalfe relie les ordinateurs d’un même bureau par un câble commun. Le réseau local rend le travail d’équipe numérique possible.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>💻 Micro-ordinateur personnel</h2><p class="details"><strong>Origine :</strong> États-Unis, 1977<br><strong>Famille :</strong> Informatique et réseaux</p><p>L’Apple II met un ordinateur complet sur un bureau de maison. L’informatique sort des grandes salles et entre dans la vie des gens.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>💾 Disque compact (CD)</h2><p class="details"><strong>Origine :</strong> Japon et Pays-Bas, 1982<br><strong>Famille :</strong> Informatique et réseaux</p><p>Sony et Philips gravent la musique en numérique sur un petit disque lu par laser. Le CD-ROM servira aussi à transporter logiciels et encyclopédies entières.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>📱 Téléphone cellulaire portable</h2><p class="details"><strong>Origine :</strong> États-Unis, 1983<br><strong>Famille :</strong> Informatique et réseaux</p><p>Le Motorola DynaTAC, gros comme une brique, permet d’appeler sans fil de presque partout. Le téléphone commence à suivre la personne, pas la maison.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>🖱️ Interface graphique et souris</h2><p class="details"><strong>Origine :</strong> États-Unis, 1984<br><strong>Famille :</strong> Informatique et réseaux</p><p>Le Macintosh popularise fenêtres, icônes et souris, inventés chez Xerox. Plus besoin de taper des commandes : on pointe, on clique.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>💬 Message texte (SMS)</h2><p class="details"><strong>Origine :</strong> Royaume-Uni, 1992<br><strong>Famille :</strong> Informatique et réseaux</p><p>Le premier texto dit simplement « Merry Christmas ». Le petit message écrit deviendra le langage préféré des téléphones du monde entier.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>📍 GPS pour tous</h2><p class="details"><strong>Origine :</strong> États-Unis, 2000<br><strong>Famille :</strong> Informatique et réseaux</p><p>L’armée américaine ouvre la pleine précision du GPS au public. Cartes, trajets et positions exactes deviennent accessibles à chacun.</p></article>
+            <article class="carte" data-categorie="informatique"><h2>☁️ Infonuagique</h2><p class="details"><strong>Origine :</strong> Monde, années 2000<br><strong>Famille :</strong> Informatique et réseaux</p><p>Photos, documents et logiciels vivent sur des serveurs lointains plutôt que sur son propre ordinateur. On retrouve ses affaires de n’importe quel appareil.</p></article>
+            <article class="carte" data-categorie="web"><h2>🕸️ World Wide Web</h2><p class="details"><strong>Origine :</strong> CERN, Suisse, 1989-1991<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>Tim Berners-Lee invente les pages reliées par des liens, et offre son invention gratuitement au monde. Le web devient la bibliothèque universelle.</p></article>
+            <article class="carte" data-categorie="web"><h2>🧭 Navigateur Mosaic</h2><p class="details"><strong>Origine :</strong> États-Unis, 1993<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>Mosaic affiche texte et images sur la même page, au fil du texte. Le web devient beau et facile, et le grand public s’y précipite.</p></article>
+            <article class="carte" data-categorie="web"><h2>🔎 Moteur de recherche Google</h2><p class="details"><strong>Origine :</strong> États-Unis, 1998<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>Google classe les pages selon les liens qu’elles reçoivent. Trouver une aiguille dans l’océan du web prend soudain une fraction de seconde.</p></article>
+            <article class="carte" data-categorie="web"><h2>📚 Wikipédia</h2><p class="details"><strong>Origine :</strong> Monde, 2001<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>Une encyclopédie écrite par des bénévoles, libre et gratuite, dans des centaines de langues. Le savoir se construit désormais en commun, en public.</p></article>
+            <article class="carte" data-categorie="web"><h2>🎙️ Baladodiffusion (podcast)</h2><p class="details"><strong>Origine :</strong> Monde, 2004<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>Des émissions audio à télécharger et écouter quand on veut, sans horaire. La radio devient personnelle, et chacun peut avoir sa propre station.</p></article>
+            <article class="carte" data-categorie="web"><h2>👥 Réseaux sociaux</h2><p class="details"><strong>Origine :</strong> États-Unis, 2004<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>Facebook relie amis, famille et connaissances dans un même fil. La vie sociale, les nouvelles et les débats migrent en ligne.</p></article>
+            <article class="carte" data-categorie="web"><h2>▶️ YouTube</h2><p class="details"><strong>Origine :</strong> États-Unis, 2005<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>Chacun peut publier sa vidéo et être vu par la planète entière. La télévision cesse d’être le seul écran : l’audience devient créatrice.</p></article>
+            <article class="carte" data-categorie="web"><h2>🐦 Microblogage</h2><p class="details"><strong>Origine :</strong> États-Unis, 2006<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>Twitter limite le message à 140 caractères. Témoins, journalistes et citoyens racontent l’événement pendant qu’il se produit.</p></article>
+            <article class="carte" data-categorie="web"><h2>📱 Téléphone intelligent</h2><p class="details"><strong>Origine :</strong> États-Unis, 2007<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>L’iPhone réunit téléphone, appareil photo, cartes, musique et web dans un écran tactile. L’ordinateur de poche devient le compagnon de tous les instants.</p></article>
+            <article class="carte" data-categorie="web"><h2>🤖 Intelligence artificielle générative</h2><p class="details"><strong>Origine :</strong> Monde, 2022<br><strong>Famille :</strong> Web et réseaux sociaux</p><p>ChatGPT répond, écrit, résume et converse en langage naturel. Les machines ne se contentent plus de diffuser l’information : elles la produisent.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} médias information histoire`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} médias information histoire (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
