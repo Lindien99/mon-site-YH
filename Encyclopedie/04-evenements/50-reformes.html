@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 réformes politiques et sociales majeures qui ont émancipé les citoyens, de la Magna Carta au vote des femmes au Québec et à l’assurance maladie.">
+    <title>50 réformes politiques et sociales majeures qui ont émancipé les citoyens — Événements, Crises &amp; Tournants — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Blanc cassé (Programme-Couleurs) */
+        .carte { background: #F7F4EE; color: #2c1a0e; border-color: #d8cfc0; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #2c1a0e; }
+        .carte h2 { color: #2c1a0e; }
+        .carte .details { color: #5a4632; }
+        .carte .avenir { color: #2c1a0e; }
+        .carte .lien-recherche { border-color: #8a640a; color: #2c1a0e; }
+        .carte .lien-recherche:hover { background: rgba(138, 100, 10, 0.12); }
+        .carte .lien-recherche:focus-visible { outline-color: #8a640a; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Événements, Crises &amp; Tournants</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 réformes politiques et sociales majeures qui ont émancipé les citoyens</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De la Magna Carta à la semaine de quatre jours, les réformes qui ont libéré les citoyens</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les réformes par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="droits" aria-pressed="false">Droits et libertés</button>
+            <button class="filtre" type="button" data-filtre="vote" aria-pressed="false">Vote et démocratie</button>
+            <button class="filtre" type="button" data-filtre="travail" aria-pressed="false">Travail et protection sociale</button>
+            <button class="filtre" type="button" data-filtre="education" aria-pressed="false">Éducation et santé</button>
+            <button class="filtre" type="button" data-filtre="recentes" aria-pressed="false">Réformes récentes</button>
+        </div>
+
+        <main class="grille" aria-label="Réformes politiques et sociales">
+            <article class="carte" data-categorie="droits"><h2>📜 Magna Carta</h2><p class="details"><strong>Origine :</strong> Angleterre, 1215<br><strong>Famille :</strong> Droits et libertés</p><p>Les barons forcent le roi Jean à limiter son pouvoir et à respecter des droits écrits. C’est une des racines de l’État de droit moderne.</p></article>
+            <article class="carte" data-categorie="droits"><h2>🗽 Déclaration des droits de l’homme</h2><p class="details"><strong>Origine :</strong> France, 1789<br><strong>Famille :</strong> Droits et libertés</p><p>La Révolution proclame que les hommes naissent libres et égaux en droits. Le texte inspire les constitutions du monde entier.</p></article>
+            <article class="carte" data-categorie="droits"><h2>⛓️ Abolition de l’esclavage dans l’Empire britannique</h2><p class="details"><strong>Origine :</strong> Empire britannique, 1833<br><strong>Famille :</strong> Droits et libertés</p><p>L’esclavage est aboli dans les colonies britanniques, dont le Canada. Des milliers de personnes retrouvent leur liberté.</p></article>
+            <article class="carte" data-categorie="droits"><h2>🇺🇸 Treizième amendement américain</h2><p class="details"><strong>Origine :</strong> États-Unis, 1865<br><strong>Famille :</strong> Droits et libertés</p><p>Après la guerre de Sécession, l’esclavage est aboli partout aux États-Unis. Quatre millions de personnes sont libérées.</p></article>
+            <article class="carte" data-categorie="droits"><h2>🌐 Déclaration universelle des droits de l’homme</h2><p class="details"><strong>Origine :</strong> ONU, 1948<br><strong>Famille :</strong> Droits et libertés</p><p>Après la Seconde Guerre mondiale, les nations proclament les droits de tous les humains. Le Canadien John Humphrey participe à sa rédaction.</p></article>
+            <article class="carte" data-categorie="droits"><h2>✊ Loi sur les droits civiques</h2><p class="details"><strong>Origine :</strong> États-Unis, 1964<br><strong>Famille :</strong> Droits et libertés</p><p>La ségrégation raciale dans les lieux publics et l’emploi devient illégale. C’est la grande victoire du mouvement de Martin Luther King.</p></article>
+            <article class="carte" data-categorie="droits"><h2>⚜️ Charte des droits et libertés de la personne du Québec</h2><p class="details"><strong>Origine :</strong> Québec, 1975<br><strong>Famille :</strong> Droits et libertés</p><p>Le Québec se donne sa propre charte protégeant les droits fondamentaux. Elle interdit la discrimination dans le travail et les services.</p></article>
+            <article class="carte" data-categorie="droits"><h2>🍁 Charte canadienne des droits et libertés</h2><p class="details"><strong>Origine :</strong> Canada, 1982<br><strong>Famille :</strong> Droits et libertés</p><p>Les droits des Canadiens sont inscrits dans la Constitution. Les tribunaux peuvent annuler les lois qui les violent.</p></article>
+            <article class="carte" data-categorie="droits"><h2>🏳️‍🌈 Décriminalisation de l’homosexualité au Canada</h2><p class="details"><strong>Origine :</strong> Canada, 1969<br><strong>Famille :</strong> Droits et libertés</p><p>Le gouvernement Trudeau retire l’homosexualité du Code criminel. « L’État n’a rien à faire dans les chambres à coucher de la nation. »</p></article>
+            <article class="carte" data-categorie="droits"><h2>♀️ Égalité juridique des femmes au Québec</h2><p class="details"><strong>Origine :</strong> Québec, 1964 et 1980<br><strong>Famille :</strong> Droits et libertés</p><p>La femme mariée obtient sa pleine capacité juridique, puis l’égalité des époux dans le mariage. Le Code civil québécois est modernisé.</p></article>
+            <article class="carte" data-categorie="vote"><h2>🗳️ Vote secret</h2><p class="details"><strong>Origine :</strong> Australie, 1856<br><strong>Famille :</strong> Vote et démocratie</p><p>Le bulletin secret protège l’électeur des pressions et des achats de votes. Il se répand ensuite dans toutes les démocraties.</p></article>
+            <article class="carte" data-categorie="vote"><h2>🏛️ Réforme électorale britannique de 1832</h2><p class="details"><strong>Origine :</strong> Royaume-Uni, 1832<br><strong>Famille :</strong> Vote et démocratie</p><p>Le droit de vote s’élargit à la classe moyenne et les bourgs pourris disparaissent. C’est le début de la démocratie parlementaire moderne.</p></article>
+            <article class="carte" data-categorie="vote"><h2>🇫🇷 Suffrage universel masculin en France</h2><p class="details"><strong>Origine :</strong> France, 1848<br><strong>Famille :</strong> Vote et démocratie</p><p>Tous les hommes adultes peuvent voter, sans condition de fortune. Le nombre d’électeurs passe de 250 000 à 9 millions.</p></article>
+            <article class="carte" data-categorie="vote"><h2>♀️ Vote des femmes en Nouvelle-Zélande</h2><p class="details"><strong>Origine :</strong> Nouvelle-Zélande, 1893<br><strong>Famille :</strong> Vote et démocratie</p><p>Premier pays au monde à accorder le vote aux femmes. Le mouvement des suffragettes prend son élan partout.</p></article>
+            <article class="carte" data-categorie="vote"><h2>🍁 Vote des femmes au fédéral canadien</h2><p class="details"><strong>Origine :</strong> Canada, 1918<br><strong>Famille :</strong> Vote et démocratie</p><p>Les Canadiennes obtiennent le droit de vote aux élections fédérales. Elles peuvent aussi se présenter comme députées dès 1920.</p></article>
+            <article class="carte" data-categorie="vote"><h2>⚜️ Vote des femmes au Québec</h2><p class="details"><strong>Origine :</strong> Québec, 1940<br><strong>Famille :</strong> Vote et démocratie</p><p>Après des décennies de lutte menée notamment par Thérèse Casgrain, les Québécoises votent enfin au provincial. Elles votent pour la première fois en 1944.</p></article>
+            <article class="carte" data-categorie="vote"><h2>🪶 Vote des Autochtones au Canada</h2><p class="details"><strong>Origine :</strong> Canada, 1960<br><strong>Famille :</strong> Vote et démocratie</p><p>Les membres des Premières Nations peuvent voter au fédéral sans perdre leur statut. Un droit élémentaire enfin reconnu.</p></article>
+            <article class="carte" data-categorie="vote"><h2>🎂 Droit de vote à 18 ans</h2><p class="details"><strong>Origine :</strong> Canada et Québec, 1970 et 1963<br><strong>Famille :</strong> Vote et démocratie</p><p>Les jeunes de 18 ans obtiennent le droit de vote. Le Québec est précurseur au Canada dès 1963.</p></article>
+            <article class="carte" data-categorie="vote"><h2>🇿🇦 Premières élections libres en Afrique du Sud</h2><p class="details"><strong>Origine :</strong> Afrique du Sud, 1994<br><strong>Famille :</strong> Vote et démocratie</p><p>Après l’apartheid, tous les Sud-Africains votent ensemble pour la première fois. Nelson Mandela devient président.</p></article>
+            <article class="carte" data-categorie="vote"><h2>📊 Scrutin proportionnel</h2><p class="details"><strong>Origine :</strong> Belgique et Europe, 1899<br><strong>Famille :</strong> Vote et démocratie</p><p>Les sièges sont répartis selon le pourcentage de votes de chaque parti. Il donne une voix aux petits partis dans de nombreux pays.</p></article>
+            <article class="carte" data-categorie="travail"><h2>👶 Lois sur le travail des enfants</h2><p class="details"><strong>Origine :</strong> Royaume-Uni et Québec, XIXe siècle<br><strong>Famille :</strong> Travail et protection sociale</p><p>L’âge minimum pour travailler en usine est fixé et les heures des enfants sont limitées. L’école remplace peu à peu l’usine.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🤝 Légalisation des syndicats</h2><p class="details"><strong>Origine :</strong> Canada, 1872<br><strong>Famille :</strong> Travail et protection sociale</p><p>Les syndicats cessent d’être considérés comme des complots criminels. Les ouvriers peuvent s’organiser pour défendre leurs salaires.</p></article>
+            <article class="carte" data-categorie="travail"><h2>⏰ Journée de huit heures</h2><p class="details"><strong>Origine :</strong> Monde, 1919<br><strong>Famille :</strong> Travail et protection sociale</p><p>L’Organisation internationale du travail adopte la journée de huit heures. « Huit heures de travail, huit heures de repos, huit heures de loisirs. »</p></article>
+            <article class="carte" data-categorie="travail"><h2>🏥 Sécurité sociale de Bismarck</h2><p class="details"><strong>Origine :</strong> Allemagne, 1883-1889<br><strong>Famille :</strong> Travail et protection sociale</p><p>Le chancelier Bismarck crée l’assurance maladie, accidents et vieillesse pour les ouvriers. C’est le modèle des États-providence modernes.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🌅 New Deal de Roosevelt</h2><p class="details"><strong>Origine :</strong> États-Unis, 1933-1939<br><strong>Famille :</strong> Travail et protection sociale</p><p>Pour sortir de la Grande Dépression, l’État crée des emplois, des retraites et protège les syndicats. Le rôle du gouvernement change pour toujours.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🏖️ Congés payés en France</h2><p class="details"><strong>Origine :</strong> France, 1936<br><strong>Famille :</strong> Travail et protection sociale</p><p>Les travailleurs obtiennent deux semaines de vacances payées. Des millions de familles découvrent la mer pour la première fois.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🍁 Assurance chômage au Canada</h2><p class="details"><strong>Origine :</strong> Canada, 1940<br><strong>Famille :</strong> Travail et protection sociale</p><p>Après la misère des années 1930, le Canada crée un régime d’assurance chômage. Les travailleurs sans emploi reçoivent enfin un revenu.</p></article>
+            <article class="carte" data-categorie="travail"><h2>👴 Pension de vieillesse au Canada</h2><p class="details"><strong>Origine :</strong> Canada, 1927 et 1951<br><strong>Famille :</strong> Travail et protection sociale</p><p>Une pension est versée aux personnes âgées démunies, puis à tous les Canadiens de 70 ans. La pauvreté des aînés recule fortement.</p></article>
+            <article class="carte" data-categorie="travail"><h2>💵 Salaire minimum</h2><p class="details"><strong>Origine :</strong> Nouvelle-Zélande et Québec, 1894 et 1919<br><strong>Famille :</strong> Travail et protection sociale</p><p>Un plancher légal protège les plus bas salaires. Le Québec adopte le sien pour les femmes dès 1919.</p></article>
+            <article class="carte" data-categorie="travail"><h2>👨‍👩‍👧 Congés parentaux au Québec</h2><p class="details"><strong>Origine :</strong> Québec, 2006<br><strong>Famille :</strong> Travail et protection sociale</p><p>Le Régime québécois d’assurance parentale offre des congés généreux aux deux parents. Le Québec devient un modèle en Amérique du Nord.</p></article>
+            <article class="carte" data-categorie="education"><h2>🏫 École gratuite et obligatoire de Jules Ferry</h2><p class="details"><strong>Origine :</strong> France, 1881-1882<br><strong>Famille :</strong> Éducation et santé</p><p>L’école primaire devient gratuite, laïque et obligatoire pour tous les enfants. L’instruction cesse d’être un privilège.</p></article>
+            <article class="carte" data-categorie="education"><h2>💧 Eau potable et égouts dans les villes</h2><p class="details"><strong>Origine :</strong> Europe et Amérique, XIXe siècle<br><strong>Famille :</strong> Éducation et santé</p><p>Les aqueducs et les égouts font reculer le choléra et la typhoïde. C’est une des réformes qui ont le plus allongé la vie humaine.</p></article>
+            <article class="carte" data-categorie="education"><h2>🏥 NHS, santé publique britannique</h2><p class="details"><strong>Origine :</strong> Royaume-Uni, 1948<br><strong>Famille :</strong> Éducation et santé</p><p>Les soins de santé deviennent gratuits pour tous les citoyens. Le modèle inspire les systèmes publics du monde entier.</p></article>
+            <article class="carte" data-categorie="education"><h2>🍁 Assurance maladie en Saskatchewan puis au Canada</h2><p class="details"><strong>Origine :</strong> Saskatchewan, 1962, Canada, 1966<br><strong>Famille :</strong> Éducation et santé</p><p>Tommy Douglas crée le premier régime public d’assurance maladie en Amérique du Nord. Le Canada l’étend ensuite à tout le pays.</p></article>
+            <article class="carte" data-categorie="education"><h2>⚜️ Révolution tranquille et ministère de l’Éducation</h2><p class="details"><strong>Origine :</strong> Québec, 1960-1964<br><strong>Famille :</strong> Éducation et santé</p><p>Le Québec modernise l’État, crée le ministère de l’Éducation et rend l’école secondaire accessible à tous. « Maîtres chez nous. »</p></article>
+            <article class="carte" data-categorie="education"><h2>🎓 Création des cégeps</h2><p class="details"><strong>Origine :</strong> Québec, 1967<br><strong>Famille :</strong> Éducation et santé</p><p>Le Québec crée un niveau collégial gratuit et ouvert à tous entre le secondaire et l’université. Une invention unique au monde.</p></article>
+            <article class="carte" data-categorie="education"><h2>⚜️ Assurance maladie du Québec</h2><p class="details"><strong>Origine :</strong> Québec, 1970<br><strong>Famille :</strong> Éducation et santé</p><p>La carte soleil permet à tous les Québécois de voir un médecin sans payer. La santé devient un droit, pas un luxe.</p></article>
+            <article class="carte" data-categorie="education"><h2>🏥 Création des CLSC</h2><p class="details"><strong>Origine :</strong> Québec, 1972<br><strong>Famille :</strong> Éducation et santé</p><p>Les centres locaux de services communautaires offrent soins et services sociaux dans chaque quartier. Une idée québécoise de proximité.</p></article>
+            <article class="carte" data-categorie="education"><h2>🧸 Garderies à 7 dollars</h2><p class="details"><strong>Origine :</strong> Québec, 1997<br><strong>Famille :</strong> Éducation et santé</p><p>Les services de garde à contribution réduite permettent à des milliers de mères de travailler. Le modèle est envié dans tout le Canada.</p></article>
+            <article class="carte" data-categorie="education"><h2>📚 Prêts et bourses pour les étudiants</h2><p class="details"><strong>Origine :</strong> Québec et Canada, années 1960<br><strong>Famille :</strong> Éducation et santé</p><p>L’aide financière aux études ouvre l’université aux enfants de familles modestes. Le diplôme ne dépend plus seulement de la richesse des parents.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>⚜️ Charte de la langue française, loi 101</h2><p class="details"><strong>Origine :</strong> Québec, 1977<br><strong>Famille :</strong> Réformes récentes</p><p>Le français devient la langue officielle du travail, de l’affichage et de l’école au Québec. Elle protège l’avenir du français en Amérique.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>👶 Allocation canadienne pour enfants</h2><p class="details"><strong>Origine :</strong> Canada, 2016<br><strong>Famille :</strong> Réformes récentes</p><p>Une allocation mensuelle non imposable aide les familles selon leur revenu. Elle fait reculer la pauvreté des enfants.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>💍 Mariage égal au Canada</h2><p class="details"><strong>Origine :</strong> Canada, 2005<br><strong>Famille :</strong> Réformes récentes</p><p>Le mariage entre personnes de même sexe devient légal dans tout le pays. Le Canada est le quatrième pays au monde à le faire.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🌿 Légalisation du cannabis au Canada</h2><p class="details"><strong>Origine :</strong> Canada, 2018<br><strong>Famille :</strong> Réformes récentes</p><p>Le cannabis récréatif devient légal et réglementé. Le Canada est le deuxième pays au monde à franchir le pas.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🕊️ Aide médicale à mourir</h2><p class="details"><strong>Origine :</strong> Canada et Québec, 2015-2016<br><strong>Famille :</strong> Réformes récentes</p><p>Les personnes en fin de vie peuvent demander l’aide médicale à mourir dans un cadre strict. Le Québec ouvre la voie avec sa loi de 2014.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🔐 Règlement européen sur les données, RGPD</h2><p class="details"><strong>Origine :</strong> Europe, 2018<br><strong>Famille :</strong> Réformes récentes</p><p>Les citoyens reprennent le contrôle de leurs données personnelles sur Internet. Les entreprises du monde entier doivent s’y conformer.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>📵 Droit à la déconnexion</h2><p class="details"><strong>Origine :</strong> France, 2017<br><strong>Famille :</strong> Réformes récentes</p><p>Les salariés peuvent ne pas répondre aux courriels de travail le soir et les fins de semaine. Le repos redevient un droit à l’ère du téléphone.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>🏠 Logement social et coopératives d’habitation</h2><p class="details"><strong>Origine :</strong> Québec, années 1970-1980<br><strong>Famille :</strong> Réformes récentes</p><p>Les coopératives et les HLM offrent des logements abordables gérés par les résidents. Le Québec développe un modèle reconnu.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>♿ Accessibilité universelle</h2><p class="details"><strong>Origine :</strong> Canada, 2019<br><strong>Famille :</strong> Réformes récentes</p><p>La Loi canadienne sur l’accessibilité vise à éliminer les obstacles pour les personnes handicapées. Rampes, transports et services doivent s’adapter.</p></article>
+            <article class="carte" data-categorie="recentes"><h2>📅 Semaine de quatre jours à l’essai</h2><p class="details"><strong>Origine :</strong> Royaume-Uni et ailleurs, 2022<br><strong>Famille :</strong> Réformes récentes</p><p>Des entreprises testent la semaine de quatre jours sans baisse de salaire. La productivité se maintient et le bien-être augmente.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} réforme histoire société citoyens`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} réforme histoire société citoyens (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
