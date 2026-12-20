@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 navires et flottes mythiques qui ont conquis les océans, de la Grande Hermine de Jacques Cartier au Bluenose, en passant par le Titanic.">
+    <title>50 navires et flottes mythiques qui ont conquis les océans — Industrie, Transports &amp; Architecture — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Terracotta (Programme-Couleurs) */
+        .carte { background: #A84F3B; color: #FFF7E8; border-color: #7e3828; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #FFF7E8; }
+        .carte h2 { color: #FFF7E8; }
+        .carte .details { color: #ffe9d6; }
+        .carte .avenir { color: #FFF7E8; }
+        .carte .lien-recherche { background: #FFF7E8; border-color: #FFF7E8; color: #2c1a0e; }
+        .carte .lien-recherche:hover { background: #ffe9d6; }
+        .carte .lien-recherche:focus-visible { outline-color: #FFF7E8; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Industrie, Transports &amp; Architecture</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 navires et flottes mythiques qui ont conquis les océans</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De la Grande Hermine au Bluenose, les navires qui ont ouvert les mers</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les navires et flottes par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="anciens" aria-pressed="false">Navires anciens et de découverte</button>
+            <button class="filtre" type="button" data-filtre="voiliers" aria-pressed="false">Grands voiliers et clippers</button>
+            <button class="filtre" type="button" data-filtre="paquebots" aria-pressed="false">Paquebots et vapeurs légendaires</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Navires du Québec et du Canada</button>
+            <button class="filtre" type="button" data-filtre="modernes" aria-pressed="false">Navires de guerre et géants modernes</button>
+        </div>
+
+        <main class="grille" aria-label="Navires et flottes mythiques">
+            <article class="carte" data-categorie="anciens"><h2>🏺 Trirème grecque</h2><p class="details"><strong>Origine :</strong> Grèce, Ve siècle av. J.-C.<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>Trois rangs de rameurs propulsent ce navire de guerre effilé, armé d’un éperon de bronze. À Salamine, les trirèmes d’Athènes repoussent la flotte perse et sauvent la démocratie naissante.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🦅 Galère romaine</h2><p class="details"><strong>Origine :</strong> Rome, Ier siècle av. J.-C.<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>Rome transforme ses galères en forteresses flottantes, avec tours et passerelles d’abordage. Après Actium, la Méditerranée devient un lac romain pendant des siècles.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🛡️ Drakkar viking</h2><p class="details"><strong>Origine :</strong> Scandinavie, IXe siècle<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>Long, léger et capable de remonter les rivières, le drakkar emmène les Vikings de l’Islande au Groenland, puis jusqu’à Terre-Neuve, cinq siècles avant Christophe Colomb.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🐉 Jonques de Zheng He</h2><p class="details"><strong>Origine :</strong> Chine, 1405-1433<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>Les immenses jonques de l’amiral Zheng He sillonnent l’océan Indien jusqu’en Afrique. Certaines auraient mesuré plus de 100 mètres, les plus grands navires en bois de leur époque.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>⛵ Santa María de Christophe Colomb</h2><p class="details"><strong>Origine :</strong> Espagne, 1492<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>La plus grande des trois caravelles de Colomb traverse l’Atlantique en 36 jours. Échouée à Hispaniola le soir de Noël, elle est démontée pour bâtir le premier fort du Nouveau Monde.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>⚜️ Grande Hermine de Jacques Cartier</h2><p class="details"><strong>Origine :</strong> Saint-Malo, 1535<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>C’est à bord de la Grande Hermine que Jacques Cartier remonte le Saint-Laurent jusqu’à Stadaconé, près de l’actuelle ville de Québec. Le fleuve entre alors dans les cartes européennes.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🌍 Victoria de Magellan</h2><p class="details"><strong>Origine :</strong> Espagne, 1519-1522<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>Partie avec cinq navires, la Victoria est la seule à revenir : premier tour du monde bouclé par Juan Sebastián Elcano après la mort de Magellan aux Philippines.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>💰 Galion de Manille</h2><p class="details"><strong>Origine :</strong> Pacifique, 1565-1815<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>Pendant 250 ans, ces galions relient Manille à Acapulco, chargés d’argent américain contre soieries et porcelaines d’Asie. La première route commerciale vraiment mondiale.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🕊️ Mayflower</h2><p class="details"><strong>Origine :</strong> Angleterre, 1620<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>Ce modeste navire marchand emmène 102 passagers vers l’Amérique. À bord, les Pères pèlerins signent un pacte de gouvernement qui marquera l’histoire des États-Unis.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🧭 Endeavour du capitaine Cook</h2><p class="details"><strong>Origine :</strong> Angleterre, 1768-1771<br><strong>Famille :</strong> Navires anciens et de découverte</p><p>James Cook cartographie la Nouvelle-Zélande et la côte est de l’Australie à bord de ce charbonnier transformé. Ses cartes, d’une précision étonnante, serviront pendant un siècle.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🇬🇧 HMS Victory de Nelson</h2><p class="details"><strong>Origine :</strong> Angleterre, 1765<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Navire amiral de Nelson à Trafalgar en 1805, ce vaisseau de 104 canons est le plus ancien navire de guerre encore en service. Il repose en cale sèche à Portsmouth.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🇺🇸 USS Constitution</h2><p class="details"><strong>Origine :</strong> Boston, 1797<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Surnommée « Old Ironsides » parce que les boulets rebondissaient sur sa coque de chêne, la frégate américaine navigue toujours, plus de 225 ans après son lancement.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🍵 Cutty Sark</h2><p class="details"><strong>Origine :</strong> Écosse, 1869<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Le plus célèbre des clippers du thé file à plus de 17 nœuds entre la Chine et Londres. Conservé à Greenwich, il témoigne de l’âge d’or de la voile marchande.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🍁 Clipper Marco Polo</h2><p class="details"><strong>Origine :</strong> Saint-Jean, Nouveau-Brunswick, 1851<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Construit au Nouveau-Brunswick, ce clipper canadien bat le record du tour du monde en moins de six mois. On le surnommait « le navire le plus rapide du monde ».</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🧊 Fram de Nansen et Amundsen</h2><p class="details"><strong>Origine :</strong> Norvège, 1892<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Conçu pour se laisser soulever par les glaces sans être écrasé, le Fram emmène Nansen vers le pôle Nord, puis Amundsen vers l’Antarctique. Aucun navire en bois n’est allé si loin aux deux pôles.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>⛵ Gjøa d’Amundsen</h2><p class="details"><strong>Origine :</strong> Norvège, 1903-1906<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Ce petit sloop de pêche de 21 mètres est le premier navire à franchir le passage du Nord-Ouest, entre l’Atlantique et le Pacifique, à travers l’Arctique canadien.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🇫🇷 Trois-mâts Belem</h2><p class="details"><strong>Origine :</strong> Nantes, 1896<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Dernier grand voilier marchand français encore navigant, le Belem a transporté cacao et sucre des Antilles. Il sert aujourd’hui de navire-école et de vitrine de la marine à voile.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🇮🇹 Amerigo Vespucci</h2><p class="details"><strong>Origine :</strong> Italie, 1931<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Navire-école de la marine italienne, surnommé « le plus beau navire du monde ». Ses voiles et ses cordages exigent le travail de dizaines de marins, comme autrefois.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🇷🇺 Sedov</h2><p class="details"><strong>Origine :</strong> Allemagne puis Russie, 1921<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Le plus grand voilier-école encore en activité, long de 117 mètres. Il a doublé le cap Horn et navigué sous pavillon allemand, soviétique, puis russe.</p></article>
+            <article class="carte" data-categorie="voiliers"><h2>🏴‍☠️ Flotte de Barbe Noire</h2><p class="details"><strong>Origine :</strong> Carolines, 1718<br><strong>Famille :</strong> Grands voiliers et clippers</p><p>Le Queen Anne’s Revenge, navire amiral du pirate Barbe Noire, terrorise les côtes américaines pendant quelques mois. Son épave, retrouvée en 1996, livre encore ses secrets.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>⚙️ Great Eastern</h2><p class="details"><strong>Origine :</strong> Angleterre, 1858<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Géant de fer de 211 mètres conçu par Brunel, il est si grand qu’il servira à poser le premier câble télégraphique transatlantique, en 1866. Un navire en avance de cinquante ans.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>🗽 Lusitania</h2><p class="details"><strong>Origine :</strong> Angleterre, 1907<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Paquebot de luxe torpillé par un sous-marin allemand en 1915, avec près de 1200 morts. Son naufrage choque l’Amérique et pèse sur son entrée dans la Grande Guerre.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>🧊 Titanic</h2><p class="details"><strong>Origine :</strong> Belfast, 1912<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Le plus grand paquebot de son temps coule dès son voyage inaugural, après avoir heurté un iceberg au large de Terre-Neuve. Plus de 1500 personnes périssent, et les règles de sécurité maritime changent pour toujours.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>🇫🇷 Normandie</h2><p class="details"><strong>Origine :</strong> Saint-Nazaire, 1935<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Chef-d’œuvre de l’Art déco et Ruban bleu de l’Atlantique, le Normandie est le paquebot le plus élégant de son époque. Il brûle à New York en 1942, pendant sa conversion en transport de troupes.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>👑 Queen Mary</h2><p class="details"><strong>Origine :</strong> Écosse, 1936<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Ce géant britannique transporte un million de soldats pendant la guerre, surnommé « le fantôme gris ». Il est aujourd’hui un hôtel flottant amarré à Long Beach, en Californie.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>🇺🇸 SS United States</h2><p class="details"><strong>Origine :</strong> États-Unis, 1952<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Le paquebot le plus rapide de l’histoire : il traverse l’Atlantique en moins de trois jours et demi, un record toujours debout. Il attend depuis des décennies un nouveau destin.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>🇫🇷 Paquebot France</h2><p class="details"><strong>Origine :</strong> Saint-Nazaire, 1962<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Dernier grand paquebot français, lancé par le général de Gaulle. Devenu Norway puis démoli en Inde, il reste un symbole du luxe et du savoir-faire des chantiers de Saint-Nazaire.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>👑 Queen Elizabeth 2</h2><p class="details"><strong>Origine :</strong> Écosse, 1969<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Pendant près de quarante ans, le QE2 relie Southampton à New York et fait le tour du monde chaque hiver. Il a transporté des troupes aux Malouines et accueilli des millions de passagers.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>☢️ NS Savannah</h2><p class="details"><strong>Origine :</strong> États-Unis, 1962<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Premier navire marchand à propulsion nucléaire, vitrine de l’atome pacifique du président Eisenhower. Trop coûteux, il finit sa carrière comme musée à Baltimore.</p></article>
+            <article class="carte" data-categorie="paquebots"><h2>🛳️ Icon of the Seas</h2><p class="details"><strong>Origine :</strong> Finlande, 2024<br><strong>Famille :</strong> Paquebots et vapeurs légendaires</p><p>Le plus grand navire de croisière du monde : 365 mètres, 20 étages, des parcs aquatiques et plus de 7000 passagers. Une véritable ville flottante des Caraïbes.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🛶 Canot de voyageur</h2><p class="details"><strong>Origine :</strong> Québec, XVIIe-XIXe siècle<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Long de 10 mètres et porté à dos d’homme dans les portages, le grand canot d’écorce des voyageurs relie Montréal aux Grands Lacs et au Nord-Ouest. Le commerce des fourrures repose sur ses épaules.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⛵ Goélettes du Saint-Laurent</h2><p class="details"><strong>Origine :</strong> Québec, XIXe-XXe siècle<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Ces voiliers en bois, construits dans les villages riverains, transportent bois, provisions et passagers le long du fleuve et du golfe. Le Saint-Laurent est leur grande route.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚓ Empress of Ireland</h2><p class="details"><strong>Origine :</strong> Saint-Laurent, 1914<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Ce paquebot coule en 14 minutes près de Rimouski, après une collision dans le brouillard. Plus de 1000 personnes périssent : la pire catastrophe maritime de l’histoire du Canada, éclipsée par la guerre qui commence.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🎣 Bluenose</h2><p class="details"><strong>Origine :</strong> Lunenburg, Nouvelle-Écosse, 1921<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Goélette de pêche devenue championne des courses de l’Atlantique Nord, le Bluenose orne encore la pièce canadienne de dix cents. Son héritier, Bluenose II, navigue toujours.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Corvette HMCS Sackville</h2><p class="details"><strong>Origine :</strong> Canada, 1941<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Dernière corvette de la bataille de l’Atlantique encore à flot, elle escorte les convois entre le Canada et l’Europe. Elle est conservée à Halifax comme mémorial naval.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Destroyer HMCS Haida</h2><p class="details"><strong>Origine :</strong> Canada, 1943<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Le navire de guerre canadien le plus décoré : il coule 14 bâtiments ennemis pendant la guerre. Conservé à Hamilton, il rappelle le rôle du Canada dans la bataille de l’Atlantique.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧊 Brise-glace Louis S. St-Laurent</h2><p class="details"><strong>Origine :</strong> Canada, 1969<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Le plus puissant brise-glace de la Garde côtière canadienne ouvre la voie dans l’Arctique et sur le Saint-Laurent l’hiver. Il porte le nom d’un premier ministre du Canada.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🔬 NGCC Amundsen</h2><p class="details"><strong>Origine :</strong> Québec, 2003<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Brise-glace et navire de recherche scientifique, il passe des hivers entiers prisonnier des glaces de l’Arctique canadien pour étudier le climat. Le Canada y mène ses grandes expéditions nordiques.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⛴️ Traversiers du Saint-Laurent</h2><p class="details"><strong>Origine :</strong> Québec, depuis le XIXe siècle<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>De Québec-Lévis à Matane-Baie-Comeau, les traversiers relient les deux rives du fleuve en toutes saisons, même au milieu des glaces. Pour bien des villages, c’est le lien vital avec l’autre rive.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚜️ Paquebot fluvial Jacques-Cartier</h2><p class="details"><strong>Origine :</strong> Québec, XXe siècle<br><strong>Famille :</strong> Navires du Québec et du Canada</p><p>Les grands bateaux blancs de la Canada Steamship Lines remontent le Saint-Laurent et le Saguenay, chargés de touristes émerveillés par les fjords et les baleines. L’âge d’or des croisières fluviales au Québec.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🇯🇵 Cuirassé Yamato</h2><p class="details"><strong>Origine :</strong> Japon, 1941<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>Le plus grand cuirassé jamais construit, avec des canons de 460 millimètres. Envoyé en mission suicide vers Okinawa en 1945, il coule sous les bombes et torpilles américaines.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🇩🇪 Cuirassé Bismarck</h2><p class="details"><strong>Origine :</strong> Allemagne, 1940<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>La fierté de la marine allemande coule le Hood britannique dès sa première sortie, puis est traqué par toute la flotte anglaise. Il sombre après trois jours de poursuite, en mai 1941.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🇺🇸 Cuirassé USS Missouri</h2><p class="details"><strong>Origine :</strong> États-Unis, 1944<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>C’est à son bord, en baie de Tokyo, que le Japon signe sa reddition le 2 septembre 1945. Le Missouri sert encore pendant la guerre du Golfe, presque cinquante ans plus tard.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>✈️ Porte-avions USS Enterprise</h2><p class="details"><strong>Origine :</strong> États-Unis, 1961<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>Premier porte-avions à propulsion nucléaire, long de 342 mètres, il peut naviguer plus de vingt ans sans refaire le plein. Son nom vient du navire légendaire de la guerre du Pacifique.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>✈️ Porte-avions Charles de Gaulle</h2><p class="details"><strong>Origine :</strong> France, 2001<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>Seul porte-avions nucléaire européen, il projette la puissance française de la Méditerranée à l’océan Indien. Ses Rafale décollent grâce à deux catapultes à vapeur.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🐋 Sous-marin USS Nautilus</h2><p class="details"><strong>Origine :</strong> États-Unis, 1955<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>Premier sous-marin nucléaire, il passe sous la banquise du pôle Nord en 1958. L’atome donne aux sous-marins une endurance presque illimitée sous l’eau.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🌊 Calypso de Cousteau</h2><p class="details"><strong>Origine :</strong> France, 1950<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>Ancien dragueur de mines transformé par le commandant Cousteau, la Calypso fait découvrir les océans à des millions de téléspectateurs. Un navire devenu symbole de la protection des mers.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🛢️ Supertanker Seawise Giant</h2><p class="details"><strong>Origine :</strong> Japon, 1979<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>Le plus long navire jamais construit : 458 mètres, plus que la hauteur de l’Empire State Building. Endommagé pendant la guerre Iran-Irak, il finit démoli en Inde.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>📦 Porte-conteneurs Emma Mærsk</h2><p class="details"><strong>Origine :</strong> Danemark, 2006<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>À son lancement, le plus grand porte-conteneurs du monde, capable d’emporter 15 000 conteneurs. Ces géants transportent l’essentiel du commerce mondial, à bas prix.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🧊 Brise-glace nucléaire Arktika</h2><p class="details"><strong>Origine :</strong> Russie, 1977<br><strong>Famille :</strong> Navires de guerre et géants modernes</p><p>Premier navire de surface à atteindre le pôle Nord, en brisant des glaces de plusieurs mètres. La Russie reste le seul pays à exploiter une flotte de brise-glaces nucléaires.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} navire histoire`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} navire histoire (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
