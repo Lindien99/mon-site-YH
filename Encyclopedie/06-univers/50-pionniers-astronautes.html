@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 pionniers et astronautes qui ont touché les étoiles, de Gagarine et Armstrong aux Canadiens de l’espace et à l’équipage d’Artémis II.">
+    <title>50 pionniers et astronautes qui ont touché les étoiles — Univers, Cosmos &amp; Exploration spatiale — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Bleu nuit (Programme-Couleurs) */
+        .carte { background: #172A46; color: #F5F7FA; border-color: #0d1a2e; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #F5F7FA; }
+        .carte h2 { color: #F5F7FA; }
+        .carte .details { color: #c9d8ee; }
+        .carte .avenir { color: #F5F7FA; }
+        .carte .lien-recherche { background: #F5F7FA; border-color: #F5F7FA; color: #172A46; }
+        .carte .lien-recherche:hover { background: #dbe7f7; }
+        .carte .lien-recherche:focus-visible { outline-color: #F5F7FA; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Univers, Cosmos &amp; Exploration spatiale</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 pionniers et astronautes qui ont touché les étoiles</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De Gagarine à Artémis II, les femmes et les hommes qui ont quitté la Terre</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les pionniers et astronautes par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="pionniers" aria-pressed="false">Les pionniers du ciel et de l’espace</button>
+            <button class="filtre" type="button" data-filtre="lune" aria-pressed="false">Vers la Lune</button>
+            <button class="filtre" type="button" data-filtre="stations" aria-pressed="false">Stations et navettes</button>
+            <button class="filtre" type="button" data-filtre="canada" aria-pressed="false">Le Canada dans l’espace</button>
+            <button class="filtre" type="button" data-filtre="demain" aria-pressed="false">Aujourd’hui et demain</button>
+        </div>
+
+        <main class="grille" aria-label="Pionniers et astronautes qui ont touché les étoiles">
+            <article class="carte" data-categorie="pionniers"><h2>📐 Constantin Tsiolkovski</h2><p class="details"><strong>Repère :</strong> Russie, l’équation des fusées en 1903<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Instituteur presque sourd, il a imaginé les fusées, les stations spatiales et les voyages vers les planètes bien avant qu’ils existent. Son équation dit encore aujourd’hui combien de carburant il faut pour aller dans l’espace.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🧪 Robert Goddard</h2><p class="details"><strong>Repère :</strong> États-Unis, première fusée à carburant liquide en 1926<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Dans un champ du Massachusetts, sa petite fusée à essence et oxygène liquide n’a volé que quelques secondes, mais elle a ouvert la voie. On l’appelle le père des fusées modernes.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🚀 Hermann Oberth</h2><p class="details"><strong>Repère :</strong> Allemagne, théoricien des vols spatiaux<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Son livre de 1923 expliquait comment quitter la Terre et vivre dans une station en orbite. Il a inspiré toute une génération d’ingénieurs, dont Wernher von Braun.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🌕 Wernher von Braun</h2><p class="details"><strong>Repère :</strong> Allemagne puis États-Unis, les fusées V2 et Saturn V<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Il a d’abord construit les fusées V2 pendant la guerre, puis, aux États-Unis, la gigantesque Saturn V qui a emmené les astronautes vers la Lune. Un génie de l’ingénierie à l’histoire compliquée.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🛰️ Sergueï Korolev</h2><p class="details"><strong>Repère :</strong> URSS, le constructeur en chef<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Resté secret de son vivant, il a dirigé le programme soviétique : premier satellite Spoutnik en 1957, puis le vol de Gagarine. Sans lui, l’URSS n’aurait pas pris la tête de la course à l’espace.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🌍 Youri Gagarine</h2><p class="details"><strong>Repère :</strong> URSS, premier humain dans l’espace en 1961<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Le 12 avril 1961, ce pilote de 27 ans a fait un tour complet de la Terre en 108 minutes à bord de Vostok 1. Son sourire est devenu le symbole du début de l’ère spatiale.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🇺🇸 Alan Shepard</h2><p class="details"><strong>Repère :</strong> États-Unis, premier Américain dans l’espace en 1961<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Trois semaines après Gagarine, il a fait un saut de 15 minutes au-dessus de l’atmosphère. Dix ans plus tard, il marchait sur la Lune et y frappait une balle de golf.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🔵 John Glenn</h2><p class="details"><strong>Repère :</strong> États-Unis, premier Américain en orbite en 1962<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Il a fait trois tours de la Terre dans sa petite capsule Friendship 7. En 1998, à 77 ans, il est retourné dans l’espace à bord de la navette, le plus vieil astronaute de son temps.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>👩‍🚀 Valentina Terechkova</h2><p class="details"><strong>Repère :</strong> URSS, première femme dans l’espace en 1963<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Ouvrière du textile et parachutiste, elle a passé presque trois jours en orbite à bord de Vostok 6. Il faudra attendre vingt ans avant qu’une autre femme, Sally Ride, parte à son tour.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🚶 Alexeï Leonov</h2><p class="details"><strong>Repère :</strong> URSS, première sortie dans l’espace en 1965<br><strong>Famille :</strong> Les pionniers du ciel et de l’espace</p><p>Attaché par un câble, il a flotté douze minutes hors de sa capsule, premier humain à marcher dans le vide. Sa combinaison avait gonflé et il a failli ne pas pouvoir rentrer.</p></article>
+            <article class="carte" data-categorie="lune"><h2>👣 Neil Armstrong</h2><p class="details"><strong>Repère :</strong> États-Unis, premier pas sur la Lune en 1969<br><strong>Famille :</strong> Vers la Lune</p><p>Le 20 juillet 1969, il a posé le pied sur la Lune en disant : « Un petit pas pour l’homme, un bond de géant pour l’humanité. » Pilote d’essai calme et modeste, il est devenu une légende malgré lui.</p></article>
+            <article class="carte" data-categorie="lune"><h2>🌕 Buzz Aldrin</h2><p class="details"><strong>Repère :</strong> États-Unis, deuxième homme sur la Lune<br><strong>Famille :</strong> Vers la Lune</p><p>Pilote du module lunaire d’Apollo 11, il a rejoint Armstrong sur la surface quelques minutes plus tard. Il a passé des décennies à imaginer comment les humains pourraient aller jusqu’à Mars.</p></article>
+            <article class="carte" data-categorie="lune"><h2>🛰️ Michael Collins</h2><p class="details"><strong>Repère :</strong> États-Unis, le gardien d’Apollo 11<br><strong>Famille :</strong> Vers la Lune</p><p>Pendant que ses deux compagnons marchaient sur la Lune, il tournait seul autour d’elle dans la capsule Columbia. Il disait ne s’être jamais senti seul : il veillait sur le retour de ses amis.</p></article>
+            <article class="carte" data-categorie="lune"><h2>🎯 Pete Conrad</h2><p class="details"><strong>Repère :</strong> États-Unis, Apollo 12 en 1969<br><strong>Famille :</strong> Vers la Lune</p><p>Troisième homme sur la Lune, il a posé son module tout près d’une sonde automatique arrivée avant lui, une prouesse de précision. Petit de taille, il a plaisanté en descendant l’échelle : c’était un petit pas pour lui aussi.</p></article>
+            <article class="carte" data-categorie="lune"><h2>🎨 Alan Bean</h2><p class="details"><strong>Repère :</strong> États-Unis, Apollo 12, astronaute et peintre<br><strong>Famille :</strong> Vers la Lune</p><p>Quatrième marcheur lunaire, il a ensuite quitté la NASA pour peindre la Lune qu’il avait vue de ses yeux. Ses tableaux contiennent même un peu de poussière lunaire ramenée sur ses vêtements.</p></article>
+            <article class="carte" data-categorie="lune"><h2>🛟 Jim Lovell</h2><p class="details"><strong>Repère :</strong> États-Unis, Apollo 8 et Apollo 13<br><strong>Famille :</strong> Vers la Lune</p><p>Il a tourné autour de la Lune dès 1968 avec Apollo 8, puis commandé Apollo 13, dont l’explosion en route a failli tuer l’équipage. Son sang-froid a permis de ramener tout le monde vivant.</p></article>
+            <article class="carte" data-categorie="lune"><h2>👋 Gene Cernan</h2><p class="details"><strong>Repère :</strong> États-Unis, dernier homme sur la Lune en 1972<br><strong>Famille :</strong> Vers la Lune</p><p>Commandant d’Apollo 17, il a été le dernier à remonter dans le module, en décembre 1972. Personne n’a remis les pieds sur la Lune depuis, mais la mission Artémis prépare le retour.</p></article>
+            <article class="carte" data-categorie="lune"><h2>⛰️ Harrison Schmitt</h2><p class="details"><strong>Repère :</strong> États-Unis, géologue d’Apollo 17<br><strong>Famille :</strong> Vers la Lune</p><p>Seul scientifique professionnel à avoir marché sur la Lune, il y a ramassé des roches et découvert un sol orange, trace d’anciennes éruptions volcaniques. Il a prouvé la valeur d’envoyer des savants là-haut.</p></article>
+            <article class="carte" data-categorie="lune"><h2>💻 Margaret Hamilton</h2><p class="details"><strong>Repère :</strong> États-Unis, le logiciel d’Apollo<br><strong>Famille :</strong> Vers la Lune</p><p>À la tête de l’équipe du MIT qui programmait l’ordinateur d’Apollo, elle a inventé des méthodes pour que le logiciel ne plante jamais au mauvais moment. Pendant l’alunissage, son programme a sauvé la mission malgré les alarmes.</p></article>
+            <article class="carte" data-categorie="lune"><h2>🧮 Katherine Johnson</h2><p class="details"><strong>Repère :</strong> États-Unis, calculatrice de la NASA<br><strong>Famille :</strong> Vers la Lune</p><p>Mathématicienne afro-américaine, elle calculait à la main les trajectoires des capsules Mercury et Apollo. John Glenn avait exigé qu’elle vérifie personnellement les chiffres avant son vol.</p></article>
+            <article class="carte" data-categorie="stations"><h2>👩‍🚀 Sally Ride</h2><p class="details"><strong>Repère :</strong> États-Unis, première Américaine dans l’espace en 1983<br><strong>Famille :</strong> Stations et navettes</p><p>Physicienne de 32 ans, elle a volé deux fois à bord de la navette Challenger. Après la NASA, elle a consacré sa vie à encourager les jeunes filles vers les sciences.</p></article>
+            <article class="carte" data-categorie="stations"><h2>🚀 Guion Bluford</h2><p class="details"><strong>Repère :</strong> États-Unis, premier Afro-Américain dans l’espace en 1983<br><strong>Famille :</strong> Stations et navettes</p><p>Pilote de chasse et ingénieur, il a participé à quatre missions de navette. Son vol a ouvert la porte à une nouvelle génération d’astronautes de toutes origines.</p></article>
+            <article class="carte" data-categorie="stations"><h2>🔬 Mae Jemison</h2><p class="details"><strong>Repère :</strong> États-Unis, première Afro-Américaine dans l’espace en 1992<br><strong>Famille :</strong> Stations et navettes</p><p>Médecin et ingénieure, elle a mené des expériences de biologie à bord de la navette Endeavour. Elle dit avoir été inspirée enfant par la série Star Trek.</p></article>
+            <article class="carte" data-categorie="stations"><h2>⏳ Sergueï Krikalev</h2><p class="details"><strong>Repère :</strong> Russie, 803 jours dans l’espace au total<br><strong>Famille :</strong> Stations et navettes</p><p>Il était à bord de la station Mir quand l’Union soviétique s’est effondrée : son retour a été retardé et il y est resté 311 jours. Il a longtemps détenu le record du temps total passé dans l’espace.</p></article>
+            <article class="carte" data-categorie="stations"><h2>🛰️ Shannon Lucid</h2><p class="details"><strong>Repère :</strong> États-Unis, 188 jours sur la station Mir en 1996<br><strong>Famille :</strong> Stations et navettes</p><p>Biochimiste, elle a vécu six mois à bord de la station russe Mir, un record pour une femme à l’époque. Elle a raconté avec humour la vie quotidienne avec ses collègues russes.</p></article>
+            <article class="carte" data-categorie="stations"><h2>🏆 Peggy Whitson</h2><p class="details"><strong>Repère :</strong> États-Unis, record américaine du temps dans l’espace<br><strong>Famille :</strong> Stations et navettes</p><p>Elle cumule plus de jours dans l’espace que tout autre Américain, et elle a commandé la station internationale. Retraitée de la NASA, elle y est retournée comme commandante de missions privées Axiom.</p></article>
+            <article class="carte" data-categorie="stations"><h2>👨‍👨‍👦 Scott Kelly</h2><p class="details"><strong>Repère :</strong> États-Unis, presque un an dans l’espace<br><strong>Famille :</strong> Stations et navettes</p><p>Il a passé 340 jours d’affilée à bord de la station internationale, pendant que son frère jumeau Mark restait sur Terre. Les scientifiques ont comparé les deux frères pour voir les effets d’un long séjour.</p></article>
+            <article class="carte" data-categorie="stations"><h2>🌕 Christina Koch</h2><p class="details"><strong>Repère :</strong> États-Unis, 328 jours et le tour de la Lune<br><strong>Famille :</strong> Stations et navettes</p><p>Elle a détenu le record du plus long vol d’une femme, 328 jours, et fait la première sortie spatiale entièrement féminine. En 2026, avec Artémis II, elle est devenue la première femme à voyager autour de la Lune.</p></article>
+            <article class="carte" data-categorie="stations"><h2>🌊 Jessica Meir</h2><p class="details"><strong>Repère :</strong> États-Unis, biologiste marine et astronaute<br><strong>Famille :</strong> Stations et navettes</p><p>Spécialiste des animaux qui vivent dans des conditions extrêmes, elle a fait avec Christina Koch la première sortie spatiale de deux femmes en 2019. Elle a passé 205 jours à bord de la station.</p></article>
+            <article class="carte" data-categorie="stations"><h2>📅 Frank Rubio</h2><p class="details"><strong>Repère :</strong> États-Unis, 371 jours d’affilée, record américain<br><strong>Famille :</strong> Stations et navettes</p><p>Médecin et pilote d’hélicoptère, il devait rester six mois dans la station, mais un problème de capsule a prolongé son séjour à plus d’un an. Il a gardé le moral en jardinant et en faisant de l’exercice.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🍁 Marc Garneau</h2><p class="details"><strong>Repère :</strong> Canada, premier Canadien dans l’espace en 1984<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Officier de marine et ingénieur, il a volé trois fois à bord de la navette américaine. Il a ensuite dirigé l’Agence spatiale canadienne, puis est devenu ministre à Ottawa.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🧠 Roberta Bondar</h2><p class="details"><strong>Repère :</strong> Canada, première Canadienne dans l’espace en 1992<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Neurologue, elle a étudié à bord de la navette comment le cerveau et le corps s’adaptent à l’apesanteur. Elle est aussi photographe et grande défenseure de la nature.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🦾 Steve MacLean</h2><p class="details"><strong>Repère :</strong> Canada, spécialiste du Canadarm<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Physicien, il a volé en 1992 puis en 2006, où il a fait des sorties dans l’espace pour travailler sur la station et son bras robotique. Il a aussi dirigé l’Agence spatiale canadienne.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🎸 Chris Hadfield</h2><p class="details"><strong>Repère :</strong> Canada, commandant de la station en 2013<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Premier Canadien à sortir dans l’espace, en 2001, puis commandant de la station internationale. Sa chanson Space Oddity, filmée en apesanteur avec sa guitare, a fait le tour du monde.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🛩️ Julie Payette</h2><p class="details"><strong>Repère :</strong> Canada, deux vols de navette, 1999 et 2009<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Ingénieure et pilote, elle a travaillé sur la station internationale et opéré le Canadarm. Elle est ensuite devenue gouverneure générale du Canada.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🩺 David Saint-Jacques</h2><p class="details"><strong>Repère :</strong> Canada, 204 jours dans la station en 2018-2019<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Médecin et astrophysicien de Québec, il a passé plus de six mois à bord de la station internationale, le plus long séjour d’un Canadien à l’époque. Il y a mené des expériences pour la santé des astronautes.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🌕 Jeremy Hansen</h2><p class="details"><strong>Repère :</strong> Canada, le tour de la Lune avec Artémis II en 2026<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Pilote de chasse ontarien, il est devenu le premier Canadien à participer à une mission lunaire et le premier non-Américain à voler autour de la Lune. Sa place à bord vient du bras robotique Canadarm3 fourni par le Canada.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🎧 Jenni Gibbons</h2><p class="details"><strong>Repère :</strong> Canada, remplaçante d’Artémis II<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Ingénieure formée à McGill, elle s’est entraînée comme remplaçante de Jeremy Hansen pour garder la place du Canada en cas de pépin. Pendant la mission, elle était la voix du centre de contrôle qui parlait à l’équipage.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🌊 Bjarni Tryggvason</h2><p class="details"><strong>Repère :</strong> Canada, vol de navette en 1997<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Né en Islande et élevé au Canada, cet ingénieur a testé dans l’espace des instruments pour mesurer les vibrations. Il aimait aussi piloter des avions de voltige.</p></article>
+            <article class="carte" data-categorie="canada"><h2>🧑‍⚕️ Dave Williams</h2><p class="details"><strong>Repère :</strong> Canada, deux vols et trois sorties dans l’espace<br><strong>Famille :</strong> Le Canada dans l’espace</p><p>Médecin urgentiste, il a volé en 1998 puis en 2007, où il a fait trois sorties pour assembler la station. Il a aussi vécu sous l’eau dans un habitat sous-marin pour préparer les missions lointaines.</p></article>
+            <article class="carte" data-categorie="demain"><h2>🏃 Tim Peake</h2><p class="details"><strong>Repère :</strong> Royaume-Uni, six mois dans la station en 2015-2016<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Ancien pilote d’hélicoptère, il a couru le marathon de Londres sur un tapis roulant de la station, attaché par des sangles. Tout le Royaume-Uni suivait sa mission Principia.</p></article>
+            <article class="carte" data-categorie="demain"><h2>📸 Thomas Pesquet</h2><p class="details"><strong>Repère :</strong> France, deux longs séjours dans la station<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Pilote et ingénieur, il a passé plus d’un an au total dans la station internationale et l’a même commandée en 2021. Ses photos de la Terre, prises de là-haut, sont admirées partout.</p></article>
+            <article class="carte" data-categorie="demain"><h2>☕ Samantha Cristoforetti</h2><p class="details"><strong>Repère :</strong> Italie, commandante de la station en 2022<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Pilote de chasse, elle a fait le premier café espresso dans l’espace et commandé la station internationale, première femme européenne à ce poste. Elle parle cinq langues.</p></article>
+            <article class="carte" data-categorie="demain"><h2>💧 Luca Parmitano</h2><p class="details"><strong>Repère :</strong> Italie, commandant de la station en 2019<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Lors d’une sortie en 2013, de l’eau a rempli son casque et il a failli se noyer dans l’espace. Il est revenu commander la station six ans plus tard, sans peur.</p></article>
+            <article class="carte" data-categorie="demain"><h2>🇯🇵 Koichi Wakata</h2><p class="details"><strong>Repère :</strong> Japon, cinq vols dans l’espace<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Premier Japonais à commander la station internationale, il y a aussi installé un petit robot parlant, Kirobo. Il cumule plus de temps dans l’espace que tout autre Japonais.</p></article>
+            <article class="carte" data-categorie="demain"><h2>🇨🇳 Yang Liwei</h2><p class="details"><strong>Repère :</strong> Chine, premier Chinois dans l’espace en 2003<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Pilote de chasse, il a fait 14 tours de la Terre en 21 heures à bord de Shenzhou 5. La Chine devenait le troisième pays à envoyer un humain dans l’espace par ses propres moyens.</p></article>
+            <article class="carte" data-categorie="demain"><h2>👩‍🚀 Wang Yaping</h2><p class="details"><strong>Repère :</strong> Chine, première Chinoise à sortir dans l’espace<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Elle a vécu six mois dans la station chinoise Tiangong en 2021-2022 et y a fait une sortie dans le vide. De là-haut, elle a donné des leçons de physique en direct aux écoliers chinois.</p></article>
+            <article class="carte" data-categorie="demain"><h2>🇮🇳 Shubhanshu Shukla</h2><p class="details"><strong>Repère :</strong> Inde, premier Indien dans la station en 2025<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Pilote de l’armée de l’air indienne, il a séjourné dans la station internationale avec la mission privée Axiom-4. Il prépare maintenant le premier vol habité indien, Gaganyaan.</p></article>
+            <article class="carte" data-categorie="demain"><h2>🌕 Reid Wiseman</h2><p class="details"><strong>Repère :</strong> États-Unis, commandant d’Artémis II en 2026<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Ancien pilote de chasse, il avait déjà passé six mois dans la station en 2014. Il a commandé le premier vol habité autour de la Lune depuis Apollo 17, en 1972.</p></article>
+            <article class="carte" data-categorie="demain"><h2>🌕 Victor Glover</h2><p class="details"><strong>Repère :</strong> États-Unis, pilote d’Artémis II en 2026<br><strong>Famille :</strong> Aujourd’hui et demain</p><p>Pilote de la capsule Orion autour de la Lune, il avait auparavant vécu six mois dans la station internationale. Il est le premier Afro-Américain à voyager vers la Lune.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} astronaute espace`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} astronaute espace (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
