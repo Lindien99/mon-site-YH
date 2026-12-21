@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 télescopes et observatoires qui ont ouvert les yeux de l’humanité sur l’univers, de la lunette de Galilée au James Webb, en passant par le Mont-Mégantic.">
+    <title>50 télescopes et observatoires qui ont ouvert les yeux de l’humanité sur l’univers — Univers, Cosmos &amp; Exploration spatiale — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Bleu nuit (Programme-Couleurs) */
+        .carte { background: #172A46; color: #F5F7FA; border-color: #0d1a2e; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #F5F7FA; }
+        .carte h2 { color: #F5F7FA; }
+        .carte .details { color: #c9d8ee; }
+        .carte .avenir { color: #F5F7FA; }
+        .carte .lien-recherche { background: #F5F7FA; border-color: #F5F7FA; color: #172A46; }
+        .carte .lien-recherche:hover { background: #dbe7f7; }
+        .carte .lien-recherche:focus-visible { outline-color: #F5F7FA; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Univers, Cosmos &amp; Exploration spatiale</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 télescopes et observatoires qui ont ouvert les yeux de l’humanité sur l’univers</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De la lunette de Galilée au télescope James Webb, les yeux de l’humanité tournés vers le ciel</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les télescopes et observatoires par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="pionniers" aria-pressed="false">Les pionniers</button>
+            <button class="filtre" type="button" data-filtre="geants" aria-pressed="false">Les géants terrestres modernes</button>
+            <button class="filtre" type="button" data-filtre="spatiaux" aria-pressed="false">Les télescopes spatiaux</button>
+            <button class="filtre" type="button" data-filtre="radio" aria-pressed="false">La radioastronomie et les ondes</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et l’avenir</button>
+        </div>
+
+        <main class="grille" aria-label="Télescopes et observatoires">
+            <article class="carte" data-categorie="pionniers"><h2>🔭 Lunette de Galilée</h2><p class="details"><strong>Repère :</strong> Padoue, Italie, 1609<br><strong>Famille :</strong> Les pionniers</p><p>Galilée pointe sa lunette vers le ciel et découvre les montagnes de la Lune et quatre lunes de Jupiter. L’univers cesse d’être parfait et immuable : l’astronomie moderne commence.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🪞 Télescope de Newton</h2><p class="details"><strong>Repère :</strong> Angleterre, 1668<br><strong>Famille :</strong> Les pionniers</p><p>Isaac Newton remplace les lentilles par un miroir, ce qui évite les franges colorées des lunettes. Presque tous les grands télescopes d’aujourd’hui sont des descendants du sien.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🌠 Grand télescope d’Herschel</h2><p class="details"><strong>Repère :</strong> Slough, Angleterre, 1789<br><strong>Famille :</strong> Les pionniers</p><p>William Herschel construit un télescope géant de 1,2 mètre et découvre la planète Uranus ainsi que des centaines de nébuleuses. Le ciel devient immense.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🏛️ Observatoire de Paris</h2><p class="details"><strong>Repère :</strong> Paris, 1667<br><strong>Famille :</strong> Les pionniers</p><p>Fondé sous Louis XIV, c’est l’un des plus anciens observatoires du monde encore en activité. On y a mesuré la distance de Mars et préparé les cartes du ciel.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🕰️ Observatoire royal de Greenwich</h2><p class="details"><strong>Repère :</strong> Londres, 1675<br><strong>Famille :</strong> Les pionniers</p><p>Créé pour aider les marins à trouver leur longitude, il donne au monde le méridien de Greenwich et l’heure GMT. Toutes les cartes partent de là.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🔬 Grand réfracteur de Yerkes</h2><p class="details"><strong>Repère :</strong> Wisconsin, États-Unis, 1897<br><strong>Famille :</strong> Les pionniers</p><p>Sa lentille de 1,02 mètre reste la plus grande lunette astronomique jamais utilisée. Après elle, les miroirs prennent définitivement le relais.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🏔️ Observatoire du mont Wilson</h2><p class="details"><strong>Repère :</strong> Californie, 1904<br><strong>Famille :</strong> Les pionniers</p><p>Avec ses télescopes de 1,5 et 2,5 mètres, Edwin Hubble y montre que les galaxies sont loin hors de la Voie lactée et que l’univers grandit.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🌋 Observatoire du mont Palomar</h2><p class="details"><strong>Repère :</strong> Californie, 1948<br><strong>Famille :</strong> Les pionniers</p><p>Son miroir de 5,08 mètres, le géant Hale, reste le plus grand télescope du monde pendant près de trente ans. Il photographie des galaxies par milliers.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🔴 Observatoire Lowell</h2><p class="details"><strong>Repère :</strong> Flagstaff, Arizona, 1894<br><strong>Famille :</strong> Les pionniers</p><p>Percival Lowell y observe Mars, et c’est là que Clyde Tombaugh découvre Pluton en 1930. L’observatoire cherche encore des planètes lointaines.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>☀️ Observatoire du pic du Midi</h2><p class="details"><strong>Repère :</strong> Pyrénées, France, 1878<br><strong>Famille :</strong> Les pionniers</p><p>Perché à 2 877 mètres, il observe le Soleil et les planètes dans un air d’une pureté rare. Ses images de Mars ont préparé les sondes spatiales.</p></article>
+            <article class="carte" data-categorie="geants"><h2>🌌 Very Large Telescope (VLT)</h2><p class="details"><strong>Repère :</strong> Cerro Paranal, Chili, 1998<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>Quatre télescopes de 8,2 mètres travaillent ensemble dans le désert d’Atacama. Ils ont photographié des exoplanètes et suivi des étoiles autour du trou noir de notre galaxie.</p></article>
+            <article class="carte" data-categorie="geants"><h2>🔭 Observatoire Keck</h2><p class="details"><strong>Repère :</strong> Mauna Kea, Hawaï, 1993<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>Deux miroirs de 10 mètres faits de segments hexagonaux, comme un nid d’abeilles. Keck a confirmé l’accélération de l’expansion de l’univers.</p></article>
+            <article class="carte" data-categorie="geants"><h2>♊ Observatoire Gemini</h2><p class="details"><strong>Repère :</strong> Hawaï et Chili, 1999<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>Deux télescopes jumeaux de 8,1 mètres, un dans chaque hémisphère, couvrent tout le ciel. Le Canada est un des partenaires de Gemini.</p></article>
+            <article class="carte" data-categorie="geants"><h2>🇯🇵 Télescope Subaru</h2><p class="details"><strong>Repère :</strong> Mauna Kea, Hawaï, 1999<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>Le grand télescope japonais de 8,2 mètres porte le nom de l’amas des Pléiades. Il excelle à photographier de vastes champs du ciel profond.</p></article>
+            <article class="carte" data-categorie="geants"><h2>🇪🇸 Gran Telescopio Canarias</h2><p class="details"><strong>Repère :</strong> La Palma, îles Canaries, 2009<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>Avec son miroir segmenté de 10,4 mètres, c’est l’un des plus grands télescopes optiques au monde. Il observe depuis un sommet volcanique au-dessus des nuages.</p></article>
+            <article class="carte" data-categorie="geants"><h2>📡 ALMA</h2><p class="details"><strong>Repère :</strong> Plateau de Chajnantor, Chili, 2013<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>66 antennes dans le désert d’Atacama, à 5 000 mètres, écoutent l’univers froid : nuages de gaz, naissance des étoiles et des planètes. ALMA a aidé à photographier un trou noir.</p></article>
+            <article class="carte" data-categorie="geants"><h2>🏗️ Extremely Large Telescope</h2><p class="details"><strong>Repère :</strong> Cerro Armazones, Chili, en construction<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>L’Europe construit un miroir de 39 mètres, le plus grand œil jamais tourné vers le ciel. Il cherchera des signes de vie sur des exoplanètes.</p></article>
+            <article class="carte" data-categorie="geants"><h2>🪞 Giant Magellan Telescope</h2><p class="details"><strong>Repère :</strong> Las Campanas, Chili, en construction<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>Sept miroirs de 8,4 mètres formeront un télescope géant dans les Andes. Il verra des détails dix fois plus fins que Hubble.</p></article>
+            <article class="carte" data-categorie="geants"><h2>🔭 Thirty Meter Telescope</h2><p class="details"><strong>Repère :</strong> Projet, miroir de 30 mètres<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>Ce télescope géant de 30 mètres, porté par plusieurs pays dont le Canada, attend toujours son site définitif. Son miroir comptera 492 segments.</p></article>
+            <article class="carte" data-categorie="geants"><h2>🎥 Observatoire Vera-Rubin</h2><p class="details"><strong>Repère :</strong> Cerro Pachón, Chili, 2025<br><strong>Famille :</strong> Les géants terrestres modernes</p><p>Sa caméra géante photographie tout le ciel austral toutes les quelques nuits. Il va découvrir des millions d’astéroïdes et cartographier la matière noire.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>🛰️ Télescope spatial Hubble</h2><p class="details"><strong>Repère :</strong> En orbite depuis 1990<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>Au-dessus de l’atmosphère, Hubble a offert des images devenues célèbres : piliers de la création, galaxies lointaines, univers en expansion. Des astronautes l’ont réparé en orbite.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>🌟 Télescope spatial James Webb</h2><p class="details"><strong>Repère :</strong> Point de Lagrange L2, depuis 2022<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>Son miroir doré de 6,5 mètres voit l’infrarouge des premières galaxies. Le Canada a fourni un de ses instruments, qui aide aussi à le pointer.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>☢️ Observatoire Chandra</h2><p class="details"><strong>Repère :</strong> En orbite depuis 1999<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>Chandra capte les rayons X des gaz brûlants autour des trous noirs et des étoiles explosées. Il révèle un univers violent, invisible à nos yeux.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>🔥 Télescope spatial Spitzer</h2><p class="details"><strong>Repère :</strong> 2003 à 2020<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>Spitzer observait la chaleur infrarouge des étoiles en formation et des exoplanètes. Il a révélé les anneaux de Saturne et des mondes tempérés autour d’une petite étoile.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>🪐 Télescope spatial Kepler</h2><p class="details"><strong>Repère :</strong> 2009 à 2018<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>En fixant 150 000 étoiles, Kepler a découvert des milliers d’exoplanètes par leurs minuscules baisses de lumière. Les planètes sont partout, c’est maintenant certain.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>✨ Télescope spatial TESS</h2><p class="details"><strong>Repère :</strong> En orbite depuis 2018<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>TESS surveille presque tout le ciel à la recherche de planètes autour d’étoiles brillantes et proches. Ses découvertes seront étudiées par James Webb.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>🌡️ Satellite Planck</h2><p class="details"><strong>Repère :</strong> 2009 à 2013<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>Planck a photographié la plus vieille lumière de l’univers, émise 380 000 ans après le Big Bang. Il a mesuré l’âge de l’univers : 13,8 milliards d’années.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>🗺️ Satellite Gaia</h2><p class="details"><strong>Repère :</strong> Depuis 2013<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>Gaia cartographie plus d’un milliard d’étoiles de la Voie lactée, leurs distances et leurs mouvements. C’est la plus grande carte jamais faite de notre galaxie.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>💥 Télescope spatial Fermi</h2><p class="details"><strong>Repère :</strong> En orbite depuis 2008<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>Fermi capte les rayons gamma, la lumière la plus énergétique, venue des trous noirs géants et des explosions d’étoiles. Il surveille le ciel violent en continu.</p></article>
+            <article class="carte" data-categorie="spatiaux"><h2>🌑 Télescope spatial Euclid</h2><p class="details"><strong>Repère :</strong> Depuis 2023<br><strong>Famille :</strong> Les télescopes spatiaux</p><p>L’Europe a lancé Euclid pour cartographier la matière noire et l’énergie sombre sur des milliards de galaxies. Il cherche pourquoi l’expansion de l’univers accélère.</p></article>
+            <article class="carte" data-categorie="radio"><h2>📡 Radiotélescope d’Arecibo</h2><p class="details"><strong>Repère :</strong> Porto Rico, 1963 à 2020<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>Sa coupole de 305 mètres, creusée dans une vallée, a écouté les pulsars et envoyé un message vers les étoiles en 1974. Elle s’est effondrée en 2020, pleurée par les astronomes.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🇨🇳 Radiotélescope FAST</h2><p class="details"><strong>Repère :</strong> Guizhou, Chine, 2016<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>Avec 500 mètres de diamètre, FAST est le plus grand radiotélescope à coupole unique au monde. Il écoute les pulsars et cherche des signaux lointains.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🌵 Very Large Array</h2><p class="details"><strong>Repère :</strong> Nouveau-Mexique, 1980<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>27 antennes de 25 mètres posées sur des rails en forme de Y, dans le désert. Ensemble, elles voient les détails radio comme une antenne de 36 kilomètres.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🦘 Radiotélescope de Parkes</h2><p class="details"><strong>Repère :</strong> Australie, 1961<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>Sa coupole de 64 mètres a reçu les images d’Apollo 11 depuis la Lune en 1969. Elle écoute encore les pulsars et les sursauts radio rapides.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🇬🇧 Radiotélescope Lovell, Jodrell Bank</h2><p class="details"><strong>Repère :</strong> Angleterre, 1957<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>Cette coupole de 76 mètres a suivi les premiers satellites soviétiques. Elle reste un symbole de la radioastronomie britannique.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🇩🇪 Radiotélescope d’Effelsberg</h2><p class="details"><strong>Repère :</strong> Allemagne, 1972<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>Sa coupole de 100 mètres bouge entièrement, ce qui est rare pour une telle taille. Elle observe pulsars, molécules interstellaires et galaxies lointaines.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🌐 LOFAR</h2><p class="details"><strong>Repère :</strong> Pays-Bas et Europe, 2010<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>Des milliers de petites antennes, sans coupole, reliées par fibre optique dans plusieurs pays. LOFAR écoute les basses fréquences, celles des premiers âges de l’univers.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🇿🇦 MeerKAT</h2><p class="details"><strong>Repère :</strong> Afrique du Sud, 2018<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>64 antennes dans le désert du Karoo forment le radiotélescope le plus sensible de l’hémisphère sud. Il prépare le géant SKA et a révélé des filaments au centre de notre galaxie.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🌍 Square Kilometre Array (SKA)</h2><p class="details"><strong>Repère :</strong> Afrique du Sud et Australie, en construction<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>Des milliers d’antennes réparties sur deux continents formeront le plus grand observatoire radio jamais construit. Il cartographiera l’hydrogène de l’univers jeune.</p></article>
+            <article class="carte" data-categorie="radio"><h2>🌊 LIGO</h2><p class="details"><strong>Repère :</strong> Louisiane et Washington, depuis 2015<br><strong>Famille :</strong> La radioastronomie et les ondes</p><p>Deux bras de 4 kilomètres mesurent des vibrations plus petites qu’un atome : les ondes gravitationnelles. En 2015, LIGO a entendu la collision de deux trous noirs, un siècle après la prédiction d’Einstein.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚜️ Observatoire du Mont-Mégantic</h2><p class="details"><strong>Repère :</strong> Estrie, Québec, 1978<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Son télescope de 1,6 mètre, au sommet du mont Mégantic, est le plus grand de l’est de l’Amérique du Nord. Les universités de Montréal et Laval y étudient les exoplanètes.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌌 ASTROLab du Mont-Mégantic</h2><p class="details"><strong>Repère :</strong> Parc national du Mont-Mégantic, Québec<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Au pied de l’observatoire, l’ASTROLab accueille le public sous l’une des premières réserves internationales de ciel étoilé. On y observe Saturne au télescope, l’hiver comme l’été.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌙 Observatoire du Mont-Cosmos</h2><p class="details"><strong>Repère :</strong> Saint-Elzéar-de-Beauce, Québec, 1971<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>L’observatoire de l’Université Laval, inauguré en 1971, sert à l’enseignement et aux astronomes amateurs. Hubert Reeves y a inauguré un nouveau télescope en 2006.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Observatoire David-Dunlap</h2><p class="details"><strong>Repère :</strong> Richmond Hill, Ontario, 1935<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Son télescope de 1,88 mètre fut longtemps le plus grand du Canada. On y a notamment aidé à prouver l’existence des trous noirs.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🇨🇦 Dominion Astrophysical Observatory</h2><p class="details"><strong>Repère :</strong> Victoria, Colombie-Britannique, 1918<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Son télescope Plaskett de 1,83 mètre a fait du Canada un pionnier de l’astrophysique. L’observatoire forme encore des astronomes et accueille le public.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>📻 Radiotélescope d’Algonquin</h2><p class="details"><strong>Repère :</strong> Ontario, 1966<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Sa coupole de 46 mètres, dans le parc Algonquin, a servi à de grandes expériences de radioastronomie canadienne. Elle fait partie de l’histoire des télécommunications par satellite.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Télescope CHIME</h2><p class="details"><strong>Repère :</strong> Okanagan, Colombie-Britannique, 2017<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Quatre demi-cylindres fixes, sans coupole, écoutent le ciel qui défile au-dessus d’eux. CHIME a découvert des centaines de sursauts radio rapides venus de galaxies lointaines.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌺 Télescope Canada-France-Hawaï</h2><p class="details"><strong>Repère :</strong> Mauna Kea, Hawaï, 1979<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Le Canada, la France et Hawaï partagent ce télescope de 3,6 mètres au sommet d’un volcan. L’instrument SITELLE, conçu à Québec, y cartographie les nébuleuses.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🚀 Roman Space Telescope</h2><p class="details"><strong>Repère :</strong> Lancement prévu vers 2027<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Le prochain grand télescope de la NASA aura un champ de vision cent fois plus large que Hubble. Il cherchera des exoplanètes et mesurera l’énergie sombre.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌍 Habitable Worlds Observatory</h2><p class="details"><strong>Repère :</strong> Projet de la NASA, années 2040<br><strong>Famille :</strong> Le Québec, le Canada et l’avenir</p><p>Ce futur télescope spatial veut photographier directement des planètes semblables à la Terre autour d’étoiles proches. Chercher une autre Terre bleue, voilà son rêve.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} télescope observatoire astronomie`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} télescope observatoire astronomie (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
