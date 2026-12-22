@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 outils de mesure et d’horlogerie qui ont dompté le temps et l’espace, du cadran solaire à l’horloge atomique, en passant par les fuseaux horaires de Sandford Fleming.">
+    <title>50 outils de mesure et d’horlogerie qui ont dompté le temps et l’espace — Outils, Objets &amp; Innovations du Quotidien — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Vert sauge (Programme-Couleurs) */
+        .carte { background: #A8BFA3; color: #1E3320; border-color: #6f8a6a; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #1E3320; }
+        .carte h2 { color: #1E3320; }
+        .carte .details { color: #2e4a30; }
+        .carte .avenir { color: #1E3320; }
+        .carte .lien-recherche { background: #1E3320; border-color: #1E3320; color: #F2F7EE; }
+        .carte .lien-recherche:hover { background: #2e4a30; }
+        .carte .lien-recherche:focus-visible { outline-color: #1E3320; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Outils, Objets &amp; Innovations du Quotidien</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 outils de mesure et d’horlogerie qui ont dompté le temps et l’espace</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Du cadran solaire à l’horloge atomique, mesurer pour comprendre</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les outils de mesure et d’horlogerie par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="debuts" aria-pressed="false">Dompté le temps, les débuts</button>
+            <button class="filtre" type="button" data-filtre="precision" aria-pressed="false">Horlogerie de précision</button>
+            <button class="filtre" type="button" data-filtre="espace" aria-pressed="false">Mesurer l’espace</button>
+            <button class="filtre" type="button" data-filtre="monde" aria-pressed="false">Mesurer le monde</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et l’heure d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Outils de mesure et d’horlogerie">
+            <article class="carte" data-categorie="debuts"><h2>☀️ Le cadran solaire</h2><p class="details"><strong>Repère :</strong> Égypte ancienne, vers 1500 av. J.-C.<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>L’ombre d’une tige tourne sur une pierre graduée et dit l’heure du jour. Pendant des millénaires, le Soleil a été la grande horloge des villages, des temples et des jardins.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>💧 La clepsydre</h2><p class="details"><strong>Repère :</strong> Grèce antique<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>L’eau s’écoule goutte à goutte d’un vase gradué et mesure le temps, même la nuit et par temps couvert. Elle servait aux orateurs d’Athènes pour limiter leurs discours.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>⏳ Le sablier</h2><p class="details"><strong>Repère :</strong> Europe médiévale, XIVe siècle<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>Le sable fin traverse un étranglement de verre en un temps régulier, puis on retourne l’instrument. Marins, moines et cuisiniers ont compté leurs heures et leurs œufs à la coque avec lui.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>🕯️ La bougie graduée</h2><p class="details"><strong>Repère :</strong> Chine et Angleterre, haut Moyen Âge<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>Des marques sur la cire indiquent les heures qui fondent une à une. Le roi Alfred le Grand s’en servait, dit-on, pour partager sa journée en parts égales.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>📅 Le calendrier</h2><p class="details"><strong>Repère :</strong> Rome, puis réforme grégorienne en 1582<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>Compter les jours, les mois et les années a demandé des siècles d’observation du ciel. Le calendrier grégorien, adopté peu à peu dans le monde entier, garde nos saisons à leur place.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>🗼 L’horloge mécanique de tour</h2><p class="details"><strong>Repère :</strong> Europe, XIIIe siècle<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>Des poids, des engrenages et un échappement font sonner les heures au clocher du village. Pour la première fois, tout le monde vit à la même heure, celle de la tour.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>🕰️ La pendule à balancier</h2><p class="details"><strong>Repère :</strong> Pays-Bas, 1656<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>Christiaan Huygens régularise l’horloge avec un balancier qui oscille toujours au même rythme. La précision passe de quelques minutes à quelques secondes par jour.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>⚓ L’échappement à ancre</h2><p class="details"><strong>Repère :</strong> Angleterre, vers 1670<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>Une pièce en forme d’ancre laisse échapper la roue dentée cran par cran, au rythme du balancier. Ce petit mécanisme a fait battre le cœur des horloges pendant trois siècles.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>🏠 L’horloge comtoise</h2><p class="details"><strong>Repère :</strong> Franche-Comté, France, XVIIIe siècle<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>La grande horloge de bois, avec ses poids et son balancier doré, trônait dans la cuisine des fermes. Son tic-tac et sa sonnerie rythmaient la vie de la maison, jour et nuit.</p></article>
+            <article class="carte" data-categorie="debuts"><h2>🐦 L’horloge à coucou</h2><p class="details"><strong>Repère :</strong> Forêt-Noire, Allemagne, XVIIIe siècle<br><strong>Famille :</strong> Dompté le temps, les débuts</p><p>À chaque heure, un petit oiseau de bois sort et chante le nombre de coups. Fabriquée par les horlogers de la Forêt-Noire, elle est devenue un souvenir aimé dans le monde entier.</p></article>
+            <article class="carte" data-categorie="precision"><h2>🧭 Le chronomètre de marine</h2><p class="details"><strong>Repère :</strong> Angleterre, 1759<br><strong>Famille :</strong> Horlogerie de précision</p><p>John Harrison construit une horloge de navire si précise qu’elle garde l’heure du port pendant des mois en mer. En comparant avec le Soleil, les marins trouvent enfin leur longitude.</p></article>
+            <article class="carte" data-categorie="precision"><h2>⏱️ La montre de poche</h2><p class="details"><strong>Repère :</strong> Europe, XVIe siècle<br><strong>Famille :</strong> Horlogerie de précision</p><p>L’horloge rapetisse, entre dans une poche, puis se porte au bout d’une chaîne. Savoir l’heure devient une affaire personnelle, plus seulement celle du clocher.</p></article>
+            <article class="carte" data-categorie="precision"><h2>🌀 Le tourbillon</h2><p class="details"><strong>Repère :</strong> France, brevet de Breguet en 1801<br><strong>Famille :</strong> Horlogerie de précision</p><p>Tout l’échappement tourne lentement sur lui-même pour compenser les effets de la gravité. Abraham-Louis Breguet en fait un chef-d’œuvre de précision, encore admiré des collectionneurs.</p></article>
+            <article class="carte" data-categorie="precision"><h2>⌚ La montre-bracelet</h2><p class="details"><strong>Repère :</strong> Paris, 1904<br><strong>Famille :</strong> Horlogerie de précision</p><p>Cartier crée pour l’aviateur Santos-Dumont une montre au poignet, lisible sans lâcher les commandes. Les soldats de la Première Guerre mondiale l’adoptent, et la poche perd son monopole.</p></article>
+            <article class="carte" data-categorie="precision"><h2>⏰ Le réveil mécanique</h2><p class="details"><strong>Repère :</strong> États-Unis, XIXe siècle<br><strong>Famille :</strong> Horlogerie de précision</p><p>Une quatrième aiguille règle l’heure où une cloche se met à sonner. Le réveil a tiré des générations d’écoliers et d’ouvriers du lit, sans pitié mais à l’heure.</p></article>
+            <article class="carte" data-categorie="precision"><h2>🏁 Le chronographe</h2><p class="details"><strong>Repère :</strong> France, 1821<br><strong>Famille :</strong> Horlogerie de précision</p><p>Nicolas Rieussec dépose une goutte d’encre sur un cadran tournant pour marquer le temps des courses de chevaux. Le chronographe mesure ensuite les sportifs au centième de seconde.</p></article>
+            <article class="carte" data-categorie="precision"><h2>🔌 L’horloge électrique synchrone</h2><p class="details"><strong>Repère :</strong> États-Unis, 1918<br><strong>Famille :</strong> Horlogerie de précision</p><p>Henry Warren branche l’horloge sur le courant alternatif : le réseau électrique lui donne le rythme, toujours juste. Les horloges des écoles et des bureaux n’ont plus jamais eu besoin d’être remontées.</p></article>
+            <article class="carte" data-categorie="precision"><h2>💎 La montre à quartz</h2><p class="details"><strong>Repère :</strong> Japon, 1969<br><strong>Famille :</strong> Horlogerie de précision</p><p>Seiko lance l’Astron : un cristal de quartz vibre 32 768 fois par seconde et remplace le balancier. Précise et bon marché, la montre à quartz a conquis presque tous les poignets.</p></article>
+            <article class="carte" data-categorie="precision"><h2>⚛️ L’horloge atomique au césium</h2><p class="details"><strong>Repère :</strong> Angleterre, 1955<br><strong>Famille :</strong> Horlogerie de précision</p><p>Louis Essen et Jack Parry comptent les vibrations d’atomes de césium : la seconde elle-même est redéfinie par l’atome en 1967. Nos horloges les plus précises ne perdent qu’une seconde en des millions d’années.</p></article>
+            <article class="carte" data-categorie="precision"><h2>📱 La montre connectée</h2><p class="details"><strong>Repère :</strong> XXIe siècle<br><strong>Famille :</strong> Horlogerie de précision</p><p>Elle donne l’heure, bien sûr, mais aussi le pouls, les pas, le sommeil et les messages. L’horlogerie est devenue un petit ordinateur de santé porté au poignet.</p></article>
+            <article class="carte" data-categorie="espace"><h2>📏 La coudée royale égyptienne</h2><p class="details"><strong>Repère :</strong> Égypte ancienne<br><strong>Famille :</strong> Mesurer l’espace</p><p>Du coude au bout des doigts, environ 52 centimètres : la coudée servait à bâtir les pyramides avec une précision étonnante. Chaque chantier gardait son étalon de granit, copié avec soin.</p></article>
+            <article class="carte" data-categorie="espace"><h2>📐 La règle graduée</h2><p class="details"><strong>Repère :</strong> Antiquité, graduations modernes au XVIIe siècle<br><strong>Famille :</strong> Mesurer l’espace</p><p>Un bord droit, des traits réguliers : la règle trace et mesure depuis l’école jusqu’à l’atelier. En bois, en métal ou en plastique, elle dort dans toutes les trousses.</p></article>
+            <article class="carte" data-categorie="espace"><h2>🇫🇷 Le mètre étalon</h2><p class="details"><strong>Repère :</strong> Paris, France, 1799<br><strong>Famille :</strong> Mesurer l’espace</p><p>La Révolution veut une mesure pour tous les peuples : le mètre, dix-millionième partie du quart de la Terre, gravé dans le platine. Le système métrique naît, et le monde finit par l’adopter.</p></article>
+            <article class="carte" data-categorie="espace"><h2>🎗️ Le ruban à mesurer</h2><p class="details"><strong>Repère :</strong> Angleterre, 1829, puis Stanley aux États-Unis<br><strong>Famille :</strong> Mesurer l’espace</p><p>Un ruban d’acier souple, enroulé dans un boîtier, se déroule sur les murs et les planches puis rentre tout seul. Charpentiers et couturières ne jurent que par lui, en pouces ou en centimètres.</p></article>
+            <article class="carte" data-categorie="espace"><h2>🔩 Le pied à coulisse</h2><p class="details"><strong>Repère :</strong> XVIIe siècle, perfectionné au XIXe siècle<br><strong>Famille :</strong> Mesurer l’espace</p><p>Deux becs glissent sur une règle et serrent la pièce à mesurer, au dixième de millimètre près. Mécaniciens et bijoutiers vérifient avec lui l’épaisseur d’une vis ou d’une bague.</p></article>
+            <article class="carte" data-categorie="espace"><h2>🔬 Le micromètre</h2><p class="details"><strong>Repère :</strong> France, 1848<br><strong>Famille :</strong> Mesurer l’espace</p><p>Jean-Laurent Palmer visse une touche mobile qui avance d’un demi-millimètre par tour : on lit le centième, puis le millième. L’industrie de précision commence avec ce petit étau gradué.</p></article>
+            <article class="carte" data-categorie="espace"><h2>🫧 Le niveau à bulle</h2><p class="details"><strong>Repère :</strong> France, 1661<br><strong>Famille :</strong> Mesurer l’espace</p><p>Melchisédech Thévenot enferme une bulle d’air dans un tube courbé rempli de liquide. Quand la bulle est au centre, c’est droit : étagères, cadres et fondations lui doivent leur aplomb.</p></article>
+            <article class="carte" data-categorie="espace"><h2>🔭 Le théodolite</h2><p class="details"><strong>Repère :</strong> Europe, XVIe siècle, modèle moderne au XIXe siècle<br><strong>Famille :</strong> Mesurer l’espace</p><p>Une lunette qui pivote dans tous les sens mesure les angles des terrains et des bâtiments. Arpenteurs et ingénieurs ont dessiné les cartes et tracé les routes avec lui.</p></article>
+            <article class="carte" data-categorie="espace"><h2>⚓ Le sextant</h2><p class="details"><strong>Repère :</strong> Angleterre et États-Unis, vers 1731<br><strong>Famille :</strong> Mesurer l’espace</p><p>En mesurant la hauteur du Soleil ou d’une étoile au-dessus de l’horizon, le marin calcule sa latitude. Le sextant a guidé les navires jusqu’à l’arrivée du GPS.</p></article>
+            <article class="carte" data-categorie="espace"><h2>🔴 Le télémètre laser</h2><p class="details"><strong>Repère :</strong> Fin du XXe siècle<br><strong>Famille :</strong> Mesurer l’espace</p><p>Un rayon de lumière rebondit sur le mur et revient en une fraction de seconde : la distance s’affiche au millimètre. Mesurer une pièce entière prend maintenant quelques secondes, sans ruban.</p></article>
+            <article class="carte" data-categorie="monde"><h2>⚖️ La balance à fléau</h2><p class="details"><strong>Repère :</strong> Égypte ancienne<br><strong>Famille :</strong> Mesurer le monde</p><p>Deux plateaux suspendus à une barre s’équilibrent quand les poids sont égaux. Marchands, apothicaires et orfèvres ont pesé grains, remèdes et or avec elle pendant des millénaires.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🌡️ Le thermomètre</h2><p class="details"><strong>Repère :</strong> XVIIe et XVIIIe siècles, Fahrenheit puis Celsius<br><strong>Famille :</strong> Mesurer le monde</p><p>Le liquide qui monte dans un tube gradué rend la chaleur visible et comparable. Fahrenheit en 1724, Celsius en 1742 : le Québec vit en degrés Celsius, ses voisins du sud en Fahrenheit.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🌦️ Le baromètre</h2><p class="details"><strong>Repère :</strong> Italie, 1643<br><strong>Famille :</strong> Mesurer le monde</p><p>Evangelista Torricelli montre que l’air pèse : une colonne de mercure monte et descend avec la pression. Quand elle chute, la tempête approche, et les marins le savent avant de la voir.</p></article>
+            <article class="carte" data-categorie="monde"><h2>💧 L’hygromètre</h2><p class="details"><strong>Repère :</strong> Suisse, 1783<br><strong>Famille :</strong> Mesurer le monde</p><p>Horace-Bénédict de Saussure tend un cheveu humain qui s’allonge ou se raccourcit selon l’humidité de l’air. Mesurer l’eau invisible de l’air aide les météorologues et les musées.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🧭 Le manomètre de Bourdon</h2><p class="details"><strong>Repère :</strong> France, 1849<br><strong>Famille :</strong> Mesurer le monde</p><p>Un tube de métal courbé se redresse sous la pression et fait bouger une aiguille. Chaudières, pneus et bouteilles de gaz affichent leur pression grâce à cette invention simple et robuste.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🚿 Le pèse-personne</h2><p class="details"><strong>Repère :</strong> XIXe siècle, modèle de salle de bain au XXe siècle<br><strong>Famille :</strong> Mesurer le monde</p><p>La grande balance du médecin rapetisse et entre dans la salle de bain. Se peser le matin devient un rituel, réconfortant ou redouté, selon les jours.</p></article>
+            <article class="carte" data-categorie="monde"><h2>💡 Le compteur d’électricité</h2><p class="details"><strong>Repère :</strong> Hongrie et États-Unis, vers 1889<br><strong>Famille :</strong> Mesurer le monde</p><p>Un disque tourne d’autant plus vite que la maison consomme de courant, et des cadrans comptent les kilowattheures. C’est lui, discret sur le mur, qui décide du montant de la facture.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🔌 Le multimètre</h2><p class="details"><strong>Repère :</strong> Angleterre, 1920<br><strong>Famille :</strong> Mesurer le monde</p><p>Donald Macadie combine voltmètre, ampèremètre et ohmmètre dans un seul boîtier, l’Avometer. Électriciens et bricoleurs vérifient avec lui piles, prises et circuits, sans se tromper de fil.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🌧️ Le pluviomètre</h2><p class="details"><strong>Repère :</strong> Corée, 1441, puis Europe au XVIIe siècle<br><strong>Famille :</strong> Mesurer le monde</p><p>Un entonnoir recueille la pluie dans un tube gradué : on lit les millimètres tombés. Agriculteurs et météorologues suivent ainsi les averses, les sécheresses et les records.</p></article>
+            <article class="carte" data-categorie="monde"><h2>🌍 Le sismographe</h2><p class="details"><strong>Repère :</strong> Chine, an 132, instruments modernes au XIXe siècle<br><strong>Famille :</strong> Mesurer le monde</p><p>Zhang Heng construit un vase de bronze dont les dragons lâchent une bille dans la bouche des crapauds quand la terre tremble au loin. Ses descendants modernes écoutent les entrailles de la planète jour et nuit.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌐 Les fuseaux horaires de Sandford Fleming</h2><p class="details"><strong>Repère :</strong> Canada, proposition de 1878<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>L’ingénieur canadien Sandford Fleming propose de diviser la Terre en 24 fuseaux d’une heure. Les chemins de fer d’Amérique du Nord adoptent l’heure normale en 1883, et le monde suit.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏛️ L’horloge de la tour de la Paix</h2><p class="details"><strong>Repère :</strong> Ottawa, Canada, 1927<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>Quatre cadrans de verre illuminés dominent le Parlement du Canada, avec un mécanisme cousin de celui de Big Ben. Ses cloches sonnent les heures au-dessus de la rivière des Outaouais.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚓ La tour de l’Horloge du Vieux-Port</h2><p class="details"><strong>Repère :</strong> Montréal, Québec, 1922<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>Élevée à la mémoire des marins, son horloge au mécanisme anglais servait aux capitaines pour régler leurs chronomètres avant de repartir. Elle veille encore sur le fleuve Saint-Laurent.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚛️ L’horloge au césium du CNRC</h2><p class="details"><strong>Repère :</strong> Ottawa, Canada, XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>Le Conseil national de recherches du Canada garde l’heure officielle du pays avec des horloges atomiques au césium. C’est de là que part l’heure juste pour tout le Canada.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>📻 Le signal horaire</h2><p class="details"><strong>Repère :</strong> Canada, diffusé depuis le XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>Chaque jour, Radio-Canada et le CNRC annoncent l’heure exacte, avec le long trait sonore de 13 h, heure de l’Est. Des générations ont réglé leur montre sur ce « bip » solennel.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌾 L’arpent de la Nouvelle-France</h2><p class="details"><strong>Repère :</strong> Vallée du Saint-Laurent, XVIIe siècle<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>Les terres du Québec se mesuraient en arpents, environ 58 mètres, le long du fleuve et des rivières. Les rangs étroits et longs de nos campagnes gardent encore la trace de cette mesure française.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Le thermomètre à sirop d’érable</h2><p class="details"><strong>Repère :</strong> Québec, tradition acéricole<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>L’acériculteur surveille son évaporateur : le sirop est prêt quand il bout à environ 7 degrés Fahrenheit au-dessus de l’eau. Un degré de trop, et le sirop cristallise; un de moins, il fermente.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>❄️ La règle à neige</h2><p class="details"><strong>Repère :</strong> Québec et Canada, hiver moderne<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>Plantée dans la cour, une règle graduée dit combien de centimètres la tempête a laissés. Au Québec, on compare les bordées d’une année à l’autre comme on compare les récoltes.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🇨🇦 Le passage au système métrique</h2><p class="details"><strong>Repère :</strong> Canada, années 1970<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>Kilomètres sur les routes, degrés Celsius à la météo, kilogrammes à l’épicerie : le Canada change de mesures en une décennie. Le Québec s’y met avec entrain, même si les livres et les pouces survivent dans les cuisines.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🚂 L’horloge de gare</h2><p class="details"><strong>Repère :</strong> Montréal et Québec, XIXe et XXe siècles<br><strong>Famille :</strong> Le Québec, le Canada et l’heure d’ici</p><p>À la gare Windsor de Montréal ou à la gare du Palais de Québec, la grande horloge commandait les départs. Les voyageurs réglaient leur montre dessus, car le train, lui, n’attendait personne.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} mesure horlogerie histoire invention`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} mesure horlogerie histoire invention (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
