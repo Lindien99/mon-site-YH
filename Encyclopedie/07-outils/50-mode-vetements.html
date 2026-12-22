@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 accessoires de mode et vêtements utilitaires devenus indispensables, du jean à la tuque québécoise, en passant par la ceinture fléchée.">
+    <title>50 accessoires de mode et vêtements utilitaires devenus indispensables — Outils, Objets &amp; Innovations du Quotidien — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Vert sauge (Programme-Couleurs) */
+        .carte { background: #A8BFA3; color: #1E3320; border-color: #6f8a6a; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #1E3320; }
+        .carte h2 { color: #1E3320; }
+        .carte .details { color: #2e4a30; }
+        .carte .avenir { color: #1E3320; }
+        .carte .lien-recherche { background: #1E3320; border-color: #1E3320; color: #F2F7EE; }
+        .carte .lien-recherche:hover { background: #2e4a30; }
+        .carte .lien-recherche:focus-visible { outline-color: #1E3320; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Outils, Objets &amp; Innovations du Quotidien</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 accessoires de mode et vêtements utilitaires devenus indispensables</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Du jean à la tuque, les vêtements qui nous accompagnent partout</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les accessoires de mode et vêtements utilitaires par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="basiques" aria-pressed="false">Les indispensables de tous les jours</button>
+            <button class="filtre" type="button" data-filtre="travail" aria-pressed="false">Vêtements de travail et de protection</button>
+            <button class="filtre" type="button" data-filtre="accessoires" aria-pressed="false">Chaussures et accessoires qui marchent</button>
+            <button class="filtre" type="button" data-filtre="matieres" aria-pressed="false">Matières et techniques qui ont tout changé</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et l’hiver d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Accessoires de mode et vêtements utilitaires">
+            <article class="carte" data-categorie="basiques"><h2>👖 Le jean en denim</h2><p class="details"><strong>Repère :</strong> Californie, 1873, Levi Strauss et Jacob Davis<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Un pantalon de toile de coton très serrée, renforcé de rivets de cuivre aux poches, d’abord pensé pour les chercheurs d’or et les ouvriers. Devenu l’uniforme du monde entier, il se porte à tous les âges, en toutes saisons, sans jamais vraiment passer de mode.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>👕 Le t-shirt en coton</h2><p class="details"><strong>Repère :</strong> États-Unis, début du XXe siècle, sous-vêtement de marin<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>D’abord sous-vêtement des marins et des soldats, il sort au grand jour dans les années 1950 et devient le vêtement le plus porté de la planète. Simple, lavable, imprimable à l’infini, il dit qui on est avant même qu’on parle.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>🧥 Le trench-coat imperméable</h2><p class="details"><strong>Repère :</strong> Angleterre, 1879, Thomas Burberry<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Une gabardine de coton tissée si serré qu’elle repousse la pluie, pensée pour les officiers dans les tranchées, d’où son nom. Ceinture, épaulettes et grandes poches : il protège de l’averse sans l’étuve des anciens cirés.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>👔 La chemise à col</h2><p class="details"><strong>Repère :</strong> Europe, forme moderne au XIXe siècle<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Autrefois sous-vêtement, la chemise devient pièce visible avec son col amidonné, puis souple, qu’on porte avec ou sans cravate. Blanche ou à carreaux, elle passe du bureau au chantier en retroussant simplement ses manches.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>🧦 Les chaussettes à élastique</h2><p class="details"><strong>Repère :</strong> XXe siècle, tricotage mécanique et fibres élastiques<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Le talon façonné épouse le pied, et le bord élastique empêche la chaussette de glisser dans la chaussure. Ce petit progrès a mis fin aux jarretières et aux bas qui tombent, pour le confort de chaque pas.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>🩳 Le short</h2><p class="details"><strong>Repère :</strong> Années 1930, sport et loisirs<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Le pantalon raccourci d’abord réservé au sport et aux colonies gagne les rues et les plages dès que l’été arrive. Il libère les jambes des enfants, des cyclistes et des vacanciers, et signale à lui seul la saison chaude.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>👗 La petite robe noire</h2><p class="details"><strong>Repère :</strong> France, 1926, Coco Chanel<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Une robe simple, droite et noire, qu’on peut porter le jour comme le soir en changeant d’accessoires. Chanel en fait l’uniforme de l’élégance accessible, et près d’un siècle plus tard, elle reste la pièce sûre de bien des garde-robes.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>🧶 Le chandail de laine tricoté</h2><p class="details"><strong>Repère :</strong> Îles Britanniques et traditions du Nord<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Des mailles entrelacées emprisonnent l’air et gardent la chaleur du corps, même quand la laine est un peu humide. Tricoté à la main ou à la machine, le chandail reste le vêtement de réconfort par excellence des soirées fraîches.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>🩲 Le sous-vêtement élastique moderne</h2><p class="details"><strong>Repère :</strong> XXe siècle, coton et élasthanne<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Slip, boxer ou culotte : des tissus extensibles épousent le corps sans serrer, et les coutures plates évitent les irritations. C’est la première couche du confort, celle qu’on ne voit pas mais qu’on sent toute la journée.</p></article>
+            <article class="carte" data-categorie="basiques"><h2>🧢 La casquette</h2><p class="details"><strong>Repère :</strong> États-Unis, XIXe siècle, baseball puis partout<br><strong>Famille :</strong> Les indispensables de tous les jours</p><p>Une visière pour couper le soleil, une calotte souple qui se plie dans une poche : née sur les terrains de baseball, elle coiffe aujourd’hui les travailleurs, les sportifs et les promeneurs du monde entier.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🦺 La veste haute visibilité</h2><p class="details"><strong>Repère :</strong> XXe siècle, sécurité routière et chantiers<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Un jaune ou un orange fluorescent, traversé de bandes réfléchissantes, rend le travailleur visible de très loin, de jour comme de nuit. Elle a sauvé d’innombrables vies sur les routes, les chantiers et les pistes d’aéroport.</p></article>
+            <article class="carte" data-categorie="travail"><h2>⛑️ Le casque de chantier</h2><p class="details"><strong>Repère :</strong> États-Unis, 1919, Edward Bullard<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Inspiré des casques de soldats, il protège la tête des chutes d’objets et des chocs sur les chantiers. Sa couleur indique souvent le métier ou le rôle, et aucun chantier moderne ne s’ouvre sans lui.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🥽 Les lunettes de protection</h2><p class="details"><strong>Repère :</strong> XXe siècle, ateliers et laboratoires<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Une coque transparente et résistante arrête éclats, poussières et éclaboussures avant qu’ils n’atteignent les yeux. Meuleurs, chimistes et skieurs leur doivent de garder une vision intacte après des années de risques.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🧤 Les gants de travail renforcés</h2><p class="details"><strong>Repère :</strong> Cuir, puis fibres techniques, XXe siècle<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Cuir épais pour les manœuvres, mailles anti-coupure pour les bouchers, revêtements adhérents pour les mécaniciens : chaque métier a son gant. Ils protègent les mains, l’outil le plus précieux du travailleur, sans lui enlever sa dextérité.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🥾 Les bottes à embout d’acier</h2><p class="details"><strong>Repère :</strong> XXe siècle, mines et industries<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Une coque d’acier ou de composite dans le bout de la botte écrase les chocs plutôt que les orteils, et la semelle résiste aux clous. Sur un chantier québécois, ce sont les bottes à cap, obligatoires et rassurantes.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🥼 Le sarrau de laboratoire</h2><p class="details"><strong>Repère :</strong> XIXe siècle, médecins et scientifiques<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>La blouse blanche protège les vêtements, se lave à haute température et signale d’un coup d’œil qui soigne ou qui cherche. Elle est devenue le symbole du médecin, du pharmacien et du chercheur dans l’imaginaire de tous.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🧑‍🚒 La tenue de pompier ignifuge</h2><p class="details"><strong>Repère :</strong> XXe siècle, fibres aramides comme le Nomex<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Plusieurs couches de tissus qui ne fondent pas et retardent la chaleur permettent d’approcher les flammes quelques instants de plus, le temps de sauver une vie. Le casque, les bottes et les gants complètent cette armure moderne.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🩺 La tenue chirurgicale</h2><p class="details"><strong>Repère :</strong> XXe siècle, hôpitaux<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Pantalon et haut amples, en coton lavable, de couleurs qui reposent l’œil et montrent vite les souillures : la tenue de bloc opératoire est pensée pour l’hygiène et les longues heures debout. On l’appelle scrubs en anglais, et elle a conquis tous les hôpitaux.</p></article>
+            <article class="carte" data-categorie="travail"><h2>👷 La salopette de travail</h2><p class="details"><strong>Repère :</strong> XIXe siècle, ouvriers et fermiers<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Un pantalon à bretelles et plastron, plein de poches, qui protège les vêtements et ne descend jamais quand on se penche. Des fermes aux ateliers, puis aux rues en version mode, elle reste le vêtement du travail bien fait.</p></article>
+            <article class="carte" data-categorie="travail"><h2>🟤 Le tablier de cuir du forgeron</h2><p class="details"><strong>Repère :</strong> Ateliers traditionnels, cuir épais<br><strong>Famille :</strong> Vêtements de travail et de protection</p><p>Une grande pièce de cuir épais arrête étincelles, éclats et chaleur devant la forge, l’établi ou le four. Cuisiniers, bouchers et artisans l’ont adapté à leur métier, mais c’est chez le forgeron qu’il a fait ses preuves.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>👟 La chaussure de course</h2><p class="details"><strong>Repère :</strong> États-Unis, années 1970, semelles amortissantes<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Une semelle souple qui absorbe les chocs, un dessus léger et respirant : pensée pour les coureurs, elle a envahi les trottoirs du monde entier. Le sneaker est devenu la chaussure de tous les jours, du travail aux sorties.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>👞 Le soulier lacé en cuir</h2><p class="details"><strong>Repère :</strong> Europe, forme moderne au XIXe siècle<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Le cuir moule le pied, les lacets règlent le serrage, et la semelle se ressemelle au lieu de se jeter. Bien entretenue, une paire de souliers de cuir traverse des années, des mariages aux journées de bureau.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>🩴 La sandale et la tong</h2><p class="details"><strong>Repère :</strong> Antiquité, puis caoutchouc au XXe siècle<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Une semelle et quelques courroies : c’est la chaussure la plus ancienne et la plus répandue sous les climats chauds. La version en caoutchouc, née au Japon puis adoptée partout, équipe plages, douches et cours arrière.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>🕶️ Les lunettes de soleil</h2><p class="details"><strong>Repère :</strong> XXe siècle, verres filtrant les ultraviolets<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Elles protègent les yeux de l’éblouissement et des rayons ultraviolets, sur la route, sur l’eau et sur la neige. Sur les pistes de ski comme au volant un matin d’hiver québécois, elles sont un équipement de sécurité autant qu’un accessoire.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>🧣 Le foulard et l’écharpe</h2><p class="details"><strong>Repère :</strong> Traditions d’Europe et d’Asie<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Un rectangle de laine, de soie ou de coton qui réchauffe le cou, protège de la poussière ou finit une tenue. L’écharpe d’hiver, enroulée deux fois, vaut presque un col de manteau quand le vent du nord se lève.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>👜 Le sac à main</h2><p class="details"><strong>Repère :</strong> XXe siècle, mode féminine<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Quand les vêtements de femme ont perdu leurs poches, le sac a pris le relais : clés, portefeuille, téléphone et mille petites choses y trouvent leur place. Il est devenu à la fois un outil du quotidien et une signature de style.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>👛 Le portefeuille</h2><p class="details"><strong>Repère :</strong> XIXe siècle, billets de banque et cartes<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Plats et compartimentés, ils rangent billets, cartes et pièces dans une poche arrière ou un sac. L’arrivée des cartes de paiement l’a transformé en porte-cartes mince, mais son rôle n’a pas changé : garder l’essentiel sur soi.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>🎒 Le sac à bandoulière</h2><p class="details"><strong>Repère :</strong> XXe siècle, voyage et ville<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Porté en diagonale, il garde les mains libres et les affaires contre le corps, à l’abri des oublis et des vols. Voyageurs, livreurs et promeneurs l’ont adopté bien avant qu’il ne devienne un accessoire de mode.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>🧤 Les gants de ville en cuir</h2><p class="details"><strong>Repère :</strong> Europe, gantiers traditionnels<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Fins, souples et doublés, ils protègent les mains du froid sans enlever la sensation du volant ou de la poignée de porte. Le cuir de chevreau, cousu main par les gantiers, reste la référence de l’élégance hivernale.</p></article>
+            <article class="carte" data-categorie="accessoires"><h2>🪢 La ceinture en cuir</h2><p class="details"><strong>Repère :</strong> Antiquité, boucle métallique moderne<br><strong>Famille :</strong> Chaussures et accessoires qui marchent</p><p>Elle tient le pantalon, règle la taille au trou près et finit la tenue d’un trait net. Cuir pleine fleur ou toile à boucle automatique, la ceinture est l’accessoire discret qu’on remarque surtout quand il manque.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>🧵 La machine à coudre</h2><p class="details"><strong>Repère :</strong> États-Unis, 1846, Elias Howe; Singer la diffuse<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Une aiguille qui monte et descend des centaines de fois par minute coud plus vite et plus régulièrement que la main la plus habile. Elle a fait baisser le prix des vêtements et mis la confection à la portée des familles.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>📐 Le patron et les tailles du prêt-à-porter</h2><p class="details"><strong>Repère :</strong> XIXe siècle, confection en série<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Des patrons gradués en tailles standard permettent de coudre des vêtements d’avance, sans essayage chez le tailleur. C’est la naissance du prêt-à-porter : on entre, on essaie, on repart habillé.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>🧶 Le nylon</h2><p class="details"><strong>Repère :</strong> États-Unis, 1935, Wallace Carothers chez DuPont<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Première fibre entièrement synthétique, fine et très résistante, elle remplace la soie dans les bas, puis sert aux parachutes, aux cordes et aux vestes coupe-vent. Le nylon a ouvert l’ère des matières inventées en laboratoire.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>✨ Le polyester</h2><p class="details"><strong>Repère :</strong> Angleterre, 1941; diffusion après 1950<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Il ne se froisse presque pas, sèche vite et garde ses couleurs lavage après lavage. Mélangé au coton, il a rendu les chemises et les draps faciles d’entretien, au prix d’une matière issue du pétrole qu’on apprend à recycler.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>🌧️ La membrane imperméable respirante</h2><p class="details"><strong>Repère :</strong> États-Unis, 1969, Gore-Tex<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Un film percé de milliards de pores minuscules laisse sortir la vapeur du corps mais bloque les gouttes de pluie. Vestes de randonnée, bottes et gants restent secs dedans comme dehors, même sous l’averse ou la neige fondante.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>🧥 La polaire synthétique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1979, Malden Mills<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Un tissu de polyester gratté qui emprisonne l’air comme la laine, mais sèche en un rien de temps et ne gratte pas. La polaire est devenue la couche chaude des randonneurs, des skieurs et des soirées autour du feu.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>🪶 Le duvet et les isolants synthétiques</h2><p class="details"><strong>Repère :</strong> Manteaux et sacs de couchage du XXe siècle<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Le duvet d’oie, léger comme l’air, gonfle et piège une chaleur étonnante pour son poids; les fibres synthétiques imitent ce gonflant en gardant leur pouvoir même mouillées. C’est ce qui rend les manteaux d’hiver à la fois chauds et légers.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>🤸 L’élasthanne, le Lycra</h2><p class="details"><strong>Repère :</strong> États-Unis, 1959, DuPont<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Quelques pour cent de cette fibre extensible dans un tissu, et le vêtement suit le corps sans le serrer : jeans confortables, maillots, leggings et bas de contention. L’élasthanne a mis du mouvement dans presque tous les vêtements modernes.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>🎨 Les teintures synthétiques</h2><p class="details"><strong>Repère :</strong> Angleterre, 1856, William Perkin<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Un jeune chimiste obtient par accident une couleur mauve éclatante à partir du goudron de houille : les couleurs, autrefois rares et chères, deviennent bon marché et innombrables. La mode colorée pour tous commence dans ce laboratoire.</p></article>
+            <article class="carte" data-categorie="matieres"><h2>♻️ Les fibres recyclées</h2><p class="details"><strong>Repère :</strong> XXIe siècle, bouteilles et vêtements transformés<br><strong>Famille :</strong> Matières et techniques qui ont tout changé</p><p>Des bouteilles de plastique deviennent polaires, des jeans usés redeviennent du fil : l’industrie apprend à refaire du neuf avec du vieux. C’est la réponse, encore imparfaite, à la montagne de vêtements jetés chaque année.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧢 La tuque</h2><p class="details"><strong>Repère :</strong> Québec et Canada, hiver traditionnel<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Un bonnet de laine tricoté, souvent à revers et pompon, qui couvre les oreilles et tient malgré le vent. Au Québec, la tuque n’est pas un accessoire de mode : c’est l’équipement de base de novembre à avril, et un symbole du pays.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧤 La mitaine doublée</h2><p class="details"><strong>Repère :</strong> Québec, hivers de la Nouvelle-France à aujourd’hui<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>En gardant les doigts ensemble, la mitaine conserve bien mieux la chaleur que le gant, et sa doublure amovible sèche près du poêle. Pour pelleter, conduire la motoneige ou attendre l’autobus à moins vingt, rien ne la bat.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🥾 La botte d’hiver à feutre amovible</h2><p class="details"><strong>Repère :</strong> Canada, XXe siècle, dont les bottes Sorel<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Une coque imperméable, un feutre épais qu’on retire pour le faire sécher, une semelle qui mord la neige : la botte d’hiver canadienne affronte les grands froids sans engourdir les pieds. Le feutre sec le lendemain matin fait toute la différence.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧣 La ceinture fléchée</h2><p class="details"><strong>Repère :</strong> Québec, voyageurs et Métis, XIXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Tissée aux doigts en laine colorée, à motifs de flèches, elle serrait le capot des voyageurs, soutenait le dos au portage et servait même de corde d’urgence. Symbole du Carnaval de Québec, elle raconte l’histoire des coureurs des bois.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧥 Le capot canadien</h2><p class="details"><strong>Repère :</strong> Nouvelle-France, habitants et voyageurs<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Un long manteau de laine épaisse, souvent à capuchon, serré à la taille par la ceinture fléchée : c’était l’habit d’hiver de l’habitant et du voyageur. Chaud, robuste et réparable, il a traversé les siècles de froid québécois.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>👞 Les mocassins et souliers de bœuf</h2><p class="details"><strong>Repère :</strong> Premières Nations, adoptés par les habitants<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Une pièce de cuir souple qui enveloppe le pied, cousue sans semelle rigide, silencieuse et confortable dans la neige comme en canot. Les souliers de bœuf, version robuste des habitants, chaussaient les travaux des champs et des bois.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧥 Le parka à capuchon</h2><p class="details"><strong>Repère :</strong> Arctique canadien, Inuits<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Inventé par les Inuits pour les froids extrêmes, le parka est un manteau long, isolé, dont le capuchon bordé de fourrure crée une poche d’air chaud autour du visage. Le monde entier l’a adopté, mais c’est dans le Nord canadien qu’il est né.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪓 La chemise à carreaux de bûcheron</h2><p class="details"><strong>Repère :</strong> Canada, XIXe siècle, laine épaisse<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Laine épaisse, grands carreaux rouges et noirs, poches à rabat : la chemise mackinaw des bûcherons et des draveurs tenait chaud même mouillée et se voyait de loin dans la forêt. Elle est devenue un emblème du Canada et du Québec.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>👖 La salopette de neige</h2><p class="details"><strong>Repère :</strong> Québec, enfants et travailleurs d’hiver<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Un pantalon matelassé à bretelles, imperméable, qui monte jusqu’à la poitrine et scelle la neige dehors. Pour les enfants qui se roulent dans les bancs de neige comme pour ceux qui déneigent, c’est la pièce qui permet de rester dehors des heures.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏂 L’habit de motoneige</h2><p class="details"><strong>Repère :</strong> Québec, années 1960, avec l’essor de la motoneige<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Une combinaison isolée et imperméable, pensée pour le vent créé par la vitesse et les longues randonnées dans les sentiers. Né au pays de la motoneige, il a ensuite équipé skieurs, pêcheurs sur glace et travailleurs du Nord.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} vêtement accessoire mode histoire invention`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} vêtement accessoire mode histoire invention (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
