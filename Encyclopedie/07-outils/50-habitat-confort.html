@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 innovations dans l’habitat et le confort domestique, de l’eau courante à l’ampoule électrique, en passant par le tambour d’entrée et les plinthes d’Hydro-Québec.">
+    <title>50 innovations dans l’habitat et le confort domestique (l’eau courante, l’électricité, l’ampoule...) — Outils, Objets &amp; Innovations du Quotidien — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Vert sauge (Programme-Couleurs) */
+        .carte { background: #A8BFA3; color: #1E3320; border-color: #6f8a6a; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #1E3320; }
+        .carte h2 { color: #1E3320; }
+        .carte .details { color: #2e4a30; }
+        .carte .avenir { color: #1E3320; }
+        .carte .lien-recherche { background: #1E3320; border-color: #1E3320; color: #F2F7EE; }
+        .carte .lien-recherche:hover { background: #2e4a30; }
+        .carte .lien-recherche:focus-visible { outline-color: #1E3320; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Outils, Objets &amp; Innovations du Quotidien</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 innovations dans l’habitat et le confort domestique (l’eau courante, l’électricité, l’ampoule...)</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De l’aqueduc romain à la thermopompe, la maison devient confortable</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les innovations de l’habitat par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="eau" aria-pressed="false">L’eau et la plomberie</button>
+            <button class="filtre" type="button" data-filtre="chaleur" aria-pressed="false">Chaleur et lumière</button>
+            <button class="filtre" type="button" data-filtre="electricite" aria-pressed="false">L’électricité et le confort moderne</button>
+            <button class="filtre" type="button" data-filtre="maison" aria-pressed="false">Air, sécurité et maison pratique</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et l’hiver d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Innovations dans l’habitat et le confort domestique">
+            <article class="carte" data-categorie="eau"><h2>🏛️ L’aqueduc romain</h2><p class="details"><strong>Repère :</strong> Rome antique, dès 312 av. J.-C.<br><strong>Famille :</strong> L’eau et la plomberie</p><p>Des conduites de pierre et de plomb amènent l’eau des collines jusqu’aux fontaines, aux bains et aux maisons des riches. Rome montre la voie : une ville propre commence par l’eau qui arrive toute seule.</p></article>
+            <article class="carte" data-categorie="eau"><h2>🚰 L’eau courante à domicile</h2><p class="details"><strong>Repère :</strong> XIXe siècle, dans les villes d’Europe et d’Amérique<br><strong>Famille :</strong> L’eau et la plomberie</p><p>Fini les seaux portés de la fontaine ou du puits : un tuyau sous pression apporte l’eau jusqu’à l’évier. La cuisine, la lessive et la toilette changent du tout au tout.</p></article>
+            <article class="carte" data-categorie="eau"><h2>🔩 Le robinet à vis</h2><p class="details"><strong>Repère :</strong> Angleterre, XIXe siècle<br><strong>Famille :</strong> L’eau et la plomberie</p><p>Un simple tour de poignée ouvre ou ferme l’eau, goutte à goutte ou à plein jet. Le mitigeur moderne, qui mélange eau chaude et froide d’un seul levier, en est le descendant direct.</p></article>
+            <article class="carte" data-categorie="eau"><h2>🚽 La chasse d’eau</h2><p class="details"><strong>Repère :</strong> Angleterre, 1596, perfectionnée au XIXe siècle<br><strong>Famille :</strong> L’eau et la plomberie</p><p>John Harington invente un réservoir qui rince la cuvette d’un coup, puis les plombiers victoriens rendent le système fiable. La chasse d’eau a fait plus pour la santé publique que bien des médicaments.</p></article>
+            <article class="carte" data-categorie="eau"><h2>🌀 Les toilettes à siphon</h2><p class="details"><strong>Repère :</strong> Angleterre, 1775, brevet d’Alexander Cumming<br><strong>Famille :</strong> L’eau et la plomberie</p><p>Un coude rempli d’eau bloque les odeurs de l’égout et empêche les gaz de remonter dans la maison. Ce petit S de porcelaine est le gardien discret de toutes nos salles de bain.</p></article>
+            <article class="carte" data-categorie="eau"><h2>🕳️ Les égouts modernes</h2><p class="details"><strong>Repère :</strong> Londres, Angleterre, 1858-1875<br><strong>Famille :</strong> L’eau et la plomberie</p><p>Après la « Grande Puanteur » de la Tamise, Joseph Bazalgette creuse un réseau d’égouts qui éloigne les eaux usées de la ville. Les épidémies de choléra reculent partout où les égouts arrivent.</p></article>
+            <article class="carte" data-categorie="eau"><h2>🛁 La baignoire émaillée</h2><p class="details"><strong>Repère :</strong> XIXe siècle, fonte émaillée vers 1880<br><strong>Famille :</strong> L’eau et la plomberie</p><p>La grande cuve de fonte, lourde comme un piano, entre dans une pièce réservée au bain. Se laver tout le corps, dans l’eau chaude, à la maison : un luxe devenu ordinaire.</p></article>
+            <article class="carte" data-categorie="eau"><h2>🚿 La douche</h2><p class="details"><strong>Repère :</strong> Angleterre, fin du XVIIIe siècle, populaire au XXe siècle<br><strong>Famille :</strong> L’eau et la plomberie</p><p>D’abord un seau percé qu’on tire par une corde, puis un pommeau réglable au-dessus d’une cabine. La douche du matin, rapide et chaude, a remplacé le bain hebdomadaire de nos grands-parents.</p></article>
+            <article class="carte" data-categorie="eau"><h2>🔥 Le chauffe-eau</h2><p class="details"><strong>Repère :</strong> XIXe et XXe siècles, du gaz à l’électricité<br><strong>Famille :</strong> L’eau et la plomberie</p><p>Un réservoir garde des litres d’eau chaude prêts pour le bain, la vaisselle et la lessive. Au Québec, le gros cylindre électrique du sous-sol fait partie du paysage de presque toutes les maisons.</p></article>
+            <article class="carte" data-categorie="eau"><h2>💧 Le filtre à eau domestique</h2><p class="details"><strong>Repère :</strong> XXe siècle<br><strong>Famille :</strong> L’eau et la plomberie</p><p>Charbon actif, membranes, adoucisseurs : l’eau du robinet se purifie avant d’arriver au verre. Dans les maisons de campagne alimentées par un puits, le filtre est le gardien du goût et de la santé.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>🪵 L’âtre et le foyer ouvert</h2><p class="details"><strong>Repère :</strong> Antiquité et Moyen Âge<br><strong>Famille :</strong> Chaleur et lumière</p><p>Le feu au centre ou au mur de la pièce chauffe, cuit et éclaire à la fois, mais la fumée pique les yeux. Pendant des millénaires, toute la vie de la maison tourne autour de ce foyer.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>🧱 La cheminée à conduit</h2><p class="details"><strong>Repère :</strong> Europe, XIIe siècle<br><strong>Famille :</strong> Chaleur et lumière</p><p>Un conduit de pierre emporte la fumée au-dessus du toit et tire l’air comme un aspirateur. La maison devient enfin respirable, et les pièces peuvent se fermer et se chauffer séparément.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>🔥 Le poêle Franklin</h2><p class="details"><strong>Repère :</strong> Philadelphie, États-Unis, 1742<br><strong>Famille :</strong> Chaleur et lumière</p><p>Benjamin Franklin enferme le feu dans une boîte de fonte qui rayonne la chaleur au lieu de la perdre dans la cheminée. Le poêle à bois moderne, économe et propre, descend de cette idée géniale.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>♨️ Le chauffage central</h2><p class="details"><strong>Repère :</strong> XIXe siècle, vapeur puis eau chaude<br><strong>Famille :</strong> Chaleur et lumière</p><p>Une seule chaudière au sous-sol envoie la chaleur dans toutes les pièces par des tuyaux. Fini les feux à entretenir dans chaque chambre : la maison entière devient également chaude.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>🌡️ Le radiateur à eau chaude</h2><p class="details"><strong>Repère :</strong> Russie et États-Unis, milieu du XIXe siècle<br><strong>Famille :</strong> Chaleur et lumière</p><p>Franz San Galli puis Joseph Nason imaginent des colonnes de fonte pleines d’eau chaude qui rayonnent doucement. Le vieux radiateur qui claque et siffle a chauffé des générations d’appartements.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>🪔 La lampe à huile</h2><p class="details"><strong>Repère :</strong> Antiquité, de la Méditerranée à la Chine<br><strong>Famille :</strong> Chaleur et lumière</p><p>Une mèche trempe dans l’huile d’olive, de poisson ou de phoque, et la flamme tient des heures. Des pharaons aux Inuits avec leur qulliq de pierre, la lampe à huile a éclairé toutes les civilisations.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>🏮 La lampe à pétrole</h2><p class="details"><strong>Repère :</strong> Pologne et États-Unis, 1853-1859<br><strong>Famille :</strong> Chaleur et lumière</p><p>Le pétrole raffiné brûle clair sous un verre de cheminée, bien plus fort que la bougie. Dans les fermes du Québec, la lampe à l’huile de charbon a éclairé les soirées jusqu’à l’arrivée de l’électricité.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>🔆 L’éclairage au gaz</h2><p class="details"><strong>Repère :</strong> Londres, Angleterre, 1812<br><strong>Famille :</strong> Chaleur et lumière</p><p>Des becs de gaz illuminent les rues, les théâtres et les maisons bourgeoises d’une lumière vive et constante. Le gaz prépare les esprits à l’électricité, qui le remplacera en une génération.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>💡 L’ampoule électrique</h2><p class="details"><strong>Repère :</strong> États-Unis et Angleterre, 1879<br><strong>Famille :</strong> Chaleur et lumière</p><p>Edison et Swan font luire un filament dans une ampoule de verre vidée d’air. Un clic, et la nuit recule : l’ampoule a changé les heures de travail, de lecture et de veillée.</p></article>
+            <article class="carte" data-categorie="chaleur"><h2>✨ L’ampoule DEL</h2><p class="details"><strong>Repère :</strong> XXIe siècle, prix Nobel de physique en 2014<br><strong>Famille :</strong> Chaleur et lumière</p><p>Une diode électroluminescente produit la même lumière avec une fraction de l’électricité, et dure des années. Le Québec, grand producteur d’hydroélectricité, a adopté la DEL dans presque toutes ses maisons.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>⚡ L’électricité domestique</h2><p class="details"><strong>Repère :</strong> Fin du XIXe siècle, réseaux urbains<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>Des fils entrent dans la maison et apportent une énergie propre, silencieuse, disponible jour et nuit. Lumière, moteurs, chaleur : presque tout le confort moderne branche son cordon dans ce réseau.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>🔌 La prise électrique murale</h2><p class="details"><strong>Repère :</strong> Début du XXe siècle<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>Deux fentes dans le mur, et n’importe quel appareil trouve son énergie en une seconde. La prise normalisée a permis aux inventeurs de créer mille appareils pour la maison.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>🎚️ L’interrupteur mural</h2><p class="details"><strong>Repère :</strong> Angleterre, 1884, John Henry Holmes<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>Un petit levier près de la porte allume ou éteint la pièce sans toucher à l’ampoule. Ce geste, répété des millions de fois, est devenu le réflexe le plus banal de la maison moderne.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>🧯 Le disjoncteur</h2><p class="details"><strong>Repère :</strong> États-Unis, début du XXe siècle, généralisé après 1960<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>Quand un circuit surcharge, un interrupteur automatique coupe le courant avant que les fils ne chauffent. Le disjoncteur a remplacé le fusible qu’on changeait à la noirceur, une lampe de poche entre les dents.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>🌡️ Le thermostat</h2><p class="details"><strong>Repère :</strong> États-Unis, 1883, Warren Johnson<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>Un capteur mesure la température et commande le chauffage tout seul, degré par degré. Le thermostat programmable, puis intelligent, garde la maison juste assez chaude et la facture sous contrôle.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>🌀 Le ventilateur de plafond</h2><p class="details"><strong>Repère :</strong> États-Unis, 1882, Philip Diehl<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>De grandes pales tournent lentement et brassent l’air de la pièce, fraîcheur d’été et chaleur redistribuée l’hiver. Dans les maisons du Sud comme dans nos chalets, il tourne sans bruit au-dessus des repas.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>❄️ Le climatiseur domestique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1902, Willis Carrier<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>Carrier invente d’abord la climatisation pour une imprimerie, puis elle entre dans les maisons après la guerre. Les canicules québécoises, de plus en plus fréquentes, rendent le climatiseur presque indispensable.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>🧺 La machine à laver électrique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1908, Alva Fisher<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>Un moteur fait tourner la cuve et la lessive du lundi, corvée d’une journée entière, devient affaire d’une heure. La machine à laver a libéré plus de temps que bien des inventions célèbres.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>👕 La sécheuse électrique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1938, J. Ross Moore<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>L’air chaud tourne dans un tambour et le linge ressort sec, même en plein janvier. Au Québec, elle a remplacé la corde à linge gelée, où les draps raides comme des planches attendaient le dégel.</p></article>
+            <article class="carte" data-categorie="electricite"><h2>🧹 L’aspirateur électrique</h2><p class="details"><strong>Repère :</strong> Angleterre et États-Unis, 1901-1908<br><strong>Famille :</strong> L’électricité et le confort moderne</p><p>Booth puis Spangler mettent un moteur, un ventilateur et un sac à poussière sur le même manche. Tapis et planchers se nettoient sans lever de nuages de poussière dans toute la maison.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🪟 La vitre de fenêtre</h2><p class="details"><strong>Repère :</strong> Empire romain, puis verre plat au XVIIe siècle<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Le verre transparent laisse entrer la lumière en gardant le vent et la pluie dehors. Quand la vitre devient bon marché, les fenêtres grandissent et les maisons cessent d’être des grottes sombres.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🪟 Le double vitrage</h2><p class="details"><strong>Repère :</strong> États-Unis, brevet de 1865, diffusion au XXe siècle<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Deux vitres scellées avec une lame d’air ou de gaz entre elles coupent le froid et le bruit. Dans un hiver québécois, le double, puis le triple vitrage, font la différence entre frissonner et être bien.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🧣 L’isolation thermique</h2><p class="details"><strong>Repère :</strong> XXe siècle, laine minérale et mousse<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Laine de verre, cellulose, mousse de polyuréthane : on emmitoufle les murs et le toit pour garder la chaleur dedans. Une maison bien isolée au Saguenay consomme une fraction du chauffage d’autrefois.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🦟 La moustiquaire</h2><p class="details"><strong>Repère :</strong> États-Unis, 1861, brevets de toile métallique<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Un fin grillage laisse passer l’air du soir mais arrête maringouins et mouches noires. Les étés québécois, au bord des lacs, seraient bien plus courts sans elle.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🔐 La serrure à cylindre Yale</h2><p class="details"><strong>Repère :</strong> États-Unis, 1861, Linus Yale fils<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Une petite clé dentelée aligne des goupilles et libère le pêne : chaque maison a sa combinaison. La serrure Yale, copiée partout, garde encore la plupart de nos portes d’entrée.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🚨 Le détecteur de fumée</h2><p class="details"><strong>Repère :</strong> États-Unis, 1965, modèle domestique abordable<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Un capteur ionique ou photoélectrique sent la fumée et crie avant que les flammes ne prennent. Obligatoire au Québec, ce petit disque au plafond a sauvé des milliers de vies pendant le sommeil.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🎨 La peinture au latex lavable</h2><p class="details"><strong>Repère :</strong> États-Unis, années 1940-1950<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>La peinture à l’eau s’applique sans odeur forte, sèche vite et se lave à l’éponge. Repeindre une chambre devient un projet de fin de semaine, plus une affaire de professionnel.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🟫 Le linoléum</h2><p class="details"><strong>Repère :</strong> Angleterre, 1860, Frederick Walton<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Huile de lin, liège et pigments pressés sur une toile : un plancher souple, chaud et facile à laver pour cuisines et corridors. Le linoléum a régné sur les maisons avant le vinyle et le plancher flottant.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🚪 Le placard et la penderie intégrés</h2><p class="details"><strong>Repère :</strong> XXe siècle, maisons de banlieue<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Des rangements creusés dans les murs, avec tringle, tablettes et portes coulissantes, avalent manteaux et balais. La maison moderne cache son désordre derrière des portes bien fermées.</p></article>
+            <article class="carte" data-categorie="maison"><h2>🚗 L’ouvre-porte de garage électrique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1926, C.G. Johnson<br><strong>Famille :</strong> Air, sécurité et maison pratique</p><p>Une télécommande, et la grande porte se lève toute seule, même dans la tempête. En hiver québécois, rentrer l’auto sans sortir dans la neige est un luxe qu’on ne rend plus.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🚪 Le tambour d’entrée</h2><p class="details"><strong>Repère :</strong> Québec, maisons traditionnelles<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Ce petit vestibule non chauffé, entre la porte extérieure et la cuisine, casse le vent glacial à chaque entrée. On y secoue la neige des bottes avant d’entrer dans la chaleur de la maison.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪟 La contre-fenêtre</h2><p class="details"><strong>Repère :</strong> Québec et Canada, hiver rigoureux<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>À l’automne, on posait une deuxième fenêtre par-dessus la première, créant une poche d’air isolante. Les châssis doubles ont permis aux maisons québécoises de traverser des nuits à moins trente degrés.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪵 Le poêle à bois à combustion lente</h2><p class="details"><strong>Repère :</strong> Québec et Canada, XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Une boîte d’acier étanche, une entrée d’air réglable : le bois brûle lentement toute la nuit sans recharger. Dans les chalets et les maisons de campagne, il reste le chauffage de secours roi quand le courant tombe.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏠 La maison pièce sur pièce</h2><p class="details"><strong>Repère :</strong> Nouvelle-France, XVIIe siècle<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Des billots équarris empilés et calfeutrés forment des murs épais qui gardent la chaleur du poêle. Ces maisons de bois, souvent recouvertes de planches, parsèment encore les villages du Québec.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚡ Hydro-Québec et l’électricité pour tous</h2><p class="details"><strong>Repère :</strong> Québec, nationalisation de 1963<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>René Lévesque et le gouvernement Lesage nationalisent l’électricité : le courant arrive partout, au même prix, jusqu’au bout des rangs. Le Québec devient le royaume du chauffage électrique et des maisons tout-électriques.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🔥 Les plinthes électriques</h2><p class="details"><strong>Repère :</strong> Québec, années 1960-1970<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Des radiateurs longs et bas, sous chaque fenêtre, chauffent pièce par pièce, chacun avec son thermostat. Silencieuses et sans entretien, les plinthes sont devenues la signature des maisons québécoises.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌬️ La thermopompe pour climat froid</h2><p class="details"><strong>Repère :</strong> XXIe siècle, modèles adaptés au Nord<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Elle prend la chaleur de l’air extérieur, même à moins vingt degrés, et la pousse dans la maison, puis climatise l’été. De plus en plus de Québécois remplacent leurs plinthes par cette machine économe.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>💨 L’échangeur d’air</h2><p class="details"><strong>Repère :</strong> Canada, années 1980, maisons étanches<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Quand les maisons deviennent bien isolées et étanches, il faut renouveler l’air sans perdre la chaleur. L’échangeur d’air récupère la chaleur de l’air sortant et la donne à l’air frais qui entre.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏘️ L’abri d’auto en toile, le « tempo »</h2><p class="details"><strong>Repère :</strong> Québec, années 1970<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Une armature de métal, une toile blanche, et l’auto passe l’hiver à l’abri de la neige et du verglas. Le tempo est si québécois qu’on le reconnaît de loin dans toutes les entrées de cour.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧊 Le câble chauffant de toiture</h2><p class="details"><strong>Repère :</strong> Canada, hiver moderne<br><strong>Famille :</strong> Le Québec, le Canada et l’hiver d’ici</p><p>Un fil électrique en zigzag au bord du toit fait fondre la glace et empêche les barrages de glace de refouler l’eau sous les bardeaux. Il protège les maisons des infiltrations du printemps, fléau des toits québécois.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} habitat confort domestique histoire invention`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} habitat confort domestique histoire invention (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
