@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 ustensiles et appareils de cuisine qui ont révolutionné l’art culinaire, du four en terre cuite à la friteuse à air chaud, en passant par le moule à sucre d’érable.">
+    <title>50 ustensiles et appareils de cuisine qui ont révolutionné l’art culinaire — Outils, Objets &amp; Innovations du Quotidien — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Vert sauge (Programme-Couleurs) */
+        .carte { background: #A8BFA3; color: #1E3320; border-color: #6f8a6a; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #1E3320; }
+        .carte h2 { color: #1E3320; }
+        .carte .details { color: #2e4a30; }
+        .carte .avenir { color: #1E3320; }
+        .carte .lien-recherche { background: #1E3320; border-color: #1E3320; color: #F2F7EE; }
+        .carte .lien-recherche:hover { background: #2e4a30; }
+        .carte .lien-recherche:focus-visible { outline-color: #1E3320; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Outils, Objets &amp; Innovations du Quotidien</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 ustensiles et appareils de cuisine qui ont révolutionné l’art culinaire</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Du four en terre cuite à la friteuse à air chaud, la cuisine se transforme</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les ustensiles et appareils de cuisine par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="feu" aria-pressed="false">Le feu et la cuisson</button>
+            <button class="filtre" type="button" data-filtre="ustensiles" aria-pressed="false">Les ustensiles de tous les jours</button>
+            <button class="filtre" type="button" data-filtre="appareils" aria-pressed="false">Les appareils qui transforment</button>
+            <button class="filtre" type="button" data-filtre="conservation" aria-pressed="false">Conserver et préparer</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et la cuisine d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Ustensiles et appareils de cuisine">
+            <article class="carte" data-categorie="feu"><h2>🏺 Le four en terre cuite</h2><p class="details"><strong>Repère :</strong> Proche-Orient et Inde, depuis l’Antiquité<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Une voûte d’argile garde la chaleur des braises et cuit pains plats et viandes en quelques minutes. Le tannour et le tandoor, cousins de ce four, parfument encore les cuisines de la Méditerranée à l’Inde.</p></article>
+            <article class="carte" data-categorie="feu"><h2>🍲 Le chaudron suspendu</h2><p class="details"><strong>Repère :</strong> Europe médiévale, foyer de la maison<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Accroché à une crémaillère au-dessus des flammes, le gros chaudron mijote soupes et ragoûts toute la journée. On le monte ou on le descend d’un cran pour régler la cuisson, sans bouton ni cadran.</p></article>
+            <article class="carte" data-categorie="feu"><h2>🍳 La poêle en fonte</h2><p class="details"><strong>Repère :</strong> XVIIIe et XIXe siècles, fonderies d’Europe et d’Amérique<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Lourde, presque indestructible, elle garde la chaleur et saisit les aliments comme aucune autre. Bien culottée, une poêle en fonte se transmet de génération en génération, comme un héritage de cuisine.</p></article>
+            <article class="carte" data-categorie="feu"><h2>🥘 La cocotte en fonte émaillée</h2><p class="details"><strong>Repère :</strong> France, début du XXe siècle<br><strong>Famille :</strong> Le feu et la cuisson</p><p>La fonte lourde, habillée d’émail coloré, mijote doucement au four comme sur le feu. Elle a rendu les plats mijotés faciles à réussir, du bœuf bourguignon au pain maison croustillant.</p></article>
+            <article class="carte" data-categorie="feu"><h2>🪵 La cuisinière au bois</h2><p class="details"><strong>Repère :</strong> XIXe siècle, fonte moulée<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Un foyer fermé, des plaques de cuisson et un four dans le même meuble de fonte : la cuisine cesse d’être un feu ouvert. Dans les fermes québécoises, elle chauffait la maison, cuisait le pain et séchait les mitaines en même temps.</p></article>
+            <article class="carte" data-categorie="feu"><h2>♨️ La cuisinière au gaz</h2><p class="details"><strong>Repère :</strong> Angleterre, 1834, James Sharp<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Une flamme bleue, réglable au quart de tour, remplace le bois et le charbon qu’il fallait allumer d’avance. Les cuisiniers jurent encore par sa réaction instantanée quand on monte ou baisse le feu.</p></article>
+            <article class="carte" data-categorie="feu"><h2>🔴 La plaque à induction</h2><p class="details"><strong>Repère :</strong> XXe siècle, diffusion domestique après 1980<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Un champ magnétique chauffe directement le fond de la casserole, sans flamme ni plaque brûlante autour. L’eau bout en un éclair, la surface reste presque froide, et un coup d’éponge suffit à la nettoyer.</p></article>
+            <article class="carte" data-categorie="feu"><h2>📡 Le four à micro-ondes</h2><p class="details"><strong>Repère :</strong> États-Unis, 1945, Percy Spencer<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Un ingénieur remarque qu’un radar fait fondre le chocolat dans sa poche : les micro-ondes font vibrer l’eau des aliments et les réchauffent de l’intérieur. Il a révolutionné les restes, le maïs soufflé et les soupers pressés.</p></article>
+            <article class="carte" data-categorie="feu"><h2>🍗 La rôtissoire et le tournebroche</h2><p class="details"><strong>Repère :</strong> Europe, du Moyen Âge au XVIIIe siècle<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Une broche tourne lentement devant le feu, d’abord à la main, puis par un mécanisme d’horlogerie, et la viande dore de tous les côtés. Le poulet rôti des dimanches descend de cette machine de patience.</p></article>
+            <article class="carte" data-categorie="feu"><h2>💨 L’autocuiseur</h2><p class="details"><strong>Repère :</strong> France, 1679, Denis Papin<br><strong>Famille :</strong> Le feu et la cuisson</p><p>Papin enferme la vapeur dans un récipient scellé : sous pression, l’eau bout plus chaud et les aliments cuisent en une fraction du temps. Haricots, soupes et ragoûts du quotidien lui doivent des heures gagnées.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🔪 Le couteau de chef</h2><p class="details"><strong>Repère :</strong> Europe, forme moderne au XIXe siècle<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>Une lame large et courbe qui bascule sur la planche pour hacher, émincer et trancher sans lever la pointe. C’est l’outil numéro un des cuisiniers, et le premier qu’on apprend à tenir correctement.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🪵 La planche à découper</h2><p class="details"><strong>Repère :</strong> Antiquité, bois puis plastique au XXe siècle<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>Elle protège le comptoir et le fil du couteau, et on a appris à en garder une pour les légumes et une pour la viande crue. Le bois, naturellement moins hospitalier pour les bactéries qu’on le croyait, a repris sa place.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🥄 La cuillère en bois</h2><p class="details"><strong>Repère :</strong> Depuis des millénaires, toutes les cuisines<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>Elle ne raye pas les casseroles, ne conduit pas la chaleur et ne laisse aucun goût métallique dans la sauce. La cuillère en bois de nos grand-mères, tachée de tomates et de confiture, est l’ustensile le plus fidèle de la cuisine.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🍴 La fourchette de table</h2><p class="details"><strong>Repère :</strong> Italie, XIe siècle, répandue en Europe au XVIIe siècle<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>D’abord jugée scandaleuse et inutile, elle finit par remplacer les doigts pour porter la nourriture à la bouche. Sa forme à quatre dents, fixée au XVIIIe siècle, n’a presque pas changé depuis.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🥢 Les baguettes</h2><p class="details"><strong>Repère :</strong> Chine, il y a plus de 3 000 ans<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>Deux bâtonnets tenus entre les doigts saisissent un grain de riz comme une pièce de viande, sans jamais couper à table. Plus de la moitié de l’humanité mange avec cet ustensile d’une simplicité géniale.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🧂 Le moulin à poivre</h2><p class="details"><strong>Repère :</strong> France, 1842, Peugeot<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>Des grains entiers broyés au moment de servir gardent tout leur parfum, bien loin du poivre en poudre éventé. Peugeot, avant les automobiles, a commencé par des moulins, et les siens tournent encore dans les grandes cuisines.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🥣 Le fouet de cuisine</h2><p class="details"><strong>Repère :</strong> France, XIXe siècle, fils métalliques<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>Des fils d’acier en boucle battent les œufs, montent la crème et lient les sauces en y incorporant de l’air. La mayonnaise et la meringue doivent leur légèreté à ce petit bouquet de fils.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🥄 La louche</h2><p class="details"><strong>Repère :</strong> Antiquité, du bois au métal<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>Un long manche, un bol profond : elle sert la soupe sans se brûler et mesure les portions d’un geste. Dans les cabanes à sucre comme dans les soupes populaires, la louche est l’ustensile du partage.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🧀 La râpe à fromage</h2><p class="details"><strong>Repère :</strong> France, 1540, François Boullier<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>Inventée, dit-on, pour rendre le fromage dur encore utilisable, elle le transforme en flocons qui fondent sur les pâtes et les gratins. Ses quatre faces râpent, tranchent et réduisent légumes et zestes en un tour de main.</p></article>
+            <article class="carte" data-categorie="ustensiles"><h2>🥫 L’ouvre-boîte</h2><p class="details"><strong>Repère :</strong> Angleterre, 1855, Robert Yeates<br><strong>Famille :</strong> Les ustensiles de tous les jours</p><p>La conserve en métal existe depuis 1810, mais on l’ouvrait au marteau et au burin pendant quarante ans. La molette qui suit le bord de la boîte a enfin rendu les pois en conserve accessibles à tous.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>🍞 Le grille-pain électrique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1919, Charles Strite<br><strong>Famille :</strong> Les appareils qui transforment</p><p>Des éléments chauffants dorent les deux faces de la tranche, et un ressort la fait sauter quand elle est prête. Le déjeuner des matins pressés, tartines et beurre d’arachide compris, repose sur ce petit appareil.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>☕ La cafetière électrique à filtre</h2><p class="details"><strong>Repère :</strong> Allemagne, 1954, Wigomat de Gottlob Widmann<br><strong>Famille :</strong> Les appareils qui transforment</p><p>L’eau chaude traverse lentement le café moulu dans un filtre de papier et coule, claire, dans la carafe. Elle a remplacé le café bouilli de la cafetière émaillée dans presque toutes les cuisines.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>🫖 La bouilloire électrique</h2><p class="details"><strong>Repère :</strong> Angleterre, 1891, Crompton and Company<br><strong>Famille :</strong> Les appareils qui transforment</p><p>Un élément immergé fait bouillir l’eau en quelques minutes, puis l’appareil s’arrête tout seul. Pour le thé, le café instantané ou la soupe, c’est l’appareil le plus rapide de la cuisine.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>🌀 Le mélangeur électrique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1922, Stephen Poplawski<br><strong>Famille :</strong> Les appareils qui transforment</p><p>Des lames au fond d’un pichet réduisent glace, fruits et soupes en velouté en quelques secondes. Le lait frappé des casse-croûtes et les smoothies du matin sont nés de ce tourbillon de verre.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>🥣 Le robot culinaire</h2><p class="details"><strong>Repère :</strong> France, 1971, Pierre Verdun, puis Magimix<br><strong>Famille :</strong> Les appareils qui transforment</p><p>Un moteur, un bol et des disques interchangeables : il hache, tranche, râpe et pétrit en un clin d’œil. Les préparations qui prenaient une heure de couteau se font maintenant avant que le café soit versé.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>🍰 Le batteur sur socle</h2><p class="details"><strong>Repère :</strong> États-Unis, 1919, KitchenAid<br><strong>Famille :</strong> Les appareils qui transforment</p><p>Un moteur puissant fait tourner fouet, crochet ou palette dans un grand bol, les mains libres. Pâtes à pain, crèmes et gâteaux de fête lui doivent leur texture régulière, sans bras fatigués.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>☕ La machine à espresso</h2><p class="details"><strong>Repère :</strong> Italie, 1901, Luigi Bezzera<br><strong>Famille :</strong> Les appareils qui transforment</p><p>De l’eau très chaude, poussée sous forte pression à travers le café moulu fin, donne une petite tasse intense couronnée de crema. De Turin à Montréal, elle a transformé le café en rituel.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>🧇 Le gaufrier électrique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1911, General Electric<br><strong>Famille :</strong> Les appareils qui transforment</p><p>Deux plaques chaudes à alvéoles cuisent la pâte des deux côtés et impriment les fameux carreaux qui retiennent le sirop d’érable. Au Québec, la gaufre du dimanche appelle presque obligatoirement la cruche de sirop.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>🍟 La friteuse à air chaud</h2><p class="details"><strong>Repère :</strong> Pays-Bas, 2010, Philips<br><strong>Famille :</strong> Les appareils qui transforment</p><p>Un ventilateur pousse de l’air très chaud autour des aliments, qui croustillent avec très peu d’huile. Frites, ailes de poulet et légumes rôtis y gagnent le croquant de la friture, sans le bain d’huile.</p></article>
+            <article class="carte" data-categorie="appareils"><h2>🍚 Le cuiseur à riz électrique</h2><p class="details"><strong>Repère :</strong> Japon, 1956, Toshiba<br><strong>Famille :</strong> Les appareils qui transforment</p><p>Il cuit le riz à la vapeur, puis passe tout seul en mode réchaud sans jamais le brûler. Des milliards de repas, de Tokyo à Québec, reposent sur ce couvercle qui se soulève tout seul au bon moment.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>🧊 Le réfrigérateur domestique</h2><p class="details"><strong>Repère :</strong> États-Unis, 1913, premier modèle domestique<br><strong>Famille :</strong> Conserver et préparer</p><p>Un circuit de froid garde lait, viandes et restes à quelques degrés, jour et nuit, sans glace à acheter. Il a changé les courses, les menus et la sécurité des aliments plus que tout autre appareil.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>❄️ Le congélateur</h2><p class="details"><strong>Repère :</strong> États-Unis, années 1940, modèles domestiques<br><strong>Famille :</strong> Conserver et préparer</p><p>À moins dix-huit degrés, les aliments traversent les mois sans se gâter : légumes du jardin, viandes en spécial, plats préparés d’avance. Le gros coffre du sous-sol québécois est une réserve pour tout l’hiver.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>🫙 Le bocal de conserve en verre</h2><p class="details"><strong>Repère :</strong> France, 1809, Nicolas Appert; bocal Mason en 1858<br><strong>Famille :</strong> Conserver et préparer</p><p>Des aliments chauffés puis scellés hermétiquement se gardent des mois à la température de la pièce. Les rangées de bocaux de tomates, de marinades et de confitures font la fierté des caves et des garde-manger.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>🥫 La conserve en boîte de métal</h2><p class="details"><strong>Repère :</strong> Angleterre, 1810, Peter Durand<br><strong>Famille :</strong> Conserver et préparer</p><p>Appert conserve en verre, Durand brevète la boîte de fer-blanc : armées, marins et explorateurs emportent enfin des aliments sûrs au bout du monde. La boîte de conserve a nourri les voyages, les guerres et les soupers de semaine.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>🌡️ Le thermomètre de cuisson à sonde</h2><p class="details"><strong>Repère :</strong> XXe siècle, modèles de cuisine<br><strong>Famille :</strong> Conserver et préparer</p><p>Une fine tige métallique lit la température au cœur de la viande et dit, au degré près, quand elle est prête. Fini le poulet trop cuit ou risqué : la sonde a remplacé les devinettes des cuisiniers.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>🥧 Le moule à tarte et la plaque à pâtisserie</h2><p class="details"><strong>Repère :</strong> XIXe siècle, métal embouti<br><strong>Famille :</strong> Conserver et préparer</p><p>Des moules minces et réguliers cuisent croûtes et biscuits uniformément, sans les caprices du feu ouvert. La plaque à biscuits, sortie du four par douzaines, a parfumé des générations de retours de l’école.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>🍰 Le moule à charnière</h2><p class="details"><strong>Repère :</strong> Allemagne, début du XXe siècle<br><strong>Famille :</strong> Conserver et préparer</p><p>Son anneau s’ouvre par un loquet et libère gâteaux au fromage et tartes fragiles sans les briser. Les pâtissiers amateurs lui doivent des desserts présentables dès le premier essai.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>🧁 La poche à douille</h2><p class="details"><strong>Repère :</strong> France, pâtisserie du XIXe siècle<br><strong>Famille :</strong> Conserver et préparer</p><p>Un cône de toile ou de plastique, terminé par une douille métallique, dépose crème et glaçage en rosaces précises. C’est le pinceau du pâtissier, celui qui écrit les noms sur les gâteaux de fête.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>✨ Le revêtement antiadhésif</h2><p class="details"><strong>Repère :</strong> France, 1954, Marc Grégoire, Tefal<br><strong>Famille :</strong> Conserver et préparer</p><p>Un ingénieur applique le téflon, matière de laboratoire, au fond d’une poêle : les œufs glissent sans attacher. La cuisson avec peu de gras et la vaisselle facile ont suivi cette idée de sa femme, dit l’histoire.</p></article>
+            <article class="carte" data-categorie="conservation"><h2>🌀 Le déshydrateur alimentaire</h2><p class="details"><strong>Repère :</strong> XXe siècle, modèles domestiques électriques<br><strong>Famille :</strong> Conserver et préparer</p><p>Un courant d’air tiède retire l’eau des fruits, des légumes et des viandes, qui se conservent des mois sans froid. C’est la version électrique du séchage au soleil et au vent pratiqué depuis toujours.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍞 Le four à pain extérieur</h2><p class="details"><strong>Repère :</strong> Québec, Nouvelle-France et maisons traditionnelles<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>Une voûte de pierre ou d’argile, chauffée au bois puis vidée de ses braises, cuit les miches de la semaine à même la sole chaude. On en voit encore près des vieilles maisons, témoins des fournées du samedi.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍲 Le chaudron des Forges du Saint-Maurice</h2><p class="details"><strong>Repère :</strong> Trois-Rivières, Québec, XVIIIe siècle<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>La première industrie du Canada coulait la fonte du minerai des marais en chaudrons, marmites et poêles pour toute la colonie. Ces pièces lourdes et durables ont mijoté la soupe aux pois dans les maisons d’habitants.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Le moule à sucre d’érable</h2><p class="details"><strong>Repère :</strong> Québec, cabanes à sucre traditionnelles<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>On y coule le sirop bouilli à point, qui durcit en pains de sucre aux formes de cœur, d’érable ou de personnage. Démoulés avec soin, ces sucres étaient la friandise et la monnaie d’échange du printemps.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 Le bâtonnet à tire d’érable</h2><p class="details"><strong>Repère :</strong> Québec, temps des sucres<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>Un simple bâton de bois roule la tire chaude versée sur la neige propre, qui fige en une spirale fondante. C’est peut-être l’ustensile le plus simple de cette liste, et celui qui fait les plus grands sourires.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🥧 Le moule à tourtière</h2><p class="details"><strong>Repère :</strong> Québec, cuisine traditionnelle du temps des Fêtes<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>Un plat profond, en tôle, en céramique ou en fonte, reçoit la pâte et la garniture de viandes qui cuira lentement. Chaque famille a le sien, et sa taille décide de la générosité des parts du réveillon.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧈 La baratte à beurre</h2><p class="details"><strong>Repère :</strong> Fermes du Québec et du Canada, XIXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>Un piston ou des palettes battent la crème jusqu’à ce que le gras se sépare du babeurre en motte dorée. Avant les laiteries, la baratte hebdomadaire faisait partie du rythme de chaque ferme.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪝 La crémaillère de foyer</h2><p class="details"><strong>Repère :</strong> Nouvelle-France, maisons d’habitants<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>Cette tige de fer dentelée, accrochée dans l’âtre, monte et descend le chaudron au-dessus des flammes d’un cran à la fois. Elle réglait la cuisson des soupes et des ragoûts bien avant les boutons de cuisinière.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🦞 La pince à homard</h2><p class="details"><strong>Repère :</strong> Provinces maritimes du Canada<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>Ses mâchoires dentelées brisent la carapace des pinces sans écraser la chair, et sa pointe fine déloge les morceaux cachés. Sur les tables de la Gaspésie et des Maritimes, elle est aussi indispensable que la fourchette.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🐟 Le fumoir à poisson</h2><p class="details"><strong>Repère :</strong> Premières Nations et communautés côtières du Canada<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>La fumée froide ou tiède, entretenue des heures, sèche et parfume saumon, truite et hareng en les conservant. Des boucaneries autochtones aux fumoirs de cour, il prolonge le goût de la pêche bien après la saison.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚡ La cuisinière électrique de Thomas Ahearn</h2><p class="details"><strong>Repère :</strong> Ottawa, Canada, 1892<br><strong>Famille :</strong> Le Québec, le Canada et la cuisine d’ici</p><p>L’inventeur ottavien Thomas Ahearn fait cuire un repas entier sur sa cuisinière électrique devant des invités ébahis. Le Canada, pays de l’hydroélectricité, entre ainsi dans l’ère de la cuisine électrique dès ses débuts.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} ustensile appareil cuisine histoire invention`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} ustensile appareil cuisine histoire invention (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
