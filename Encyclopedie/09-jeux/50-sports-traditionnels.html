@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 sports traditionnels et jeux nationaux, de la course du stade d’Olympie au hockey sur glace né à Montréal, en passant par le sumo, le hurling et le canot à glace du Carnaval de Québec.">
+    <title>50 sports traditionnels et jeux nationaux — Jeux, Loisirs &amp; Stratégies — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Crème (Programme-Couleurs) */
+        .carte { background: #F3E9D2; color: #3a2a12; border-color: #c9b183; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #3a2a12; }
+        .carte h2 { color: #3a2a12; }
+        .carte .details { color: #6b5322; }
+        .carte .avenir { color: #3a2a12; }
+        .carte .lien-recherche { background: #3a2a12; border-color: #3a2a12; color: #F3E9D2; }
+        .carte .lien-recherche:hover { background: #57401b; }
+        .carte .lien-recherche:focus-visible { outline-color: #3a2a12; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Jeux, Loisirs &amp; Stratégies</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 sports traditionnels et jeux nationaux</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">D’Olympie au canot à glace, les sports qui font battre le cœur des peuples</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les sports traditionnels par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="anciens" aria-pressed="false">Les sports des civilisations anciennes</button>
+            <button class="filtre" type="button" data-filtre="nationaux" aria-pressed="false">Les jeux nationaux du monde</button>
+            <button class="filtre" type="button" data-filtre="luttes" aria-pressed="false">Luttes, forces et adresse</button>
+            <button class="filtre" type="button" data-filtre="fetes" aria-pressed="false">Jeux de fête et de village</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et les sports d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Sports traditionnels et jeux nationaux">
+            <article class="carte" data-categorie="anciens"><h2>🏃 La course du stade d’Olympie</h2><p class="details"><strong>Repère :</strong> Grèce antique, 776 avant J.-C.<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>Aux premiers Jeux olympiques, une seule épreuve : courir la longueur du stade, environ 192 mètres, devant la foule. Le vainqueur, Corèbe, un cuisinier, est le premier champion dont l’histoire ait gardé le nom.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🤼 La lutte grecque (palé)</h2><p class="details"><strong>Repère :</strong> Grèce antique, Jeux olympiques<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>Deux lutteurs nus, le corps huilé, cherchaient à faire toucher le sol à l’adversaire trois fois. La lutte était l’épreuve reine des Jeux, et les jeunes Grecs s’y entraînaient dans les palestres.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🥊 Le pugilat</h2><p class="details"><strong>Repère :</strong> Grèce antique, 688 avant J.-C.<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>La boxe antique, poings enveloppés de lanières de cuir, sans rounds ni limite de temps : on combattait jusqu’à l’abandon ou l’évanouissement. Les champions devenaient des héros dans leur cité.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🏺 Le lancer du disque</h2><p class="details"><strong>Repère :</strong> Grèce antique, pentathlon<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>Un disque de bronze ou de pierre, lancé en tournant sur soi-même, comme le montre la célèbre statue du Discobole. Le disque faisait partie du pentathlon, avec la course, le saut, le javelot et la lutte.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🎯 Le lancer du javelot</h2><p class="details"><strong>Repère :</strong> Grèce antique, pentathlon<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>Le javelot grec, plus léger que l’arme de guerre, se lançait à l’aide d’une lanière de cuir enroulée autour du bois pour le faire tournoyer. Précision autant que force : il fallait le planter dans le sol.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🐎 Les courses de chars</h2><p class="details"><strong>Repère :</strong> Grèce et Rome antiques<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>Quatre chevaux, un char léger, des virages serrés autour des bornes : les courses de chars passionnaient les foules de l’hippodrome et du Circus Maximus, qui pouvait accueillir plus de 150 000 spectateurs.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>⚔️ Les combats de gladiateurs</h2><p class="details"><strong>Repère :</strong> Rome antique, 264 avant J.-C. au Ve siècle<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>Dans les amphithéâtres, des combattants entraînés s’affrontaient devant des dizaines de milliers de Romains. Contrairement à la légende, tous ne mouraient pas : un bon gladiateur était une vedette précieuse.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🏹 Le tir à l’arc des steppes</h2><p class="details"><strong>Repère :</strong> Mongols et peuples des steppes, depuis l’Antiquité<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>À cheval, au galop, se retourner pour tirer en arrière : les archers mongols de Gengis Khan étaient d’une précision légendaire. Le tir à l’arc monté se pratique encore en Mongolie lors de la fête du Naadam.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🤸 Le cuju</h2><p class="details"><strong>Repère :</strong> Chine, il y a plus de 2 000 ans<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>On se passait un ballon de cuir rempli de plumes avec les pieds, pour le faire entrer dans un filet tendu entre deux poteaux. La FIFA reconnaît le cuju chinois comme la plus ancienne forme de football.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🏑 Le hurling</h2><p class="details"><strong>Repère :</strong> Irlande, depuis plus de 2 000 ans<br><strong>Famille :</strong> Les sports des civilisations anciennes</p><p>Avec un bâton en bois de frêne et une petite balle dure, on court, on dribble et on marque dans les buts adverses. Sport national irlandais, le hurling est considéré comme le jeu de terrain le plus rapide au monde.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>⚽ Le football</h2><p class="details"><strong>Repère :</strong> Angleterre, règles de 1863<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Né dans les écoles anglaises, le football est devenu le sport le plus populaire de la planète : plus de 250 millions de joueurs. Tous les quatre ans, la Coupe du monde arrête presque la Terre entière.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>🏏 Le cricket</h2><p class="details"><strong>Repère :</strong> Angleterre, XVIe siècle<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Batte, balle rouge, guichets et manches qui peuvent durer des jours : le cricket est une religion en Inde, au Pakistan, en Australie et dans les Caraïbes. Ses règles, pleines de traditions, déroutent les non-initiés.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>🏉 Le rugby</h2><p class="details"><strong>Repère :</strong> Angleterre, 1823, école de Rugby<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>La légende veut que William Webb Ellis ait pris le ballon à la main pendant un match de football et couru vers l’en-but. Le rugby, sport de contact et de mêlées, est roi en Nouvelle-Zélande, où les All Blacks dansent le haka.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>⚾ Le baseball</h2><p class="details"><strong>Repère :</strong> États-Unis, XIXe siècle<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Batte, gant, neuf manches et le duel entre lanceur et frappeur : le baseball est le passe-temps national américain. Il est aussi adoré au Japon, à Cuba et en République dominicaine.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>🏀 Le basketball</h2><p class="details"><strong>Repère :</strong> États-Unis, 1891, James Naismith<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Un professeur d’éducation physique canadien, James Naismith, accroche deux paniers de pêches au gymnase pour occuper ses élèves l’hiver. Le basketball, né à Springfield, est aujourd’hui un sport mondial.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>🎾 Le tennis</h2><p class="details"><strong>Repère :</strong> Angleterre, 1873, major Wingfield<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Raquette, filet et balles jaunes : le tennis moderne naît sur les pelouses anglaises, et Wimbledon, dès 1877, en devient le temple. Le tournoi se joue encore sur gazon, en blanc, avec des fraises à la crème.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>⛳ Le golf</h2><p class="details"><strong>Repère :</strong> Écosse, XVe siècle<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Sur les links battus par le vent, les Écossais frappaient une balle vers un trou avec des bâtons de bois. Le golf, interdit plusieurs fois par les rois parce qu’il distrayait les archers, compte aujourd’hui des millions d’adeptes.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>🏓 Le tennis de table</h2><p class="details"><strong>Repère :</strong> Angleterre, fin du XIXe siècle<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Né comme divertissement de salon après le dîner, avec des bouchons de liège et des boîtes de cigares, le ping-pong est devenu un sport olympique ultra-rapide. En Chine, c’est le sport national, avec des champions en vedettes.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>🏸 Le badminton</h2><p class="details"><strong>Repère :</strong> Angleterre, 1873, domaine de Badminton<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Le volant de plumes, qui ne rebondit jamais, donne des échanges d’une rapidité folle. Très populaire en Asie, le badminton est le sport de raquette le plus rapide : le volant dépasse 400 km/h.</p></article>
+            <article class="carte" data-categorie="nationaux"><h2>🤾 Le handball</h2><p class="details"><strong>Repère :</strong> Europe du Nord, début du XXe siècle<br><strong>Famille :</strong> Les jeux nationaux du monde</p><p>Sept joueurs, un ballon qu’on lance à la main dans le but adverse, des contacts et des tirs en suspension. Le handball remplit les arénas en France, en Allemagne et au Danemark.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🤼 Le sumo</h2><p class="details"><strong>Repère :</strong> Japon, depuis des siècles<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Deux géants en pagne se font face dans un cercle de terre battue : le premier qui sort du cercle ou touche le sol a perdu. Le sumo est entouré de rituels shinto, de sel purificateur et de traditions millénaires.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🥋 Le judo</h2><p class="details"><strong>Repère :</strong> Japon, 1882, Jigoro Kano<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>« La voie de la souplesse » : utiliser la force de l’adversaire pour le projeter au sol. Jigoro Kano a transformé les anciennes techniques de combat en sport d’éducation, aujourd’hui pratiqué partout.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🥊 La boxe moderne</h2><p class="details"><strong>Repère :</strong> Angleterre, règles de 1867<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Les règles du marquis de Queensberry imposent les gants, les rounds de trois minutes et l’interdiction de frapper un homme à terre. La boxe devient le « noble art », avec ses champions légendaires.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🦵 Le savate (boxe française)</h2><p class="details"><strong>Repère :</strong> France, XIXe siècle<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Coups de pied et coups de poing, avec des chaussures spéciales : la savate est née dans les rues de Paris avant de devenir un sport élégant et codifié, enseigné dans les salles du monde entier.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🏋️ L’haltérophilie</h2><p class="details"><strong>Repère :</strong> Grèce antique, puis sport moderne<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Soulever la barre au-dessus de la tête, en arraché ou en épaulé-jeté : les hommes forts de foire sont devenus des athlètes olympiques. Les meilleurs soulèvent plus de deux fois leur poids.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🪵 Le lancer de tronc (caber)</h2><p class="details"><strong>Repère :</strong> Écosse, jeux des Highlands<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Soulever un tronc d’arbre de cinq mètres, courir et le faire basculer bout pour bout : c’est l’épreuve vedette des Highland Games écossais, avec les cornemuses, les kilts et le lancer de marteau.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🧗 Le mât de cocagne</h2><p class="details"><strong>Repère :</strong> Europe, fêtes populaires<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Grimper à un mât lisse et savonné pour décrocher les prix accrochés au sommet : jambon, bouteille, saucisson. Le mât de cocagne amusait les fêtes de village, du Québec à l’Italie.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🪢 Le tir à la corde</h2><p class="details"><strong>Repère :</strong> Partout, depuis l’Antiquité<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Deux équipes, une corde, et la force collective : le tir à la corde a même été sport olympique de 1900 à 1920. Il se pratique encore dans les fêtes, les écoles et les compétitions de force.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🎯 Le jeu de fléchettes</h2><p class="details"><strong>Repère :</strong> Angleterre, pubs du XIXe siècle<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Trois fléchettes, une cible numérotée, et le fameux 180 parfait. Les fléchettes sont le sport des pubs anglais, avec des championnats télévisés et des foules déguisées.</p></article>
+            <article class="carte" data-categorie="luttes"><h2>🎳 Le bowling (quilles)</h2><p class="details"><strong>Repère :</strong> États-Unis, XIXe siècle<br><strong>Famille :</strong> Luttes, forces et adresse</p><p>Dix quilles, une boule lourde percée pour les doigts, et le strike qui fait tout tomber. Les salles de bowling, avec leurs pistes cirées et leurs souliers de location, sont des lieux de sortie en famille depuis des générations.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🎪 La course en sac</h2><p class="details"><strong>Repère :</strong> Fêtes populaires, partout<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Les jambes dans un sac de jute, on saute jusqu’à la ligne d’arrivée en essayant de ne pas tomber. La course en sac est la reine des fêtes d’école et des pique-niques de village.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🥄 La course à l’œuf</h2><p class="details"><strong>Repère :</strong> Fêtes populaires, partout<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Courir avec un œuf en équilibre dans une cuillère, sans le faire tomber : tout l’art est d’aller vite sans regarder ses pieds. Les œufs durs sont recommandés pour les débutants.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🪣 La course des garçons de café</h2><p class="details"><strong>Repère :</strong> Paris, début du XXe siècle<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Plateau chargé de verres à la main, tablier au vent, les garçons de café parisiens font la course dans les rues. La tradition, reprise dans plusieurs villes, célèbre l’équilibre et la rapidité du métier.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🐂 La course landaise</h2><p class="details"><strong>Repère :</strong> Landes, France, depuis des siècles<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Sans mise à mort, des écarteurs et des sauteurs affrontent des vaches aux cornes gainées, en les esquivant au dernier moment. La course landaise anime les fêtes de village du Sud-Ouest français.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🧀 La course au fromage de Cooper’s Hill</h2><p class="details"><strong>Repère :</strong> Angleterre, tradition ancienne<br><strong>Famille :</strong> Jeux de fête et de village</p><p>On lâche un fromage rond du haut d’une colline très pentue, et des dizaines de fous le poursuivent en roulant et en tombant. Le premier en bas gagne le fromage, et souvent quelques égratignures.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🍅 La Tomatina</h2><p class="details"><strong>Repère :</strong> Buñol, Espagne, depuis 1945<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Chaque été, des milliers de personnes se lancent des tonnes de tomates mûres dans les rues de Buñol. Une bataille bon enfant devenue célèbre dans le monde entier, où tout le monde finit rouge.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🎈 Le lancer de bottes</h2><p class="details"><strong>Repère :</strong> Finlande et ailleurs, fêtes populaires<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Lancer une botte de caoutchouc le plus loin possible, par-dessus l’épaule : la Finlande en a fait un sport presque sérieux, avec des championnats et des techniques étudiées.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🏃 La course de brouettes</h2><p class="details"><strong>Repère :</strong> Fêtes de village, partout<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Un pousse, l’autre tient les jambes : la course de brouettes humaines demande des bras forts et beaucoup de confiance. Elle finit presque toujours dans les rires et parfois dans l’herbe.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🎣 Le concours de pêche</h2><p class="details"><strong>Repère :</strong> Partout, depuis toujours<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Le plus gros poisson, le plus de prises, avant la fin du temps : les concours de pêche rassemblent les passionnés au bord des lacs et des rivières, parfois sur la glace en plein hiver.</p></article>
+            <article class="carte" data-categorie="fetes"><h2>🛷 Les courses de lits et de baignoires</h2><p class="details"><strong>Repère :</strong> Fêtes populaires, Angleterre et ailleurs<br><strong>Famille :</strong> Jeux de fête et de village</p><p>Des équipes poussent un lit décoré, un dormeur dedans, à travers les rues du village. Les courses de lits, de baignoires et de voitures à savon montrent que tout peut devenir un sport de fête.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏒 Le hockey sur glace</h2><p class="details"><strong>Repère :</strong> Montréal, 1875, premier match organisé<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Le premier match de hockey organisé a lieu à Montréal en 1875, et la Coupe Stanley naît en 1893. Le hockey est le sport national d’hiver du Canada, et le Canadien de Montréal fait vibrer le Québec depuis 1909.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🥍 La crosse (lacrosse)</h2><p class="details"><strong>Repère :</strong> Peuples autochtones, sport national d’été du Canada<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Les nations autochtones jouaient à la crosse des siècles avant l’arrivée des Européens, parfois des villages entiers, pendant des jours. C’est le sport national d’été du Canada, le plus vieux du continent.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>❄️ La course en raquettes</h2><p class="details"><strong>Repère :</strong> Québec et Canada, depuis les coureurs des bois<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Courir sur la neige avec des raquettes, comme les coureurs des bois et les voyageurs. Les clubs de raquette de Montréal, dès le XIXe siècle, en ont fait un sport organisé, avec uniformes et sorties aux flambeaux.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🛶 Le canot à glace</h2><p class="details"><strong>Repère :</strong> Québec, fleuve Saint-Laurent, depuis le XIXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Traverser le fleuve entre Québec et Lévis en poussant et ramant un canot sur les glaces dérivantes. La course de canot à glace du Carnaval de Québec est un spectacle unique au monde.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪢 La souque à la corde du Carnaval</h2><p class="details"><strong>Repère :</strong> Québec, Carnaval d’hiver<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Deux équipes tirent sur une corde, les pieds dans la neige, devant la foule du Carnaval de Québec. Bonhomme Carnaval, la ceinture fléchée et le froid de février font partie de la fête.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🚣 La course en canot</h2><p class="details"><strong>Repère :</strong> Québec, rivières et lacs, depuis les voyageurs<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Descendre les rivières en canot, comme les voyageurs d’autrefois, en pagayant en cadence. Les courses de canot, dont la Classique internationale de canots de la Mauricie, attirent les meilleurs pagayeurs.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏐 Le ballon-balai</h2><p class="details"><strong>Repère :</strong> Québec, années 1960<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Du hockey sans patins : on court sur la glace en souliers, avec un balai et un ballon. Né au Québec, le ballon-balai a ses ligues, ses championnats et ses tournois dans toutes les arénas.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🥌 Le curling</h2><p class="details"><strong>Repère :</strong> Écosse, XVIe siècle, très populaire au Canada<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Faire glisser de lourdes pierres de granite sur la glace vers la cible, en balayant devant pour guider leur course. Le Canada domine le curling mondial, et les clubs de village en sont le cœur.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏈 Le football canadien</h2><p class="details"><strong>Repère :</strong> Canada, XIXe siècle, Coupe Grey depuis 1909<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Trois essais, un terrain plus grand, douze joueurs : le football canadien a ses propres règles et sa grande finale, la coupe Grey, disputée depuis 1909. Les Alouettes de Montréal portent les couleurs du Québec.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🤠 Le rodéo et les concours de bûcherons</h2><p class="details"><strong>Repère :</strong> Québec, fêtes et festivals d’été<br><strong>Famille :</strong> Le Québec, le Canada et les sports d’ici</p><p>Monter un cheval sauvage, attraper un veau au lasso, scier et hacher du bois contre la montre : les rodéos et les concours de bûcherons célèbrent la force et l’adresse des gens de la terre et de la forêt.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} sport traditionnel histoire`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} sport traditionnel histoire (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
