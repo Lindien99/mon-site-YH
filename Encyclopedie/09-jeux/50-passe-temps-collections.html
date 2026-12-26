@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 passe-temps et collections, des timbres et des cartes de hockey au pinball et à la pêche blanche, en passant par le tricot, la généalogie et les maquettes.">
+    <title>50 passe-temps et collections — Jeux, Loisirs &amp; Stratégies — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Crème (Programme-Couleurs) */
+        .carte { background: #F3E9D2; color: #3a2a12; border-color: #c9b183; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #3a2a12; }
+        .carte h2 { color: #3a2a12; }
+        .carte .details { color: #6b5322; }
+        .carte .avenir { color: #3a2a12; }
+        .carte .lien-recherche { background: #3a2a12; border-color: #3a2a12; color: #F3E9D2; }
+        .carte .lien-recherche:hover { background: #57401b; }
+        .carte .lien-recherche:focus-visible { outline-color: #3a2a12; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Jeux, Loisirs &amp; Stratégies</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 passe-temps et collections</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Des timbres au pinball, les passions qui remplissent une vie</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les passe-temps et collections par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="classiques" aria-pressed="false">Les collections classiques</button>
+            <button class="filtre" type="button" data-filtre="creatifs" aria-pressed="false">Les passe-temps créatifs</button>
+            <button class="filtre" type="button" data-filtre="nature" aria-pressed="false">La nature et le plein air</button>
+            <button class="filtre" type="button" data-filtre="modernes" aria-pressed="false">Les passions modernes</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et les passe-temps d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Passe-temps et collections">
+            <article class="carte" data-categorie="classiques"><h2>✉️ La philatélie</h2><p class="details"><strong>Repère :</strong> Angleterre, 1840, le Penny Black<br><strong>Famille :</strong> Les collections classiques</p><p>Collectionner les timbres-poste est né avec le premier timbre du monde, le Penny Black de 1840. Albums, pinces et loupes : chaque timbre raconte un pays, un roi, un événement, en miniature.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>🪙 La numismatique</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis l’Antiquité<br><strong>Famille :</strong> Les collections classiques</p><p>Les pièces de monnaie anciennes fascinent depuis toujours : deniers romains, écus d’or, dollars d’argent. Le collectionneur lit l’histoire dans le métal, l’usure et les millésimes.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>📚 La bibliophilie</h2><p class="details"><strong>Repère :</strong> Europe, depuis l’imprimerie de Gutenberg<br><strong>Famille :</strong> Les collections classiques</p><p>Aimer les livres rares et beaux : éditions originales, reliures en cuir, ex-libris. Les bibliophiles chassent le livre parfait comme un trésor, et le gardent comme un ami.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>🃏 Les cartes à collectionner</h2><p class="details"><strong>Repère :</strong> États-Unis, fin du XIXe siècle<br><strong>Famille :</strong> Les collections classiques</p><p>Baseball, hockey, Pokémon : des images de carton devenues des fortunes. Certaines cartes valent des millions, mais pour la plupart, le plaisir est de compléter la série et d’échanger entre amis.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>🚂 Le modélisme ferroviaire</h2><p class="details"><strong>Repère :</strong> Allemagne et Angleterre, début du XXe siècle<br><strong>Famille :</strong> Les collections classiques</p><p>Des trains miniatures qui traversent des villages de carton-pâte, avec gares, tunnels et signaux. Le modéliste devient chef de gare, électricien et paysagiste dans son sous-sol.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>✈️ Les maquettes d’avions et de bateaux</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis les années 1950<br><strong>Famille :</strong> Les collections classiques</p><p>Assembler, coller, peindre : le Spitfire, le Titanic ou la fusée Saturne renaissent en miniature sur une étagère. La patience y est récompensée par le détail parfait.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>🦋 Les collections d’insectes et de papillons</h2><p class="details"><strong>Repère :</strong> Europe, XVIIIe siècle, les naturalistes<br><strong>Famille :</strong> Les collections classiques</p><p>Filet à papillons et boîtes vitrées : les naturalistes d’autrefois classaient le vivant comme une bibliothèque. Aujourd’hui on photographie plus qu’on épingle, mais l’émerveillement reste.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>🪨 La minéralogie et les fossiles</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis les cabinets de curiosités<br><strong>Famille :</strong> Les collections classiques</p><p>Améthystes violettes, trilobites vieux de 500 millions d’années, géodes scintillantes : collectionner les pierres, c’est tenir l’histoire de la Terre dans la main.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>🎨 Les cartes postales anciennes</h2><p class="details"><strong>Repère :</strong> Europe, 1870, l’âge d’or de la carte postale<br><strong>Famille :</strong> Les collections classiques</p><p>Avant le téléphone, on s’écrivait des cartes illustrées par millions. Les collectionneurs y retrouvent les rues, les costumes et les mots tendres d’autrefois.</p></article>
+            <article class="carte" data-categorie="classiques"><h2>🕰️ Les horloges et montres anciennes</h2><p class="details"><strong>Repère :</strong> Suisse et France, depuis le XVIIe siècle<br><strong>Famille :</strong> Les collections classiques</p><p>Pendules, montres de poche, coucous : les collectionneurs écoutent le tic-tac des siècles. Chaque mécanisme est une petite cathédrale d’engrenages et de ressorts.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>🧶 Le tricot et le crochet</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis des siècles<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Deux aiguilles, une pelote, et des heures de calme : chandails, foulards et couvertures naissent maille après maille. Le tricot apaise, réchauffe et se transmet de grand-mère en petite-fille.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>🪡 La broderie et le point de croix</h2><p class="details"><strong>Repère :</strong> Moyen Âge, tapisseries et linge de maison<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Des fils de couleur sur la toile, point après point, pour faire fleurir des motifs. La broderie demande de la patience et récompense par une œuvre qui traverse les générations.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>🎨 La peinture et l’aquarelle</h2><p class="details"><strong>Repère :</strong> Monde entier, des grottes de Lascaux à aujourd’hui<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Pinceaux, couleurs et papier : peindre pour le plaisir, sans chercher le musée. L’aquarelle, avec son eau et sa lumière, est la favorite des voyageurs et des rêveurs.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>📷 La photographie amateur</h2><p class="details"><strong>Repère :</strong> France, 1839, Daguerre; Kodak 1888<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>« Vous appuyez sur le bouton, nous faisons le reste » : Kodak a mis la photo dans toutes les mains. Aujourd’hui le téléphone a remplacé la pellicule, mais l’œil du photographe reste le même.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>🪵 La sculpture sur bois</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis la préhistoire<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Un couteau, un morceau de tilleul, et un oiseau, un personnage ou une cuillère apparaît. Les sculpteurs disent que la forme était déjà dans le bois, il fallait seulement l’enlever autour.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>🧵 La couture et le patchwork</h2><p class="details"><strong>Repère :</strong> Amérique du Nord, les courtepointes des pionnières<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Assembler des retailles de tissu en courtepointes colorées : rien ne se perdait chez les pionnières. Le patchwork est devenu un art, avec des motifs qui racontent des vies entières.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>🎸 La musique en amateur</h2><p class="details"><strong>Repère :</strong> Monde entier, chorales et fanfares de village<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Chanter dans une chorale, jouer de la guitare au coin du feu, souffler dans une trompette de fanfare : la musique amateur fait battre le cœur des villages depuis toujours.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>✍️ L’écriture et le journal personnel</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis l’invention de l’écriture<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Tenir un journal, écrire des poèmes ou ses mémoires : des millions de personnes écrivent pour elles-mêmes, pour se souvenir et pour exister un peu plus longtemps.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>🧩 Les casse-têtes</h2><p class="details"><strong>Repère :</strong> Angleterre, 1760, les premiers puzzles<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Mille morceaux éparpillés sur la table, et le plaisir de voir l’image naître lentement. Le casse-tête est le passe-temps patient par excellence, seul ou en famille les soirs d’hiver.</p></article>
+            <article class="carte" data-categorie="creatifs"><h2>🏺 La poterie et la céramique</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis le Néolithique<br><strong>Famille :</strong> Les passe-temps créatifs</p><p>Les mains dans l’argile sur un tour qui tourne : bols, vases et assiettes naissent de la terre et du feu. Un des plus vieux métiers du monde, devenu passe-temps apaisant.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🎣 La pêche sportive</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis la préhistoire<br><strong>Famille :</strong> La nature et le plein air</p><p>Une canne, un lac au lever du soleil, et le silence : la pêche est autant une méditation qu’une chasse. On y apprend la patience, les vents et les habitudes du poisson.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🦆 La chasse</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis la préhistoire<br><strong>Famille :</strong> La nature et le plein air</p><p>Orignal, chevreuil, canard : la chasse traditionnelle suit les saisons et les règles, avec le respect du gibier et de la forêt. Pour beaucoup, c’est d’abord être dans le bois à l’aube.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🌱 Le jardinage</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis les premiers jardins<br><strong>Famille :</strong> La nature et le plein air</p><p>Semer, sarcler, arroser, récolter : le jardinier vit au rythme des saisons. Tomates du potager et fleurs du parterre récompensent des mois de soins patients.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🐦 L’observation des oiseaux</h2><p class="details"><strong>Repère :</strong> Angleterre et Amérique, XIXe siècle<br><strong>Famille :</strong> La nature et le plein air</p><p>Jumelles et guide d’identification à la main, l’ornithologue amateur guette le cardinal, le huard ou la paruline. On apprend les chants comme on apprend des voix d’amis.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🔭 L’astronomie amateur</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis Galilée et sa lunette<br><strong>Famille :</strong> La nature et le plein air</p><p>Un télescope dans la cour, et Saturne montre ses anneaux, Jupiter ses lunes. Les astronomes amateurs découvrent encore des comètes que les professionnels n’avaient pas vues.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🥾 La randonnée pédestre</h2><p class="details"><strong>Repère :</strong> Europe, XIXe siècle, les clubs alpins<br><strong>Famille :</strong> La nature et le plein air</p><p>Marcher en forêt ou en montagne, sac au dos : la randonnée est le passe-temps le plus simple et le plus sain. Chaque sommet atteint est une petite victoire.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🚴 Le cyclisme de loisir</h2><p class="details"><strong>Repère :</strong> France, 1860, le vélocipède<br><strong>Famille :</strong> La nature et le plein air</p><p>La bicyclette a donné la liberté à des générations : promenades du dimanche, voyages à vélo, pistes cyclables. Le vent dans le visage, sans moteur, à la force des jambes.</p></article>
+            <article class="carte" data-categorie="nature"><h2>⛺ Le camping</h2><p class="details"><strong>Repère :</strong> Amérique du Nord, début du XXe siècle<br><strong>Famille :</strong> La nature et le plein air</p><p>Une tente, un feu de camp, des étoiles : le camping ramène à l’essentiel. On y dort au son du vent dans les pins et on se réveille avec le chant des oiseaux.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🍄 La cueillette de champignons et de petits fruits</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis la préhistoire<br><strong>Famille :</strong> La nature et le plein air</p><p>Bleuets, framboises, chanterelles : connaître les coins secrets et les saisons. La cueillette demande un œil sûr, car tous les champignons ne sont pas des amis.</p></article>
+            <article class="carte" data-categorie="nature"><h2>🐴 L’équitation de loisir</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis la domestication du cheval<br><strong>Famille :</strong> La nature et le plein air</p><p>Monter à cheval pour le plaisir, en manège ou en sentier : le cavalier et sa monture apprennent à se comprendre sans paroles. Un lien vieux de 5 000 ans.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🎰 Les machines à boules (pinball)</h2><p class="details"><strong>Repère :</strong> États-Unis, 1931, puis les flippers électriques<br><strong>Famille :</strong> Les passions modernes</p><p>Billes d’acier, lumières, cloches et batteurs : le pinball est une petite faiblesse pour bien des passionnés. Collectionner et restaurer ces machines, c’est garder vivante l’ambiance des salles d’arcade.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🕹️ Les jeux vidéo rétro</h2><p class="details"><strong>Repère :</strong> Japon et États-Unis, années 1970-1980<br><strong>Famille :</strong> Les passions modernes</p><p>Consoles d’autrefois, cartouches, écrans cathodiques : les collectionneurs font revivre Pac-Man et les premiers Mario. La nostalgie y rencontre la technologie.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🧱 Les constructions en briques LEGO</h2><p class="details"><strong>Repère :</strong> Danemark, 1949, Ole Kirk Christiansen<br><strong>Famille :</strong> Les passions modernes</p><p>Des briques de plastique qui s’emboîtent à l’infini : enfants et adultes construisent châteaux, fusées et villes entières. Certains ensembles valent aujourd’hui des fortunes.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🚁 Les drones et l’aéromodélisme</h2><p class="details"><strong>Repère :</strong> Monde entier, XXIe siècle<br><strong>Famille :</strong> Les passions modernes</p><p>Piloter un avion miniature ou filmer le paysage d’en haut avec un drone : le ciel est devenu un terrain de jeu, avec ses règles et ses clubs de passionnés.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🎲 Les jeux de rôle sur table</h2><p class="details"><strong>Repère :</strong> États-Unis, 1974, Donjons et Dragons<br><strong>Famille :</strong> Les passions modernes</p><p>Des dés, une feuille de personnage et beaucoup d’imagination : les joueurs vivent des aventures de héros autour d’une table, guidés par un maître du jeu conteur.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>♟️ Les échecs en club et en ligne</h2><p class="details"><strong>Repère :</strong> Inde, VIe siècle; clubs modernes partout<br><strong>Famille :</strong> Les passions modernes</p><p>Le jeu des rois est devenu le sport de l’esprit : clubs, tournois, parties en ligne contre le monde entier. On y apprend à penser plusieurs coups d’avance.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🏃 La course à pied et les marathons</h2><p class="details"><strong>Repère :</strong> Boston, 1897, premier marathon moderne<br><strong>Famille :</strong> Les passions modernes</p><p>Courir pour la santé, puis pour le défi : 5 km, 10 km, marathon. Des millions de coureurs se lèvent tôt, chaussures aux pieds, pour le plaisir de l’effort.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🧘 Le yoga et la méditation</h2><p class="details"><strong>Repère :</strong> Inde, millénaires; Occident, XXe siècle<br><strong>Famille :</strong> Les passions modernes</p><p>Respirer, s’étirer, faire le vide : le yoga est passé des temples de l’Inde aux salons du monde entier, pour le corps comme pour l’esprit.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🍳 La cuisine comme passion</h2><p class="details"><strong>Repère :</strong> Monde entier, livres de recettes et émissions<br><strong>Famille :</strong> Les passions modernes</p><p>Essayer une nouvelle recette, réussir son pain maison, collectionner les épices : la cuisine est devenue un loisir créatif qui se partage à table.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🌐 Les sites web et collections numériques personnelles</h2><p class="details"><strong>Repère :</strong> Monde entier, depuis les années 1990<br><strong>Famille :</strong> Les passions modernes</p><p>Créer son site, classer ses photos, bâtir son encyclopédie en ligne : le passe-temps moderne par excellence, pour partager ses passions et exister plus longtemps après.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏒 Les cartes de hockey</h2><p class="details"><strong>Repère :</strong> Canada, début du XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>La carte recrue de Maurice Richard, celle de Wayne Gretzky : les cartes de hockey sont le trésor des jeunes Canadiens depuis des générations, échangées dans les cours d’école.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>✉️ La philatélie canadienne</h2><p class="details"><strong>Repère :</strong> Canada, 1851, le Castor de trois pence<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Le premier timbre du Canada, en 1851, montrait un castor, dessiné par Sandford Fleming. Les collectionneurs suivent les timbres du castor au huard, toute l’histoire du pays en miniature.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪙 La numismatique canadienne et le huard</h2><p class="details"><strong>Repère :</strong> Canada, 1987, la pièce d’un dollar<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Le huard de 1987 a remplacé le billet d’un dollar, et la pièce de deux dollars a suivi en 1996. Collectionner les pièces canadiennes, c’est collectionner les symboles du pays.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌳 La généalogie québécoise</h2><p class="details"><strong>Repère :</strong> Québec, registres paroissiaux depuis le XVIIe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Retrouver ses ancêtres venus de France, de mariage en baptême dans les registres des paroisses : les Québécois sont parmi les peuples les mieux documentés du monde, et la généalogie y est une passion.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧶 Les Cercles de fermières</h2><p class="details"><strong>Repère :</strong> Québec, 1915, premier cercle à Chicoutimi<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Tricot, tissage, courtepointes et conserves : les Cercles de fermières, nés au Saguenay en 1915, gardent vivants les arts textiles et les savoir-faire des femmes d’ici.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🎣 La pêche blanche</h2><p class="details"><strong>Repère :</strong> Québec, villages sur la glace du Saint-Laurent<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Des cabanes colorées alignées sur la rivière gelée, un trou dans la glace, et le petit poisson des chenaux : la pêche blanche est une fête d’hiver bien québécoise.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>❄️ La motoneige</h2><p class="details"><strong>Repère :</strong> Valcourt, Québec, 1959, Joseph-Armand Bombardier<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Inventée à Valcourt par Bombardier, la motoneige a conquis les hivers du Nord : des milliers de kilomètres de sentiers balisés traversent les forêts du Québec.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍁 La cabane à sucre en famille</h2><p class="details"><strong>Repère :</strong> Québec, printemps, le temps des sucres<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Entailler les érables, bouillir l’eau d’érable, manger la tire sur la neige : pour bien des familles, la petite cabane à sucre est le passe-temps du printemps par excellence.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌻 Le jardinage nordique</h2><p class="details"><strong>Repère :</strong> Québec et Canada, zones de rusticité<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Jardiner sous la neige six mois par année demande des trucs : semis à l’intérieur en mars, plantes rustiques, et la fierté des tomates mûries sous le soleil de juillet.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🛶 Le canot et le plein air d’ici</h2><p class="details"><strong>Repère :</strong> Canada, canot des voyageurs<br><strong>Famille :</strong> Le Québec, le Canada et les passe-temps d’ici</p><p>Descendre une rivière en canot, camper au bord d’un lac, écouter le huard le soir : le plein air canadien, hérité des voyageurs, est un passe-temps qui ressemble à un pays.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} passe-temps collection histoire`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} passe-temps collection histoire (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
