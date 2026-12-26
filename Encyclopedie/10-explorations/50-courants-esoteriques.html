@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 courants ésotériques et pratiques divinatoires à travers les civilisations, de l’oracle de Delphes aux salons de l’ésotérisme du Québec, en décrivant les croyances sans les endosser.">
+    <title>50 courants ésotériques et pratiques divinatoires à travers les civilisations — Explorations intérieures &amp; Savoirs cachés — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Gris perle (Programme-Couleurs) */
+        .carte { background: #E2E6E9; color: #24303a; border-color: #a8b4bc; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #24303a; }
+        .carte h2 { color: #24303a; }
+        .carte .details { color: #4a5a66; }
+        .carte .avenir { color: #24303a; }
+        .carte .lien-recherche { background: #24303a; border-color: #24303a; color: #E2E6E9; }
+        .carte .lien-recherche:hover { background: #35444f; }
+        .carte .lien-recherche:focus-visible { outline-color: #24303a; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Explorations intérieures &amp; Savoirs cachés</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 courants ésotériques et pratiques divinatoires à travers les civilisations</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De la Pythie de Delphes aux diseuses de bonne aventure, ce que les humains ont cru voir dans les signes</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les courants ésotériques par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Toutes</button>
+            <button class="filtre" type="button" data-filtre="anciennes" aria-pressed="false">Les divinations des civilisations anciennes</button>
+            <button class="filtre" type="button" data-filtre="arts" aria-pressed="false">Les arts divinatoires classiques</button>
+            <button class="filtre" type="button" data-filtre="courants" aria-pressed="false">Les courants ésotériques de l’histoire</button>
+            <button class="filtre" type="button" data-filtre="modernes" aria-pressed="false">Les pratiques modernes et populaires</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et les croyances d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Courants ésotériques et pratiques divinatoires">
+            <article class="carte" data-categorie="anciennes"><h2>🔮 L’oracle de Delphes</h2><p class="details"><strong>Repère :</strong> Grèce antique, VIIIe siècle av. J.-C. – 393 apr. J.-C.<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Dans le temple d’Apollon, la Pythie, prêtresse en transe, rendait des réponses en vers ambigus que les cités grecques interprétaient avant leurs grandes décisions. Delphes était surnommé le « nombril du monde ».</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>🐢 La divination par les os et écailles (jiaguwen)</h2><p class="details"><strong>Repère :</strong> Chine, dynastie Shang, vers 1200 av. J.-C.<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Les devins chauffaient des os d’animaux et des plastrons de tortue jusqu’à ce qu’ils craquent, puis lisaient les fissures et gravaient les questions sur l’os même. Ces inscriptions sont la plus ancienne écriture chinoise connue.</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>🦅 Les augures romains</h2><p class="details"><strong>Repère :</strong> Rome antique, dès la fondation de la cité<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Les augures observaient le vol, les cris et l’appétit des oiseaux pour savoir si les dieux approuvaient une entreprise publique. Aucune élection ni bataille importante ne commençait sans leurs auspices.</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>🐑 L’haruspicine étrusque</h2><p class="details"><strong>Repère :</strong> Étrurie, puis Rome, Ier millénaire av. J.-C.<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Les haruspices examinaient le foie et les entrailles des animaux sacrifiés pour y lire des présages. Le foie de bronze de Plaisance, gravé des noms des dieux, servait de modèle d’apprentissage.</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>🌟 L’astrologie mésopotamienne</h2><p class="details"><strong>Repère :</strong> Babylone, Ier millénaire av. J.-C.<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Les prêtres-astronomes babyloniens notaient les mouvements des planètes sur des tablettes d’argile pour prévoir le sort du roi et du royaume. C’est là qu’est né le zodiaque en douze signes, repris ensuite par les Grecs.</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>📜 Le Yi Jing (Livre des changements)</h2><p class="details"><strong>Repère :</strong> Chine, textes dès le IXe siècle av. J.-C.<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Classique chinois fondé sur 64 hexagrammes obtenus en lançant des pièces ou en comptant des tiges d’achillée. Consulté depuis trois mille ans, il est à la fois manuel de divination et livre de sagesse étudié par les philosophes.</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>🏺 Les oracles égyptiens</h2><p class="details"><strong>Repère :</strong> Égypte ancienne, dès le Nouvel Empire<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Lors des fêtes, la barque sacrée du dieu, portée par les prêtres, avançait ou reculait pour répondre oui ou non aux questions. On consultait aussi les rêves passés dans les temples, l’incubation.</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>🪔 La nécromancie antique</h2><p class="details"><strong>Repère :</strong> Grèce et Proche-Orient anciens<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Pratique consistant à interroger les morts pour connaître l’avenir, racontée dès l’Odyssée d’Homère où Ulysse descend aux Enfers. Condamnée par les religions officielles, elle a survécu dans les récits et le folklore.</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>🌿 Les druides et les présages celtes</h2><p class="details"><strong>Repère :</strong> Gaule et Irlande anciennes<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Prêtres et devins des Celtes, les druides interprétaient les vols d’oiseaux, les rêves et les sacrifices selon les auteurs grecs et romains. Leurs enseignements oraux n’ont laissé aucun texte direct.</p></article>
+            <article class="carte" data-categorie="anciennes"><h2>🗿 Les devins mayas et le calendrier</h2><p class="details"><strong>Repère :</strong> Mésoamérique, Ier millénaire apr. J.-C.<br><strong>Famille :</strong> Les divinations des civilisations anciennes</p><p>Les prêtres-astronomes mayas combinaient calendriers rituels et observations de Vénus pour fixer les cérémonies et interpréter les jours fastes ou néfastes. Leurs almanachs, peints dans les codex, guidaient la vie des cités.</p></article>
+            <article class="carte" data-categorie="arts"><h2>🃏 Le tarot divinatoire</h2><p class="details"><strong>Repère :</strong> France et Italie, XVIIIe siècle pour l’usage divinatoire<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Né comme jeu de cartes en Italie au XVe siècle, le tarot est devenu outil de divination avec Court de Gébelin puis Etteilla, premier cartomancien professionnel. Ses 22 arcanes majeurs nourrissent encore l’imaginaire des artistes.</p></article>
+            <article class="carte" data-categorie="arts"><h2>☕ La caféomancie</h2><p class="details"><strong>Repère :</strong> Empire ottoman, dès le XVIe siècle<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Lire les formes laissées par le marc de café au fond de la tasse, tradition conviviale du Moyen-Orient et des Balkans. Inscrite au patrimoine culturel turc, elle se pratique entre amies, tasse retournée sur la soucoupe.</p></article>
+            <article class="carte" data-categorie="arts"><h2>✋ La chiromancie</h2><p class="details"><strong>Repère :</strong> Inde et Grèce anciennes, popularisée au XIXe siècle<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>L’art de lire les lignes et les monts de la paume pour décrire caractère et destinée. Le capitaine d’Arpentigny et Desbarrolles l’ont codifiée en France au XIXe siècle; la science n’y voit aucun fondement, mais elle reste populaire en foire.</p></article>
+            <article class="carte" data-categorie="arts"><h2>🔢 La numérologie</h2><p class="details"><strong>Repère :</strong> Grèce antique, Pythagore, VIe siècle av. J.-C.<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Attribuer aux nombres des significations symboliques, des lettres du nom à la date de naissance. Héritée des pythagoriciens, elle a été popularisée au XXe siècle par des manuels américains.</p></article>
+            <article class="carte" data-categorie="arts"><h2>♈ L’astrologie occidentale</h2><p class="details"><strong>Repère :</strong> Grèce hellénistique, IIe siècle apr. J.-C., Ptolémée<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Interpréter la position du Soleil, de la Lune et des planètes dans le zodiaque au moment de la naissance. Ptolémée en a fait un traité savant; l’astronomie moderne s’en est séparée, mais l’horoscope reste un rendez-vous quotidien pour beaucoup.</p></article>
+            <article class="carte" data-categorie="arts"><h2>🌙 L’astrologie védique (jyotisha)</h2><p class="details"><strong>Repère :</strong> Inde, textes dès les premiers siècles apr. J.-C.<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Astrologie hindoue fondée sur le zodiaque sidéral et les « maisons lunaires », encore utilisée en Inde pour les mariages et les décisions importantes. Elle fait partie des six disciplines auxiliaires des Védas.</p></article>
+            <article class="carte" data-categorie="arts"><h2>🀄 Le feng shui</h2><p class="details"><strong>Repère :</strong> Chine, dès la dynastie Han<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Art d’aménager l’espace selon la circulation du qi, le souffle vital, pour favoriser santé et prospérité. Entre géomancie traditionnelle et décoration moderne, il influence encore l’architecture en Asie.</p></article>
+            <article class="carte" data-categorie="arts"><h2>🪨 La géomancie</h2><p class="details"><strong>Repère :</strong> Monde arabe médiéval, diffusée en Europe<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Divination par seize figures de points obtenues en traçant des rangées de traits au hasard dans le sable ou sur papier. Très répandue au Moyen Âge, elle a donné son nom à plusieurs figures encore utilisées en astrologie.</p></article>
+            <article class="carte" data-categorie="arts"><h2>💎 La cristallomancie (boule de cristal)</h2><p class="details"><strong>Repère :</strong> Europe, Moyen Âge et époque victorienne<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Regarder dans une sphère de cristal, un miroir ou une surface d’eau pour y voir des images prophétiques. La boule de cristal des voyantes de foire en est l’image la plus célèbre.</p></article>
+            <article class="carte" data-categorie="arts"><h2>🕯️ La cartomancie ordinaire</h2><p class="details"><strong>Repère :</strong> France, XVIIIe–XIXe siècle<br><strong>Famille :</strong> Les arts divinatoires classiques</p><p>Tirer les cartes d’un jeu ordinaire de 32 ou 52 cartes pour répondre aux questions de cœur et d’argent. La fameuse Mlle Lenormand, cartomancienne parisienne, a laissé son nom à un oracle encore vendu aujourd’hui.</p></article>
+            <article class="carte" data-categorie="courants"><h2>⚗️ L’alchimie</h2><p class="details"><strong>Repère :</strong> Alexandrie, puis Europe médiévale<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Recherche de la pierre philosophale capable de transmuter les métaux en or et de prolonger la vie. Derrière les symboles, les alchimistes ont développé des techniques réelles qui ont nourri la naissance de la chimie.</p></article>
+            <article class="carte" data-categorie="courants"><h2>🌿 L’hermétisme</h2><p class="details"><strong>Repère :</strong> Alexandrie, IIe–IIIe siècle apr. J.-C.<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Ensemble de textes attribués à Hermès Trismégiste, mêlant philosophie grecque et religion égyptienne : « ce qui est en bas est comme ce qui est en haut ». Redécouvert à la Renaissance, il a influencé Ficin, Bruno et la pensée ésotérique occidentale.</p></article>
+            <article class="carte" data-categorie="courants"><h2>✡️ La kabbale</h2><p class="details"><strong>Repère :</strong> Provence et Espagne, XIIe–XIIIe siècle, le Zohar<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Tradition mystique juive interprétant la Torah par les dix sefirot, émanations divines, et la valeur numérique des lettres hébraïques. Étudiée par des rabbins savants, elle a aussi inspiré des occultistes non juifs.</p></article>
+            <article class="carte" data-categorie="courants"><h2>🌀 Le gnosticisme</h2><p class="details"><strong>Repère :</strong> Proche-Orient, Ier–IIIe siècle apr. J.-C.<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Courants chrétiens et païens anciens selon lesquels le salut vient d’une connaissance secrète, la gnose, plutôt que de la foi. Leurs évangiles retrouvés à Nag Hammadi en 1945 ont renouvelé l’histoire des débuts du christianisme.</p></article>
+            <article class="carte" data-categorie="courants"><h2>🌹 Le rosicrucianisme</h2><p class="details"><strong>Repère :</strong> Allemagne, manifestes de 1614–1616<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Mythe d’une confrérie de sages chrétiens réformant science et religion, lancé par trois manifestes anonymes. Il a inspiré des ordres initiatiques réels aux XIXe et XXe siècles, sans qu’on ait trouvé la confrérie d’origine.</p></article>
+            <article class="carte" data-categorie="courants"><h2>🔺 La théosophie moderne</h2><p class="details"><strong>Repère :</strong> New York, 1875, Helena Blavatsky<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Doctrine de la Société théosophique mêlant réincarnation, karma et « maîtres » cachés de l’Himalaya. Elle a popularisé en Occident des idées venues de l’hindouisme et du bouddhisme, avec des affirmations que les historiens regardent avec prudence.</p></article>
+            <article class="carte" data-categorie="courants"><h2>☀️ L’anthroposophie</h2><p class="details"><strong>Repère :</strong> Suisse, 1912, Rudolf Steiner<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>« Science de l’esprit » de Rudolf Steiner, décrivant des corps subtils et des vies antérieures. Elle a donné les écoles Waldorf et la biodynamie; ses fondements ésotériques restent contestés par la communauté scientifique.</p></article>
+            <article class="carte" data-categorie="courants"><h2>🧘 Le spiritisme</h2><p class="details"><strong>Repère :</strong> États-Unis, 1848, sœurs Fox; France, Allan Kardec<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Croyance en la communication avec les esprits des morts, par tables tournantes et médiums. Allan Kardec en a fait une doctrine en France; le mouvement a marqué le XIXe siècle et inspiré une foule de récits.</p></article>
+            <article class="carte" data-categorie="courants"><h2>🌕 La Wicca</h2><p class="details"><strong>Repère :</strong> Angleterre, 1954, Gerald Gardner<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Religion néopaïenne moderne célébrant la nature, les cycles des saisons et une déesse et un dieu, présentée par Gardner comme survivance d’une sorcellerie ancienne. Les historiens la datent du XXe siècle; elle compte aujourd’hui de nombreux pratiquants.</p></article>
+            <article class="carte" data-categorie="courants"><h2>🛸 Le New Age (Nouvel Âge)</h2><p class="details"><strong>Repère :</strong> Californie, années 1970<br><strong>Famille :</strong> Les courants ésotériques de l’histoire</p><p>Mouvance éclectique mêlant méditation, cristaux, channeling et développement personnel, née dans le sillage de la contre-culture. Sans doctrine unique, elle a diffusé dans le grand public un vocabulaire venu de l’ésotérisme.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🔮 La voyance par téléphone et en ligne</h2><p class="details"><strong>Repère :</strong> France, années 1980 à aujourd’hui<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Consultations de voyance à distance, d’abord par minitel et téléphone surtaxé, puis par internet. En France, c’est un marché important, encadré comme divertissement, où la prudence s’impose face aux promesses coûteuses.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>📱 Les applications d’horoscope</h2><p class="details"><strong>Repère :</strong> Monde entier, années 2010<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Applications mobiles livrant horoscopes personnalisés à partir de la date et du lieu de naissance, parfois par intelligence artificielle. Elles reprennent les codes de l’astrologie traditionnelle dans un format de notification quotidienne.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>💎 La lithothérapie</h2><p class="details"><strong>Repère :</strong> Occident, popularisée fin du XXe siècle<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Usage de pierres et cristaux censés émettre des énergies bénéfiques pour le corps et l’esprit. Aucune étude scientifique ne confirme ces effets, mais les boutiques de minéraux en ont fait un phénomène de mode.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🕉️ Le reiki</h2><p class="details"><strong>Repère :</strong> Japon, 1922, Mikao Usui<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Méthode d’imposition des mains censée canaliser une énergie universelle pour favoriser la détente. Répandue en Occident depuis les années 1980, elle est proposée en complément de soins, sans preuve d’efficacité médicale propre.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>👼 L’angéologie populaire</h2><p class="details"><strong>Repère :</strong> États-Unis et Québec, années 1990<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Livres et cartes décrivant des anges gardiens, leurs noms et leurs messages, popularisés par des auteurs comme Doreen Virtue. Le phénomène a rempli des rayons entiers de librairies ésotériques.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🌌 Le channeling</h2><p class="details"><strong>Repère :</strong> États-Unis, années 1970–1980<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Pratique où un médium dit transmettre les paroles d’entités ou de maîtres désincarnés, comme Seth ou Ramtha. Les livres qui en sont issus se vendent comme guides spirituels.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🧿 Les amulettes et talismans modernes</h2><p class="details"><strong>Repère :</strong> Monde entier, de tout temps<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Œil bleu contre le mauvais œil, trèfle à quatre feuilles, patte de lapin : porter un objet protecteur est un geste universel et ancien. Les collections de musées en conservent de toutes les civilisations.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🌠 Les rêves prémonitoires</h2><p class="details"><strong>Repère :</strong> De l’Antiquité à la psychologie moderne<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Idée que certains rêves annoncent l’avenir, racontée de la Bible aux récits familiaux. La psychologie étudie les rêves comme reflets de la mémoire et des émotions, sans caractère prophétique démontré.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🪬 La radiesthésie (sourcier)</h2><p class="details"><strong>Repère :</strong> France, XIXe–XXe siècle<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Détection de l’eau ou d’objets cachés à l’aide d’une baguette de coudrier ou d’un pendule. Les tests contrôlés n’ont pas confirmé le phénomène, mais le sourcier reste une figure familière des campagnes.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🔥 Les fêtes des solstices néopaïennes</h2><p class="details"><strong>Repère :</strong> Europe et Amérique du Nord, XXe siècle<br><strong>Famille :</strong> Les pratiques modernes et populaires</p><p>Célébrations modernes des solstices et équinoxes — Yule, Ostara, Litha, Mabon — par des groupes néopaïens et wiccans. À Stonehenge, le lever du soleil du solstice d’été attire chaque année des milliers de personnes.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🍵 Les diseuses de bonne aventure d’ici</h2><p class="details"><strong>Repère :</strong> Québec, XIXe–XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Dans les villages québécois, des femmes réputées « tirer les cartes » ou lire le thé recevaient en secret, malgré la réprobation du clergé. Leurs noms circulaient de bouche à oreille, et la tradition a survécu dans les foires et salons.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>📖 L’almanach et les prédictions annuelles</h2><p class="details"><strong>Repère :</strong> Québec, Almanach du peuple dès 1778<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>L’Almanach du peuple, publié à Montréal, mêlait calendrier, conseils agricoles et prédictions du temps et des événements. Pour bien des familles rurales, c’était le livre de l’année, consulté à chaque saison.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌲 Les croyances des Premières Nations</h2><p class="details"><strong>Repère :</strong> Territoires autochtones du Canada, de tout temps<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Rêves, visions, tentes tremblantes et roues de médecine : les traditions spirituelles des Premières Nations, des Inuits et des Métis sont des systèmes de savoirs vivants, transmis par les aînés, à respecter comme des cultures à part entière.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⛪ Les neuvaines et dévotions populaires</h2><p class="details"><strong>Repère :</strong> Québec catholique, XIXe–XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Neuvaines à sainte Anne ou à saint Joseph, médailles miraculeuses, eau bénite : la piété populaire québécoise cherchait protection et guérison auprès des saints. L’oratoire Saint-Joseph de Montréal en garde la mémoire, béquilles ex-voto comprises.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>👻 Les légendes de revenants du Québec</h2><p class="details"><strong>Repère :</strong> Québec, tradition orale<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Chasse-galerie, feux follets, loups-garous et dames blanches : le folklore québécois racontait le surnaturel les soirs d’hiver. Ces récits, recueillis par des folkloristes comme Marius Barbeau, font partie du patrimoine d’ici.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🔮 Les salons de l’ésotérisme au Québec</h2><p class="details"><strong>Repère :</strong> Montréal et Québec, depuis les années 1980<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Salons réunissant voyantes, astrologues, tarologues et vendeurs de cristaux, attirant un public curieux. Ils témoignent d’une spiritualité à la carte, loin des institutions, bien présente dans le Québec contemporain.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌟 Les astrologues québécois des médias</h2><p class="details"><strong>Repère :</strong> Québec, XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Des astrologues comme ceux des journaux et de la télévision ont fait de l’horoscope un rendez-vous familier des Québécois. Leurs chroniques mêlaient conseils de vie quotidienne et langage des signes du zodiaque.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🕯️ Les guérisseurs et « ramancheurs »</h2><p class="details"><strong>Repère :</strong> Québec rural, XIXe–XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Rebouteux, ramancheurs et guérisseurs par les prières soignaient entorses et maux là où le médecin était loin. Certains disaient détenir un « don », transmis en secret, souvent entre générations de la même famille.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧭 Les sourciers du Québec</h2><p class="details"><strong>Repère :</strong> Québec rural, XXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Avant les forages modernes, on faisait venir le sourcier avec sa baguette de coudrier pour trouver l’eau du puits. Figure respectée des rangs, il marquait l’emplacement d’un piquet, et la famille creusait là.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌙 Les aurores boréales et les récits du Nord</h2><p class="details"><strong>Repère :</strong> Nord du Québec et Canada arctique<br><strong>Famille :</strong> Le Québec, le Canada et les croyances d’ici</p><p>Pour les Inuits, les aurores boréales sont liées aux esprits des ancêtres jouant au ballon dans le ciel, selon des récits transmis aux ethnographes. La science y voit des particules solaires; les deux regards cohabitent dans le Nord.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} ésotérisme divination histoire`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} ésotérisme divination histoire (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
