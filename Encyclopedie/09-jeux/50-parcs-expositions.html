@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 parcs d’attractions, expositions universelles et lieux de divertissement iconiques, du Crystal Palace de 1851 à La Ronde et Expo 67, en passant par Disneyland et Las Vegas.">
+    <title>50 parcs d’attractions, expositions universelles et lieux de divertissement iconiques — Jeux, Loisirs &amp; Stratégies — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Crème (Programme-Couleurs) */
+        .carte { background: #F3E9D2; color: #3a2a12; border-color: #c9b183; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #3a2a12; }
+        .carte h2 { color: #3a2a12; }
+        .carte .details { color: #6b5322; }
+        .carte .avenir { color: #3a2a12; }
+        .carte .lien-recherche { background: #3a2a12; border-color: #3a2a12; color: #F3E9D2; }
+        .carte .lien-recherche:hover { background: #57401b; }
+        .carte .lien-recherche:focus-visible { outline-color: #3a2a12; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Jeux, Loisirs &amp; Stratégies</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 parcs d’attractions, expositions universelles et lieux de divertissement iconiques</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Du Crystal Palace à La Ronde, les lieux où le monde entier vient s’amuser</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les parcs et expositions par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Tous</button>
+            <button class="filtre" type="button" data-filtre="pionniers" aria-pressed="false">Les pionniers du divertissement</button>
+            <button class="filtre" type="button" data-filtre="parcs" aria-pressed="false">Les grands parcs d’attractions</button>
+            <button class="filtre" type="button" data-filtre="expos" aria-pressed="false">Les expositions universelles</button>
+            <button class="filtre" type="button" data-filtre="iconiques" aria-pressed="false">Les lieux de divertissement iconiques</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et les lieux d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Parcs d’attractions, expositions universelles et lieux de divertissement iconiques">
+            <article class="carte" data-categorie="pionniers"><h2>🏛️ Le Crystal Palace de Londres</h2><p class="details"><strong>Repère :</strong> Londres, 1851, première Exposition universelle<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Un immense palais de verre et de fer, monté en quelques mois dans Hyde Park, abrite la première Exposition universelle. Six millions de visiteurs y découvrent les machines et les merveilles du monde entier.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🗼 L’Exposition universelle de Paris 1889</h2><p class="details"><strong>Repère :</strong> Paris, 1889, centenaire de la Révolution<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Pour le centenaire de la Révolution française, Paris construit la tour Eiffel, alors la plus haute tour du monde. Trente-deux millions de visiteurs viennent admirer cette dentelle de fer de 300 mètres.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🎡 La grande roue de Chicago</h2><p class="details"><strong>Repère :</strong> Chicago, 1893, Exposition colombienne<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Pour rivaliser avec la tour Eiffel, l’ingénieur George Ferris construit une roue géante de 80 mètres portant 36 wagons. La grande roue, née à Chicago, devient le symbole des fêtes foraines du monde entier.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🌉 L’Exposition de Paris 1900</h2><p class="details"><strong>Repère :</strong> Paris, 1900, entrée dans le XXe siècle<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Cinquante millions de visiteurs, le métro parisien inauguré, le cinéma des frères Lumière en vedette : l’Exposition de 1900 célèbre l’électricité, l’automobile et le siècle nouveau qui commence.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🎢 Coney Island</h2><p class="details"><strong>Repère :</strong> New York, début du XXe siècle<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Sur la plage de Brooklyn, manèges, montagnes russes en bois et hot-dogs attirent des millions de New-Yorkais. Coney Island invente le parc d’attractions populaire, ouvert à tous pour quelques sous.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🌙 Luna Park</h2><p class="details"><strong>Repère :</strong> Coney Island, 1903<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Des milliers d’ampoules électriques dessinent des tours et des dômes de lumière : Luna Park est un rêve éveillé. Son nom et son idée seront copiés dans le monde entier, de Paris à Sydney.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🎠 Les jardins de Tivoli</h2><p class="details"><strong>Repère :</strong> Copenhague, Danemark, 1843<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Au cœur de Copenhague, des jardins fleuris, des manèges en bois et des concerts en plein air depuis 1843. Walt Disney s’en serait inspiré pour Disneyland. Le soir, des milliers de lanternes s’allument.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🎡 Le Prater de Vienne</h2><p class="details"><strong>Repère :</strong> Vienne, Autriche, depuis 1766<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Ancien terrain de chasse impérial ouvert au public, le Prater est célèbre pour sa grande roue de 1897, vedette du film Le Troisième Homme. On y mange, on y danse et on y fait des tours de manège depuis des siècles.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🏖️ Blackpool Pleasure Beach</h2><p class="details"><strong>Repère :</strong> Blackpool, Angleterre, 1896<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Sur la côte anglaise, le parc de Blackpool amuse les familles depuis 1896, avec des montagnes russes en bois parmi les plus vieilles au monde encore en marche. La ville entière vit de la fête et de la mer.</p></article>
+            <article class="carte" data-categorie="pionniers"><h2>🎪 Les foires et fêtes foraines</h2><p class="details"><strong>Repère :</strong> Europe et Amérique, depuis le Moyen Âge<br><strong>Famille :</strong> Les pionniers du divertissement</p><p>Manèges, tirs à la carabine, barbe à papa et diseuses de bonne aventure : les foires voyageaient de village en village. Elles ont apporté la fête, la lumière et l’émerveillement avant les parcs permanents.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>🏰 Disneyland (Californie)</h2><p class="details"><strong>Repère :</strong> Anaheim, Californie, 1955<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Walt Disney ouvre en 1955 le premier parc à thème moderne : un château, des rues de conte de fées, des pirates et des fusées. Disneyland change pour toujours la façon de s’amuser en famille.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>🌐 Walt Disney World</h2><p class="details"><strong>Repère :</strong> Orlando, Floride, 1971<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Le plus grand domaine de loisirs au monde : quatre parcs, des hôtels, un château de Cendrillon et la sphère géante d’Epcot. Des dizaines de millions de visiteurs y viennent chaque année des quatre coins de la planète.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>✨ Disneyland Paris</h2><p class="details"><strong>Repère :</strong> Marne-la-Vallée, France, 1992<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Le château de la Belle au bois dormant au milieu des champs de Seine-et-Marne : Disneyland Paris est la destination touristique la plus visitée d’Europe, avec ses parades et son spectacle du soir.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>🎬 Universal Studios Hollywood</h2><p class="details"><strong>Repère :</strong> Los Angeles, Californie, 1915 et 1964<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Au cœur des vrais studios de cinéma, on visite les décors, on tremble devant King Kong et on entre dans le monde d’Harry Potter. Le parc mélange le cinéma et les manèges à sensations.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>🍄 Efteling</h2><p class="details"><strong>Repère :</strong> Kaatsheuvel, Pays-Bas, 1952<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Un bois de contes de fées où les champignons chantent et où les lutins travaillent : Efteling, né en 1952, est le parc préféré des Néerlandais, plein de poésie, de forêts et de montagnes russes.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>🇪🇺 Europa-Park</h2><p class="details"><strong>Repère :</strong> Rust, Allemagne, 1975<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Chaque quartier représente un pays d’Europe, avec sa cuisine, son architecture et ses manèges. Europa-Park, fondé par une famille de constructeurs de montagnes russes, est le plus grand parc d’Allemagne.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>☀️ PortAventura World</h2><p class="details"><strong>Repère :</strong> Salou, Espagne, 1995<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Au bord de la Méditerranée, des mondes inspirés de la Chine, du Mexique et du Far West, et des montagnes russes parmi les plus hautes d’Europe. Le soleil d’Espagne en prime.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>🏰 Alton Towers</h2><p class="details"><strong>Repère :</strong> Staffordshire, Angleterre, 1980<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Un parc d’attractions construit autour d’un vrai château en ruine et de jardins centenaires. Alton Towers est le plus grand parc du Royaume-Uni, célèbre pour ses manèges cachés dans les arbres.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>🎢 Cedar Point</h2><p class="details"><strong>Repère :</strong> Sandusky, Ohio, 1870<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Sur une presqu’île du lac Érié, Cedar Point aligne des montagnes russes record depuis plus de 150 ans. Les amateurs de sensations fortes l’appellent la capitale mondiale des montagnes russes.</p></article>
+            <article class="carte" data-categorie="parcs"><h2>🦸 Six Flags Magic Mountain</h2><p class="details"><strong>Repère :</strong> Valencia, Californie, 1971<br><strong>Famille :</strong> Les grands parcs d’attractions</p><p>Le parc aux montagnes russes les plus nombreuses au monde, près de Los Angeles : boucles, chutes et vrilles pour les amateurs de frissons extrêmes, sous le soleil de Californie.</p></article>
+            <article class="carte" data-categorie="expos"><h2>⚛️ L’Expo 58 de Bruxelles et l’Atomium</h2><p class="details"><strong>Repère :</strong> Bruxelles, Belgique, 1958<br><strong>Famille :</strong> Les expositions universelles</p><p>Neuf sphères d’acier reliées par des tubes, comme un cristal de fer agrandi 165 milliards de fois : l’Atomium, construit pour l’Expo 58, est devenu le symbole de Bruxelles et de l’âge atomique.</p></article>
+            <article class="carte" data-categorie="expos"><h2>🚀 L’Exposition de Seattle 1962 et la Space Needle</h2><p class="details"><strong>Repère :</strong> Seattle, États-Unis, 1962<br><strong>Famille :</strong> Les expositions universelles</p><p>Une tour de 184 mètres coiffée d’une soucoupe volante, construite pour l’exposition « Century 21 » : la Space Needle annonçait l’ère spatiale et reste l’emblème de Seattle.</p></article>
+            <article class="carte" data-categorie="expos"><h2>🌸 L’Expo 70 d’Osaka</h2><p class="details"><strong>Repère :</strong> Osaka, Japon, 1970<br><strong>Famille :</strong> Les expositions universelles</p><p>Première exposition universelle en Asie, l’Expo 70 accueille 64 millions de visiteurs. Sa Tour du Soleil, œuvre de Taro Okamoto, veille toujours sur le parc commémoratif.</p></article>
+            <article class="carte" data-categorie="expos"><h2>⛵ L’Expo 92 de Séville</h2><p class="details"><strong>Repère :</strong> Séville, Espagne, 1992<br><strong>Famille :</strong> Les expositions universelles</p><p>Pour les 500 ans du voyage de Christophe Colomb, Séville reçoit le monde entier sur l’île de la Cartuja. Le pavillon du Canada y présentait le cinéma Imax et les grands espaces.</p></article>
+            <article class="carte" data-categorie="expos"><h2>🌍 L’Expo 2000 de Hanovre</h2><p class="details"><strong>Repère :</strong> Hanovre, Allemagne, 2000<br><strong>Famille :</strong> Les expositions universelles</p><p>« Homme, nature, technologie » : la première exposition universelle du XXIe siècle, en Allemagne réunifiée, met l’environnement au cœur de la fête des nations.</p></article>
+            <article class="carte" data-categorie="expos"><h2>🐉 L’Expo 2010 de Shanghai</h2><p class="details"><strong>Repère :</strong> Shanghai, Chine, 2010<br><strong>Famille :</strong> Les expositions universelles</p><p>La plus grande exposition universelle de l’histoire : 73 millions de visiteurs et un pavillon de la Chine rouge comme une couronne inversée. Shanghai montrait au monde la Chine nouvelle.</p></article>
+            <article class="carte" data-categorie="expos"><h2>🍝 L’Expo 2015 de Milan</h2><p class="details"><strong>Repère :</strong> Milan, Italie, 2015<br><strong>Famille :</strong> Les expositions universelles</p><p>« Nourrir la planète, énergie pour la vie » : 140 pays présentent leurs cuisines et leurs agricultures. On y goûtait le monde entier en marchant d’un pavillon à l’autre.</p></article>
+            <article class="carte" data-categorie="expos"><h2>🌐 L’Expo 2020 de Dubaï</h2><p class="details"><strong>Repère :</strong> Dubaï, Émirats arabes unis, 2021-2022<br><strong>Famille :</strong> Les expositions universelles</p><p>Reportée d’un an par la pandémie, l’Expo de Dubaï réunit presque tous les pays du monde sous un immense dôme de treillis. Première exposition universelle au Moyen-Orient.</p></article>
+            <article class="carte" data-categorie="expos"><h2>🔮 L’Exposition de New York 1939</h2><p class="details"><strong>Repère :</strong> New York, États-Unis, 1939<br><strong>Famille :</strong> Les expositions universelles</p><p>Un immense globe, le Périsphère, et un obélisque, le Trylon : New York imagine « le monde de demain » avec la télévision naissante et les autoroutes du futur, à la veille de la guerre.</p></article>
+            <article class="carte" data-categorie="expos"><h2>🌕 L’Exposition de New York 1964</h2><p class="details"><strong>Repère :</strong> New York, États-Unis, 1964<br><strong>Famille :</strong> Les expositions universelles</p><p>Un globe géant en acier, l’Unisphère, accueille 51 millions de visiteurs. On y voit les fusées, les ordinateurs et le « petit monde » de Disney, en pleine course vers la Lune.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>🎰 Le Strip de Las Vegas</h2><p class="details"><strong>Repère :</strong> Las Vegas, Nevada, depuis les années 1940<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Une avenue de lumières en plein désert : casinos, fontaines dansantes, tour Eiffel miniature et pyramide de verre. Las Vegas est devenue la capitale mondiale du spectacle et du jeu.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>🎭 Broadway</h2><p class="details"><strong>Repère :</strong> New York, depuis le XIXe siècle<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Les théâtres de Broadway, avec leurs affiches lumineuses, font vibrer la comédie musicale depuis plus d’un siècle. Le Fantôme de l’Opéra, Le Roi Lion : les succès y jouent pendant des décennies.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>🎩 Le West End de Londres</h2><p class="details"><strong>Repère :</strong> Londres, Angleterre, depuis le XVIIe siècle<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Le quartier des théâtres de Londres rivalise avec Broadway : comédies musicales, pièces de Shakespeare et salles victoriennes pleines chaque soir, au cœur de la capitale anglaise.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>💃 Le Moulin Rouge</h2><p class="details"><strong>Repère :</strong> Paris, 1889<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Le cabaret aux ailes rouges, né l’année de la tour Eiffel, a inventé le French cancan. Toulouse-Lautrec y dessinait les danseuses, et le spectacle attire encore les foules du monde entier.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>⭐ Hollywood Boulevard</h2><p class="details"><strong>Repère :</strong> Los Angeles, Californie, depuis 1960<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Plus de 2 700 étoiles de laiton sur les trottoirs : le Walk of Fame honore les vedettes du cinéma, de la musique et de la télévision, devant le célèbre théâtre chinois.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>🏖️ Copacabana</h2><p class="details"><strong>Repère :</strong> Rio de Janeiro, Brésil, depuis les années 1930<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Une immense plage en croissant, une promenade en mosaïque de vagues noires et blanches : Copacabana est la plage la plus célèbre du monde, lieu de fêtes géantes et de réveillons inoubliables.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>🍺 L’Oktoberfest de Munich</h2><p class="details"><strong>Repère :</strong> Munich, Allemagne, depuis 1810<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>La plus grande fête populaire du monde : des tentes géantes, des fanfares, des costumes bavarois et des millions de visiteurs chaque automne. Née d’un mariage royal, elle dure plus de deux semaines.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>🎉 Le Sambadrome et le Carnaval de Rio</h2><p class="details"><strong>Repère :</strong> Rio de Janeiro, Brésil, depuis 1984 pour le Sambadrome<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Une avenue bordée de gradins où défilent les écoles de samba en costumes éblouissants : le Carnaval de Rio est la plus grande fête de la planète, au rythme des tambours.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>🎻 Le Festival de Salzbourg</h2><p class="details"><strong>Repère :</strong> Salzbourg, Autriche, depuis 1920<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Dans la ville de Mozart, le plus célèbre festival de musique classique au monde remplit les églises et les salles baroques chaque été, depuis plus de cent ans.</p></article>
+            <article class="carte" data-categorie="iconiques"><h2>🌊 Les chutes du Niagara</h2><p class="details"><strong>Repère :</strong> Ontario et New York, lieu de visite depuis le XIXe siècle<br><strong>Famille :</strong> Les lieux de divertissement iconiques</p><p>Des millions de litres d’eau tombant chaque minute, des bateaux qui s’approchent des chutes et des illuminations le soir : Niagara est l’une des merveilles naturelles les plus visitées au monde.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🎢 La Ronde</h2><p class="details"><strong>Repère :</strong> Montréal, 1967, née avec Expo 67<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>Le parc d’attractions de Montréal, sur l’île Sainte-Hélène, est né avec Expo 67. Son monstre en bois, sa grande roue et ses feux d’artifice font partie des étés montréalais depuis des générations.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌐 Expo 67</h2><p class="details"><strong>Repère :</strong> Montréal, 1967, « Terre des hommes »<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>L’exposition universelle la plus réussie de son époque : 50 millions de visiteurs, des îles créées dans le fleuve, Habitat 67 et la biosphère de Buckminster Fuller. Montréal fêtait le centenaire du Canada en grand.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌊 Village Vacances Valcartier</h2><p class="details"><strong>Repère :</strong> Saint-Gabriel-de-Valcartier, Québec, 1963<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>Le plus grand parc aquatique extérieur au Canada : glissades d’eau géantes l’été, glissades sur neige et Hôtel de Glace l’hiver. Les familles du Québec y passent leurs journées de canicule depuis 1963.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🦁 Le Zoo de Granby</h2><p class="details"><strong>Repère :</strong> Granby, Québec, 1953<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>Né d’un petit zoo de ville, Granby est devenu l’un des plus grands jardins zoologiques du Canada, avec ses éléphants, ses girafes et son parc aquatique Amazoo.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🐧 Le Biodôme de Montréal</h2><p class="details"><strong>Repère :</strong> Montréal, 1992, ancien vélodrome olympique<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>Sous le toit de l’ancien vélodrome des Jeux de 1976, cinq écosystèmes des Amériques : forêt tropicale, érablière, golfe du Saint-Laurent, côtes du Labrador et îles subantarctiques, avec leurs animaux.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🌸 Le Jardin botanique de Montréal</h2><p class="details"><strong>Repère :</strong> Montréal, 1931, frère Marie-Victorin<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>L’un des plus grands jardins botaniques au monde, fondé par le frère Marie-Victorin : jardins chinois et japonais, serres, insectarium voisin et, l’automne, les lanternes magiques qui attirent les foules.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏘️ Le Village québécois d’antan</h2><p class="details"><strong>Repère :</strong> Drummondville, Québec, 1977<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>Un village du XIXe siècle reconstitué, avec sa forge, son moulin, son école de rang et ses artisans en costume d’époque. On y voit comment vivaient nos arrière-grands-parents.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🎡 Canada’s Wonderland</h2><p class="details"><strong>Repère :</strong> Vaughan, Ontario, 1981<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>Le plus grand parc d’attractions du Canada, au nord de Toronto : montagnes russes géantes, parc aquatique et une montagne au centre du parc. Des millions de visiteurs chaque été.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🤠 Le Stampede de Calgary</h2><p class="details"><strong>Repère :</strong> Calgary, Alberta, depuis 1912<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>« Le plus grand spectacle extérieur au monde » : rodéo, courses de chariots, défilés et déjeuners de crêpes gratuits dans toute la ville. Calgary vit au rythme du Far West pendant dix jours.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🎪 Le PNE de Vancouver</h2><p class="details"><strong>Repère :</strong> Vancouver, Colombie-Britannique, depuis 1910<br><strong>Famille :</strong> Le Québec, le Canada et les lieux d’ici</p><p>La Pacific National Exhibition amuse Vancouver depuis 1910 : manèges de Playland, expositions, concerts et la fameuse maison hantée. Une tradition de fin d’été sur la côte du Pacifique.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} parc attraction exposition histoire`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} parc attraction exposition histoire (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
