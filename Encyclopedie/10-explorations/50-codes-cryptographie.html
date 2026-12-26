@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 codes, chiffreurs et systèmes de cryptographie qui ont protégé les secrets de l’histoire, de la scytale de Sparte au Camp X et à la cryptographie quantique de Gilles Brassard.">
+    <title>50 codes, chiffreurs et systèmes de cryptographie qui ont protégé les secrets de l’histoire — Explorations intérieures &amp; Savoirs cachés — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Gris perle (Programme-Couleurs) */
+        .carte { background: #E2E6E9; color: #24303a; border-color: #a8b4bc; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #24303a; }
+        .carte h2 { color: #24303a; }
+        .carte .details { color: #4a5a66; }
+        .carte .avenir { color: #24303a; }
+        .carte .lien-recherche { background: #24303a; border-color: #24303a; color: #E2E6E9; }
+        .carte .lien-recherche:hover { background: #35444f; }
+        .carte .lien-recherche:focus-visible { outline-color: #24303a; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Explorations intérieures &amp; Savoirs cachés</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 codes, chiffreurs et systèmes de cryptographie qui ont protégé les secrets de l’histoire</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">De la scytale de Sparte au cadenas de votre téléphone, les secrets bien gardés de l’histoire</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer les codes et la cryptographie par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Toutes</button>
+            <button class="filtre" type="button" data-filtre="anciens" aria-pressed="false">Les codes et chiffreurs des temps anciens</button>
+            <button class="filtre" type="button" data-filtre="guerres" aria-pressed="false">Les codes des guerres mondiales</button>
+            <button class="filtre" type="button" data-filtre="enigmes" aria-pressed="false">Énigmes, espions et messages cachés</button>
+            <button class="filtre" type="button" data-filtre="modernes" aria-pressed="false">La cryptographie moderne et numérique</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et les secrets d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Codes, chiffreurs et systèmes de cryptographie">
+            <article class="carte" data-categorie="anciens"><h2>🏛️ La scytale de Sparte</h2><p class="details"><strong>Repère :</strong> Sparte, Grèce antique, Ve siècle av. J.-C.<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Les généraux spartiates enroulaient une bande de cuir autour d’un bâton de diamètre convenu et écrivaient le message en long. Déroulée, la bande ne montrait que des lettres sans suite; seul un bâton identique permettait de la relire. C’est l’un des plus anciens procédés de chiffrement connus.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🏺 Le chiffre de César</h2><p class="details"><strong>Repère :</strong> Rome, Ier siècle av. J.-C., Jules César<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>César décalait chaque lettre de son alphabet de trois rangs pour écrire à ses généraux : A devenait D, B devenait E. Simple à casser aujourd’hui, ce décalage a donné son nom à toute une famille de chiffres, encore utilisés comme exemples dans les cours d’informatique.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>📜 Le code Atbash</h2><p class="details"><strong>Repère :</strong> Proche-Orient ancien, textes hébreux<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Dans ce code, la première lettre de l’alphabet vaut pour la dernière, la deuxième pour l’avant-dernière, et ainsi de suite. On en trouve des traces dans la Bible hébraïque, où « Sheshak » désigne Babylone en Atbash.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🔲 Le carré de Polybe</h2><p class="details"><strong>Repère :</strong> Grèce, IIe siècle av. J.-C., l’historien Polybe<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Les lettres sont rangées dans un tableau de cinq lignes et cinq colonnes, chacune désignée par deux chiffres. Ce système permettait de transmettre des messages par signaux, torches ou coups frappés, ancêtre lointain de nos codes numériques.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🕌 Al-Kindi et l’analyse des fréquences</h2><p class="details"><strong>Repère :</strong> Bagdad, IXe siècle<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Le savant arabe al-Kindi décrit comment casser un chiffre de substitution en comptant la fréquence des lettres : la lettre la plus fréquente du message est sans doute le « e » ou son équivalent. C’est la naissance de la cryptanalyse, l’art de lire les codes des autres.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>📀 Le disque d’Alberti</h2><p class="details"><strong>Repère :</strong> Italie, 1467, Leon Battista Alberti<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Alberti propose deux disques alphabétiques tournant l’un sur l’autre et, surtout, de changer d’alphabet en cours de message. Ce chiffrement dit polyalphabétique, bien plus résistant, lui vaut le titre de père de la cryptographie occidentale.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🕳️ La grille de Cardan</h2><p class="details"><strong>Repère :</strong> Italie, 1550, Jérôme Cardan<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Une feuille percée de trous, posée sur une lettre d’apparence innocente, ne laisse voir que les lettres du vrai message. Les grilles tournantes dérivées de cette idée ont servi aux espions et aux résistants jusqu’au XXe siècle.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🔑 Le chiffre de Vigenère</h2><p class="details"><strong>Repère :</strong> France, 1586, Blaise de Vigenère<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Une clé-mot commande une suite de décalages différents, lettre après lettre. Réputé incassable pendant trois siècles — on l’appelait « le chiffre indéchiffrable » — il n’a été percé qu’au XIXe siècle par Babbage et Kasiski.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>👑 Le code de Marie Stuart</h2><p class="details"><strong>Repère :</strong> Angleterre, 1586, complot de Babington<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Marie Stuart, reine d’Écosse prisonnière en Angleterre, correspondait en code avec des conjurés catholiques. Le maître espion Walsingham faisait déchiffrer ses lettres en secret : le message qui approuvait le complot contre Élisabeth Ire a conduit Marie à l’échafaud en 1587.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🕯️ La Grande Chiffre des Rossignol</h2><p class="details"><strong>Repère :</strong> France, règne de Louis XIV<br><strong>Famille :</strong> Les codes et chiffreurs des temps anciens</p><p>Antoine Rossignol, puis son fils et son petit-fils, ont créé pour Louis XIV un code de chiffres remplaçant syllabes et mots entiers, avec des leurres pour tromper l’ennemi. La Grande Chiffre a résisté aux déchiffreurs pendant deux siècles, jusqu’aux travaux d’Étienne Bazeries vers 1890.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>🎩 Le télégramme Zimmermann</h2><p class="details"><strong>Repère :</strong> 1917, Première Guerre mondiale<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Le ministre allemand Zimmermann propose en code au Mexique une alliance contre les États-Unis, avec le Texas et l’Arizona en récompense. Le renseignement naval britannique déchiffre le télégramme et le transmet à Washington : l’opinion américaine bascule et les États-Unis entrent en guerre.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>⚓ Room 40, les déchiffreurs de la Royal Navy</h2><p class="details"><strong>Repère :</strong> Londres, 1914–1918<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Installée dans la pièce 40 de l’Amirauté, une équipe de linguistes et d’universitaires lit les codes navals allemands pendant toute la Première Guerre mondiale. C’est elle qui a déchiffré le télégramme Zimmermann et suivi les mouvements de la flotte ennemie.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>📻 Le code ADFGVX</h2><p class="details"><strong>Repère :</strong> Armée allemande, 1918<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Les Allemands transforment leurs messages en suites de six lettres seulement — A, D, F, G, V, X — faciles à distinguer en morse malgré les parasites. Le lieutenant français Georges Painvin le casse en pleine offensive du printemps 1918, aidant à prévoir l’attaque ennemie.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>🔲 Le chiffre Playfair</h2><p class="details"><strong>Repère :</strong> Grande-Bretagne, 1854, employé jusqu’en 1945<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Inventé par Charles Wheatstone et promu par lord Playfair, ce chiffre remplace les lettres deux par deux à l’aide d’un tableau. Assez rapide à la main pour le champ de bataille, l’armée britannique l’a utilisé de la guerre des Boers à la Seconde Guerre mondiale.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>⚙️ La machine Enigma</h2><p class="details"><strong>Repère :</strong> Allemagne, années 1920–1945<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Machine à rotors qui change d’alphabet à chaque lettre frappée : des milliards de milliards de combinaisons possibles. Les forces allemandes l’ont utilisée partout, convaincues qu’elle était incassable. Des mathématiciens polonais, puis Bletchley Park, ont pourtant fini par la lire.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>🏰 Bletchley Park et Alan Turing</h2><p class="details"><strong>Repère :</strong> Angleterre, 1939–1945<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Dans un manoir de campagne, des milliers de mathématiciens, linguistes et opérateurs — dont Alan Turing et sa machine « Bombe » — déchiffrent Enigma et d’autres codes allemands. On estime que leur travail a raccourci la guerre de plusieurs années; le secret a été gardé jusqu’aux années 1970.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>🐟 La machine Lorenz et l’ordinateur Colossus</h2><p class="details"><strong>Repère :</strong> Angleterre, 1943–1944<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Pour lire les messages télégraphiques chiffrés par la machine Lorenz de l’état-major allemand, les Britanniques construisent Colossus, premier ordinateur électronique programmable. Un secret si bien gardé que son existence n’a été révélée que des décennies plus tard.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>💜 Le code Purple japonais</h2><p class="details"><strong>Repère :</strong> Japon, 1939–1945; cassé aux États-Unis en 1940<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Machine de chiffrement diplomatique japonaise, surnommée Purple par les Américains. L’équipe de William Friedman la casse avant même Pearl Harbor et lit les dépêches de Tokyo pendant toute la guerre, sous le nom de code MAGIC.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>🌊 Le code JN-25 et la bataille de Midway</h2><p class="details"><strong>Repère :</strong> Pacifique, 1942<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>En lisant une partie du code naval japonais JN-25, les déchiffreurs américains de Pearl Harbor devinent que l’objectif « AF » est l’atoll de Midway. L’embuscade tendue en juin 1942 coule quatre porte-avions japonais et renverse le cours de la guerre du Pacifique.</p></article>
+            <article class="carte" data-categorie="guerres"><h2>🦅 Les code talkers navajos</h2><p class="details"><strong>Repère :</strong> États-Unis, 1942–1945, Pacifique<br><strong>Famille :</strong> Les codes des guerres mondiales</p><p>Des Marines d’origine navajo transmettaient les ordres radio dans leur langue, doublée d’un vocabulaire militaire codé : un avion de chasse devenait un « colibri ». Les Japonais n’ont jamais percé ce code parlé, plus rapide que toutes les machines de l’époque.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>📖 Le manuscrit de Voynich</h2><p class="details"><strong>Repère :</strong> Europe, début du XVe siècle; conservé à Yale<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Livre illustré de plantes inconnues, d’étoiles et de baigneuses, écrit dans une écriture que personne n’a jamais su lire. Cryptogramme, langue perdue ou canular médiéval? Les meilleurs déchiffreurs du monde s’y sont cassé les dents depuis plus d’un siècle.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>💰 Les chiffres de Beale</h2><p class="details"><strong>Repère :</strong> Virginie, États-Unis, publiés en 1885<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Trois messages chiffrés censés indiquer l’emplacement d’un trésor d’or et d’argent enfoui en 1820. Le deuxième a été lu grâce à la Déclaration d’indépendance américaine; les deux autres, dont celui du lieu exact, résistent toujours — si le trésor existe.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>🎯 Les cryptogrammes du Zodiac</h2><p class="details"><strong>Repère :</strong> Californie, 1969<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Le tueur surnommé Zodiac envoyait aux journaux des messages chiffrés de symboles. Le plus long, le « 340 », n’a été déchiffré qu’en 2020 par trois passionnés; un autre, de 13 symboles, garde encore son secret, tout comme l’identité du criminel.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>🧩 Kryptos, la sculpture de la CIA</h2><p class="details"><strong>Repère :</strong> Langley, Virginie, 1990, Jim Sanborn<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Une grande plaque de cuivre percée de lettres chiffrées se dresse dans la cour du siège de la CIA. Trois des quatre passages ont été déchiffrés par des agents et des amateurs; le quatrième, de 97 caractères, résiste depuis plus de trente ans.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>📄 Le masque jetable et le projet Venona</h2><p class="details"><strong>Repère :</strong> XXe siècle; Venona, 1943–1980<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Le masque jetable, clé aussi longue que le message et utilisée une seule fois, est le seul chiffrement mathématiquement incassable. Quand les Soviétiques ont réutilisé des pages de clés, les Américains du projet Venona ont pu lire une partie de leurs messages d’espionnage.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>📻 Les stations de nombres</h2><p class="details"><strong>Repère :</strong> Ondes courtes, XXe–XXIe siècle<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Sur les ondes courtes, des voix énumèrent lentement des suites de chiffres, sans jamais s’identifier : des instructions chiffrées pour des espions, à décoder au masque jetable. Certaines stations émettent encore aujourd’hui, vestiges de la guerre froide.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>🎙️ Les messages personnels de Radio Londres</h2><p class="details"><strong>Repère :</strong> BBC, 1940–1944<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>« Les sanglots longs des violons de l’automne… » : la BBC diffusait des phrases en apparence absurdes, signaux convenus pour la Résistance française. L’une d’elles a annoncé le débarquement de Normandie aux réseaux, la veille du 6 juin 1944.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>🌹 Les poèmes-codes du SOE</h2><p class="details"><strong>Repère :</strong> Grande-Bretagne, 1941–1945<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Les agents parachutés en Europe occupée chiffraient leurs messages radio à l’aide d’un poème appris par cœur, dont les mots donnaient la clé. Leo Marks, jeune chef des codes du SOE, a ensuite remplacé les poèmes célèbres par des clés sur soie, plus sûres.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>🔍 Le point microscopique (microdot)</h2><p class="details"><strong>Repère :</strong> Espionnage, XXe siècle<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Un texte entier photographié et réduit à la taille d’un point final, collé sur une lettre banale. Utilisé par les services secrets allemands puis ceux de la guerre froide, le microdot cachait des plans et des listes sous le nez des censeurs.</p></article>
+            <article class="carte" data-categorie="enigmes"><h2>🖼️ La stéganographie, l’art de cacher le message</h2><p class="details"><strong>Repère :</strong> De l’Antiquité à l’image numérique<br><strong>Famille :</strong> Énigmes, espions et messages cachés</p><p>Plutôt que de rendre un message illisible, on le cache : encre invisible, texte sous une peinture, ou aujourd’hui bits dissimulés dans les pixels d’une photo. Le mot vient du grec « écriture couverte »; le destinataire seul sait où regarder.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🤝 L’échange de clés Diffie-Hellman</h2><p class="details"><strong>Repère :</strong> États-Unis, 1976<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Whitfield Diffie et Martin Hellman montrent comment deux inconnus peuvent créer un secret commun en pleine conversation publique, sans jamais l’échanger. Cette idée fonde la cryptographie à clé publique, base de la sécurité sur Internet.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🏦 Le DES, premier standard public</h2><p class="details"><strong>Repère :</strong> États-Unis, 1977<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Le Data Encryption Standard, adopté par le gouvernement américain, devient le premier algorithme de chiffrement publié et utilisé partout, des banques aux guichets automatiques. Sa clé de 56 bits a fini par être cassée par la force brute en 1998.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🔢 Le RSA</h2><p class="details"><strong>Repère :</strong> MIT, 1977, Rivest, Shamir et Adleman<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Trois chercheurs créent un système où la clé qui chiffre est publique et celle qui déchiffre reste secrète, grâce à la difficulté de factoriser de très grands nombres. Le RSA protège encore cartes bancaires, sites web et signatures numériques.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>✉️ PGP, le chiffrement pour tous</h2><p class="details"><strong>Repère :</strong> États-Unis, 1991, Phil Zimmermann<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Pretty Good Privacy met le chiffrement de niveau militaire entre les mains du public, pour le courriel. Poursuivi par son propre gouvernement au nom des lois sur l’exportation d’armes, Zimmermann est devenu un symbole de la vie privée numérique.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🔒 TLS et le petit cadenas du navigateur</h2><p class="details"><strong>Repère :</strong> Années 1990 à aujourd’hui<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Le protocole TLS chiffre la conversation entre votre navigateur et les sites web : c’est le cadenas et le « https » de la barre d’adresse. Il protège mots de passe, achats et opérations bancaires de centaines de millions de personnes chaque jour.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🛡️ L’AES, le standard mondial</h2><p class="details"><strong>Repère :</strong> Belgique, 1998; adopté en 2001<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Deux cryptographes belges, Joan Daemen et Vincent Rijmen, remportent le concours américain avec Rijndael, devenu l’Advanced Encryption Standard. L’AES chiffre aujourd’hui téléphones, disques durs, réseaux sans fil et secrets d’État.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>👣 Les fonctions de hachage (SHA)</h2><p class="details"><strong>Repère :</strong> NIST, années 1990–2000<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Une fonction de hachage transforme n’importe quel texte en empreinte unique, impossible à inverser : changez une virgule, l’empreinte change du tout au tout. La famille SHA sert aux mots de passe, aux signatures et à vérifier qu’un fichier n’a pas été modifié.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>📱 Le chiffrement de bout en bout</h2><p class="details"><strong>Repère :</strong> Signal et messageries, depuis 2013<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Avec le protocole Signal, seuls l’expéditeur et le destinataire peuvent lire les messages : même l’entreprise qui les transporte n’a pas la clé. WhatsApp, Signal et bien d’autres applications l’ont adopté pour des milliards d’utilisateurs.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>⛓️ Bitcoin et la chaîne de blocs</h2><p class="details"><strong>Repère :</strong> 2008–2009, Satoshi Nakamoto<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Bitcoin enchaîne les transactions dans un registre public, chaque bloc scellé par une empreinte SHA-256 calculée par des mineurs du monde entier. La cryptographie y remplace la banque : nul ne peut réécrire le passé sans refaire tout le travail.</p></article>
+            <article class="carte" data-categorie="modernes"><h2>🔮 La cryptographie post-quantique</h2><p class="details"><strong>Repère :</strong> NIST, premiers standards en 2024<br><strong>Famille :</strong> La cryptographie moderne et numérique</p><p>Un ordinateur quantique assez puissant casserait le RSA et Diffie-Hellman. Les mathématiciens préparent donc de nouveaux algorithmes, fondés sur d’autres problèmes difficiles, et les premiers standards post-quantiques ont été publiés en 2024.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏕️ Le Camp X</h2><p class="details"><strong>Repère :</strong> Whitby, Ontario, 1941–1944<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Ferme discrète au bord du lac Ontario où le Canada formait les agents secrets britanniques et américains : sabotage, radio, codes et parachutage. Plus de 500 agents y sont passés avant d’être envoyés en Europe occupée; le site est aujourd’hui un parc commémoratif.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪶 Les code talkers cris</h2><p class="details"><strong>Repère :</strong> Armée canadienne, 1942–1945<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Des soldats cris, recrutés notamment par Charles Tomkins, transmettaient les messages militaires en langue crie sur les champs de bataille d’Europe. L’allemand qui écoutait n’y comprenait rien; leur rôle, longtemps secret, n’a été honoré publiquement que des décennies plus tard.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🏛️ L’Examination Unit d’Ottawa</h2><p class="details"><strong>Repère :</strong> Ottawa, 1941–1945<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Premier bureau canadien de déchiffrement, créé en secret pendant la guerre avec l’aide du cryptologue américain Herbert Yardley. Ses équipes ont lu des codes de la France de Vichy, de l’Allemagne et du Japon depuis un immeuble discret de la capitale.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🎩 William Stephenson, « Intrepid »</h2><p class="details"><strong>Repère :</strong> Winnipeg, 1897–1989<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Canadien surnommé Intrepid, William Stephenson dirigeait depuis New York la coordination du renseignement britannique en Amérique du Nord et a fondé le Camp X. Son réseau a aidé à démasquer des espions et à rapprocher le Canada, la Grande-Bretagne et les États-Unis.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>📡 Le Centre de la sécurité des télécommunications (CST)</h2><p class="details"><strong>Repère :</strong> Ottawa, fondé en 1946<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Né après la guerre sous le nom de branche des communications du Conseil national de recherches, le CST est l’agence canadienne du renseignement d’origine électromagnétique. Il protège les communications du gouvernement et déchiffre celles des adversaires, en alliance avec les « Five Eyes ».</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🛡️ Le Centre canadien pour la cybersécurité</h2><p class="details"><strong>Repère :</strong> Ottawa, créé en 2018<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Branche du CST ouverte au public, le Centre conseille citoyens, entreprises et gouvernements contre les cyberattaques. Il publie des guides en français et en anglais pour protéger comptes, téléphones et réseaux, de Chicoutimi à Vancouver.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🔑 Certicom et les courbes elliptiques</h2><p class="details"><strong>Repère :</strong> Mississauga, Ontario, fondée en 1985<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Entreprise canadienne pionnière de la cryptographie à courbes elliptiques, qui offre une sécurité égale avec des clés beaucoup plus courtes. Ses brevets ont équipé cartes à puce et appareils mobiles; BlackBerry l’a rachetée en 2009.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>📱 BlackBerry et le courriel chiffré</h2><p class="details"><strong>Repère :</strong> Waterloo, Ontario, années 2000<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Les téléphones BlackBerry, conçus à Waterloo, chiffraient les courriels des gouvernements et des grandes entreprises du monde entier. Leur réputation de sécurité était telle que plusieurs pays ont exigé — ou interdit — l’accès à leurs serveurs.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚛️ La cryptographie quantique à Waterloo</h2><p class="details"><strong>Repère :</strong> Waterloo, Ontario, XXIe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>L’Institut d’informatique quantique de l’Université de Waterloo est un centre mondial de la recherche quantique, y compris les communications impossibles à écouter sans être détecté. Le Canada y prépare les réseaux sécurisés de demain.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚜️ Gilles Brassard, pionnier de la cryptographie quantique</h2><p class="details"><strong>Repère :</strong> Université de Montréal, protocole BB84 en 1984<br><strong>Famille :</strong> Le Québec, le Canada et les secrets d’ici</p><p>Le physicien montréalais Gilles Brassard, avec Charles Bennett, invente en 1984 le protocole BB84 : échanger une clé secrète grâce aux lois de la physique quantique, où toute écoute laisse une trace. Couronné du prix Wolf en 2018, il a fait du Québec une terre de cryptographie de pointe.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} cryptographie code secret histoire`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} cryptographie code secret histoire (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
