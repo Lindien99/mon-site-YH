@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Découvrez 50 objets d’artisanat d’art et savoir-faire d’exception menacés de disparition, de la poterie antique aux sculpteurs de Saint-Jean-Port-Joli et aux artisans du Québec.">
+    <title>50 objets d’artisanat d’art et savoir-faire d’exception menacés de disparition — Explorations intérieures &amp; Savoirs cachés — Collection Yvon H.</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --fond: #f5ead3;
+            --carte: #fdf6e3;
+            --texte: #2c1a0e;
+            --secondaire: #694321;
+            --or: #8a640a;
+            --bordure: #c9a97a;
+            --ombre: rgba(44, 26, 14, 0.12);
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --fond: #1a0d05;
+            --carte: #2b160a;
+            --texte: #f5ead3;
+            --secondaire: #e4c9a4;
+            --or: #e8c06a;
+            --bordure: #795b31;
+            --ombre: rgba(0, 0, 0, 0.35);
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--fond);
+            color: var(--texte);
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .conteneur {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        .navigation {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .retour, .theme-toggle, .filtre {
+            display: inline-block;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            padding: 0.65rem 1.1rem;
+            background: transparent;
+            color: var(--texte);
+            font: inherit;
+            font-size: 1rem;
+            text-decoration: none;
+        }
+
+        .theme-toggle, .filtre { cursor: pointer; }
+        .retour:hover, .theme-toggle:hover, .filtre:hover { background: var(--carte); }
+        .filtre[aria-pressed="true"] { background: var(--texte); color: var(--fond); }
+
+        .retour:focus-visible, .theme-toggle:focus-visible, .filtre:focus-visible {
+            outline: 3px solid var(--or);
+            outline-offset: 3px;
+        }
+
+        header {
+            max-width: 950px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+
+        .collection {
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0.75rem 0 1.25rem;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            line-height: 1.15;
+        }
+
+        .separateur {
+            width: 100px;
+            height: 2px;
+            margin: 0 auto 1.25rem;
+            background: var(--or);
+        }
+
+        .sous-titre {
+            margin: 0;
+            color: var(--secondaire);
+            font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+            font-style: italic;
+        }
+
+        .filtres {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 0 0 2rem;
+        }
+
+        .grille {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.5rem;
+        }
+
+        .carte {
+            padding: 1.75rem;
+            border: 1px solid var(--bordure);
+            border-radius: 6px;
+            background: var(--carte);
+            box-shadow: 0 4px 16px var(--ombre);
+        }
+
+        .carte[hidden] { display: none; }
+        .carte h2 { margin: 0 0 1rem; font-size: 1.35rem; line-height: 1.35; }
+        .carte p { margin: 0.5rem 0 0; font-size: 1.1rem; }
+        .details { color: var(--secondaire); }
+
+        .liens-recherche {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .lien-recherche {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0.6rem 1rem;
+            border: 1px solid var(--or);
+            border-radius: 999px;
+            color: var(--or);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .lien-recherche:hover { background: var(--fond); }
+        .lien-recherche:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+        .bulle-aide {
+            position: sticky;
+            top: 0.5rem;
+            z-index: 100;
+            width: fit-content;
+            max-width: 100%;
+            margin: 1rem auto 0;
+            padding: 0.6rem 1rem;
+            border: 2px solid #8a640a;
+            border-radius: 14px;
+            background: #ffe9a6;
+            color: #2c1a0e;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-align: center;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        /* Grand écran : fixée en haut au centre, entre les deux boutons */
+        @media (min-width: 1100px) {
+            .bulle-aide {
+                position: fixed;
+                top: 0.75rem;
+                left: 50%;
+                transform: translateX(-50%);
+                max-width: 440px;
+                margin: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteneur { padding: 1.25rem 1rem 3rem; }
+            header { margin: 2.5rem auto; }
+        }
+
+        /* Tuiles Gris perle (Programme-Couleurs) */
+        .carte { background: #E2E6E9; color: #24303a; border-color: #a8b4bc; }
+        a.carte, a.carte:hover, a.carte:visited, a.carte:focus-visible { color: #24303a; }
+        .carte h2 { color: #24303a; }
+        .carte .details { color: #4a5a66; }
+        .carte .avenir { color: #24303a; }
+        .carte .lien-recherche { background: #24303a; border-color: #24303a; color: #E2E6E9; }
+        .carte .lien-recherche:hover { background: #35444f; }
+        .carte .lien-recherche:focus-visible { outline-color: #24303a; }
+    </style>
+</head>
+<body>
+    <div class="conteneur">
+        <nav class="navigation" aria-label="Navigation de la page">
+            <a class="retour" href="index.html">← Retour à Explorations intérieures &amp; Savoirs cachés</a>
+            <button class="theme-toggle" id="themeToggle" type="button">Écran sombre</button>
+        </nav>
+
+        <p class="bulle-aide" role="note">💡 Ctrl + W pour fermer l’onglet Google ou Images et revenir ici</p>
+
+        <header>
+            <p class="collection">Collection Yvon H.</p>
+            <h1>50 objets d’artisanat d’art et savoir-faire d’exception menacés de disparition</h1>
+            <div class="separateur" aria-hidden="true"></div>
+            <p class="sous-titre">Des mains qui savent, des gestes qui se perdent — et ceux qui les gardent vivants</p>
+        </header>
+
+        <div class="filtres" role="group" aria-label="Filtrer l’artisanat d’art par famille">
+            <button class="filtre" type="button" data-filtre="toutes" aria-pressed="true">Toutes</button>
+            <button class="filtre" type="button" data-filtre="anciens" aria-pressed="false">Les savoir-faire des civilisations anciennes</button>
+            <button class="filtre" type="button" data-filtre="europe" aria-pressed="false">Les métiers d’art d’Europe</button>
+            <button class="filtre" type="button" data-filtre="textile" aria-pressed="false">Textiles, broderies et dentelles du monde</button>
+            <button class="filtre" type="button" data-filtre="rares" aria-pressed="false">Les gestes rares et fragiles</button>
+            <button class="filtre" type="button" data-filtre="quebec" aria-pressed="false">Le Québec, le Canada et les artisans d’ici</button>
+        </div>
+
+        <main class="grille" aria-label="Objets d’artisanat d’art et savoir-faire d’exception">
+            <article class="carte" data-categorie="anciens"><h2>🏺 La poterie au tour</h2><p class="details"><strong>Repère :</strong> Mésopotamie et Égypte, il y a plus de 5 000 ans<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>Le tour de potier transforme une motte d’argile en vase en quelques minutes, entre les mains qui sentent l’épaisseur sans la mesurer. Ce geste millénaire survit dans les ateliers, mais les fours industriels ont remplacé presque partout la cuisson artisanale.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🔥 Le soufflage du verre</h2><p class="details"><strong>Repère :</strong> Syrie romaine, Ier siècle av. J.-C.<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>Avec une canne creuse, le verrier cueille le verre en fusion, le souffle comme une bulle et le façonne aux outils mouillés. Murano, en Italie, garde ce savoir depuis des siècles, transmis de père en fils dans la chaleur des fours.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🥉 La fonte du bronze à la cire perdue</h2><p class="details"><strong>Repère :</strong> Chine et Grèce antiques<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>Le sculpteur modèle la pièce en cire, l’enrobe de terre, fait fondre la cire et coule le bronze dans le vide laissé. Chaque fonte est unique et le moule est détruit : la statue ne peut naître qu’une fois.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🪵 La marqueterie de bois</h2><p class="details"><strong>Repère :</strong> Égypte ancienne, puis Europe du XVIIe siècle<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>De fines feuilles de bois précieux, découpées à la scie fine, composent des images comme une peinture. André-Charles Boulle en a fait la gloire des meubles de Versailles; aujourd’hui, quelques ébénistes seulement perpétuent ce puzzle de patience.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🧱 La mosaïque de pierre et de verre</h2><p class="details"><strong>Repère :</strong> Rome et Byzance antiques<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>Des milliers de petits cubes, les tesselles, posés un à un dans le mortier, dessinent des images qui traversent les millénaires. Ravenne conserve les plus belles; les ateliers de restauration peinent à former la relève.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>⚒️ La dinanderie du cuivre</h2><p class="details"><strong>Repère :</strong> Moyen-Orient et Europe médiévale<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>Le dinandier martèle une feuille de cuivre ou de laiton jusqu’à lui donner forme de chaudron, de plateau ou de lampe, sans soudure. Le bruit des marteaux rythmait autrefois les souks et les rues des artisans.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🪨 La taille de la pierre</h2><p class="details"><strong>Repère :</strong> Cathédrales d’Europe, XIIe–XVe siècle<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>Les tailleurs de pierre des cathédrales signaient leurs blocs d’une marque personnelle, pour être payés à la pièce. Compagnons du devoir, ils transmettent encore l’art de lire la pierre et de la fendre au ciseau.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🧶 Le tissage sur métier traditionnel</h2><p class="details"><strong>Repère :</strong> Andes, Afrique et Asie, depuis des millénaires<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>Fil par fil, la tisserande croise chaîne et trame pour faire naître motifs et histoires. Au Pérou, certaines étoffes anciennes comptent plus de fils au centimètre que les tissus industriels d’aujourd’hui.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🎨 La laque urushi du Japon</h2><p class="details"><strong>Repère :</strong> Japon, depuis plus de 7 000 ans<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>La sève de l’arbre à laque, appliquée en couches minces et polie des mois durant, donne un noir profond presque éternel. Un bol laqué peut demander plus d’un an de travail et résister des siècles.</p></article>
+            <article class="carte" data-categorie="anciens"><h2>🏮 Le papier fait main</h2><p class="details"><strong>Repère :</strong> Chine, inventé vers l’an 105<br><strong>Famille :</strong> Les savoir-faire des civilisations anciennes</p><p>Écorce, chiffons et eau, tamisés feuille par feuille : le papier de Cai Lun a conquis le monde. Au Japon, le washi fait main, souple et résistant, est inscrit au patrimoine de l’UNESCO.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🪡 La dentelle aux fuseaux</h2><p class="details"><strong>Repère :</strong> Bruges et Alençon, XVIIe siècle<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Des dizaines de fuseaux dansent entre les doigts pour croiser des fils fins comme des cheveux. Un centimètre de dentelle d’Alençon peut demander des heures; l’UNESCO protège ce savoir-faire des dentellières.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🧵 La tapisserie d’Aubusson</h2><p class="details"><strong>Repère :</strong> Aubusson, France, depuis le XVe siècle<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Le lissier travaille à l’envers, guidé par un carton grandeur nature, en nouant la laine fil à fil. Les tapisseries d’Aubusson racontent des histoires sur les murs des châteaux depuis plus de cinq siècles.</p></article>
+            <article class="carte" data-categorie="europe"><h2>⌚ L’horlogerie mécanique suisse</h2><p class="details"><strong>Repère :</strong> Genève et vallée de Joux, XVIIIe siècle<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Roues minuscules, ressorts et vis assemblés à la loupe : une montre mécanique peut compter des centaines de pièces. Les maîtres horlogers se comptent désormais par centaines, gardiens d’un art que le quartz a failli éteindre.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🎻 La lutherie de Crémone</h2><p class="details"><strong>Repère :</strong> Crémone, Italie, XVIIe–XVIIIe siècle<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Stradivarius et Guarneri ont sculpté des violons dont le son reste inégalé trois siècles plus tard. Le choix du bois, le vernis secret et la courbure de la voûte font de chaque instrument une œuvre unique.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🔔 La fonte des cloches</h2><p class="details"><strong>Repère :</strong> Europe, depuis le Moyen Âge<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Le fondeur de cloches calcule le profil au millimètre : la forme décide des notes que la cloche chantera. Il ne reste qu’une poignée de fonderies en Europe pour couler ces voix de bronze.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🪟 Le vitrail des cathédrales</h2><p class="details"><strong>Repère :</strong> Chartres, France, XIIe–XIIIe siècle<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Verre coloré dans la masse, plomb et grisaille peinte : le maître verrier compose avec la lumière du soleil. Restaurer les vitraux de Chartres demande les mêmes gestes qu’il y a huit cents ans.</p></article>
+            <article class="carte" data-categorie="europe"><h2>📚 La reliure d’art</h2><p class="details"><strong>Repère :</strong> Paris et Londres, XVIIIe siècle<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Cuir plein, dorure au fer chaud, tranche dorée : le relieur habille le livre comme un trésor. Les ateliers de reliure traditionnelle se raréfient, mais les bibliophiles les font vivre.</p></article>
+            <article class="carte" data-categorie="europe"><h2>✒️ La calligraphie à la plume</h2><p class="details"><strong>Repère :</strong> Europe et monde arabe, Moyen Âge<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>La plume d’oie ou le calame de roseau dansent sur le papier, pleins et déliés au rythme de la main. La calligraphie arabe, art majeur de l’islam, orne mosquées et manuscrits depuis des siècles.</p></article>
+            <article class="carte" data-categorie="europe"><h2>🧤 La ganterie de Millau</h2><p class="details"><strong>Repère :</strong> Millau, France, depuis le Moyen Âge<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Couper, coudre et former un gant de peau d’agneau demande une trentaine d’opérations, dont certaines à la main seulement. Millau, capitale du gant, ne compte plus que quelques ateliers.</p></article>
+            <article class="carte" data-categorie="europe"><h2>👒 La chapellerie en feutre</h2><p class="details"><strong>Repère :</strong> Europe, XIXe siècle<br><strong>Famille :</strong> Les métiers d’art d’Europe</p><p>Le feutre de poil de lapin est formé à la vapeur sur des moules en bois, puis bichonné à la main. Le modiste qui sculpte un chapeau unique perpétue un métier que la mode industrielle a presque effacé.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🧣 Le cachemire tissé main du Cachemire</h2><p class="details"><strong>Repère :</strong> Cachemire, Inde, depuis des siècles<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Le duvet des chèvres des hauts plateaux, filé et tissé à la main, donne des châles d’une douceur légendaire, brodés des mois durant. Les copies industrielles menacent les tisserands des vallées himalayennes.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🌸 Le kimono tissé et teint du Japon</h2><p class="details"><strong>Repère :</strong> Kyoto, Japon, époque Edo<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Un kimono de cérémonie peut réunir tissage, teinture à réserve et broderie d’or, œuvre de plusieurs artisans pendant des mois. Le Nishijin de Kyoto reste le quartier de ces étoffes somptueuses.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🧶 Le kilim et le tapis noué d’Anatolie</h2><p class="details"><strong>Repère :</strong> Turquie et Perse, depuis des siècles<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Chaque nœud du tapis est noué à la main, parfois des millions pour une grande pièce, et les motifs racontent la vie de la tisserande. Un tapis persan fin est un tableau que l’on foule aux pieds.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🪢 Le macramé et la passementerie</h2><p class="details"><strong>Repère :</strong> Europe et Amérique du Sud<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Nœuds, franges, glands et galons cousus main ornaient uniformes et rideaux des palais. La passementerie parisienne survit grâce au théâtre, au cinéma et à la haute couture.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🎀 La broderie d’or des uniformes</h2><p class="details"><strong>Repère :</strong> France et Angleterre, XVIIIe siècle<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Le fil d’or, enroulé autour d’une âme de soie, est cousu en relief sur velours. Broder une épaulette ou une manchette d’académicien demande des semaines de gestes précis.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🧵 Le batik d’Indonésie</h2><p class="details"><strong>Repère :</strong> Java, Indonésie, patrimoine UNESCO<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>La cire chaude dessine les motifs, la teinture colore le reste, puis la cire fond et révèle le dessin. Chaque batik fait main est unique; l’UNESCO reconnaît ce savoir depuis 2009.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🌿 La teinture à l’indigo naturel</h2><p class="details"><strong>Repère :</strong> Afrique de l’Ouest et Japon<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Les feuilles d’indigotier fermentent dans de grandes cuves où le tissu, d’abord jaune verdâtre, devient bleu profond au contact de l’air. Le bleu indigo traditionnel demande patience et odorat exercé.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🪡 La broderie au point de croix</h2><p class="details"><strong>Repère :</strong> Europe et Ukraine, tradition paysanne<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Petites croix comptées sur la toile, motifs de fleurs et d’oiseaux transmis de mère en fille. La vyshyvanka ukrainienne, chemise brodée, est devenue un symbole d’identité porté fièrement.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🧥 Le tweed tissé main des Hébrides</h2><p class="details"><strong>Repère :</strong> Îles Hébrides, Écosse<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Le Harris Tweed doit, par la loi, être tissé à la main par les insulaires dans leurs maisons, avec la laine des moutons d’Écosse. C’est le seul tissu au monde protégé par une loi du Parlement.</p></article>
+            <article class="carte" data-categorie="textile"><h2>🎎 La soie sauvage et le tissage ikat</h2><p class="details"><strong>Repère :</strong> Asie centrale et Indonésie<br><strong>Famille :</strong> Textiles, broderies et dentelles du monde</p><p>Dans l’ikat, les fils sont teints avant le tissage, ligaturés par endroits, si bien que le motif naît flou et vibrant dans l’étoffe. Préparer un ikat demande des semaines de calculs et de nœuds.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🪶 La plumasserie</h2><p class="details"><strong>Repère :</strong> Paris, XIXe siècle<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Plumes d’autruche, de faisan ou de héron, teintes, frisées et montées une à une pour les chapeaux et les costumes de scène. Il ne reste à Paris qu’une poignée de plumassiers, fournisseurs du Moulin Rouge.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🌂 La fabrication de parapluies artisanaux</h2><p class="details"><strong>Repère :</strong> France et Italie<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Manche en bois courbé à la vapeur, baleines montées main, toile cousue : le parapluie d’artisan se répare et dure des décennies. Les parapluies jetables ont presque tué ce métier.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🕯️ La cire perdue des bronziers d’art</h2><p class="details"><strong>Repère :</strong> Paris, ateliers du XIXe siècle<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Sculpteurs et fondeurs travaillent ensemble : Rodin confiait ses plâtres aux fondeurs parisiens, qui en tiraient des bronzes numérotés. Ces ateliers, bruyants et chauds, disparaissent un à un des villes.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🪚 L’ébénisterie d’art et le placage</h2><p class="details"><strong>Repère :</strong> Paris, faubourg Saint-Antoine<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>L’ébéniste plaque des bois précieux sur un bâti, ajuste des tiroirs au dixième de millimètre et polit au tampon. Le faubourg Saint-Antoine, quartier des meubles depuis Louis XIV, garde quelques ateliers.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🔨 La ferronnerie d’art</h2><p class="details"><strong>Repère :</strong> Europe, grilles et rampes des palais<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Le fer chauffé au rouge se tord, se soude et s’enroule sous le marteau du ferronnier. Les grilles de Versailles témoignent d’un art que seuls quelques forgerons pratiquent encore à ce niveau.</p></article>
+            <article class="carte" data-categorie="rares"><h2>💎 La taille des pierres précieuses</h2><p class="details"><strong>Repère :</strong> Idar-Oberstein, Allemagne, et Jaipur, Inde<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Le lapidaire taille le diamant, l’émeraude ou l’agate facette par facette, à l’œil et au toucher. Un mauvais coup peut briser une pierre de grande valeur : le geste ne pardonne pas.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🖌️ La dorure à la feuille d’or</h2><p class="details"><strong>Repère :</strong> Ateliers de restauration, Europe<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Des feuilles d’or si minces qu’un souffle les emporte, posées au pinceau sur l’assiette de colle. Doreurs sur bois redonnent vie aux cadres anciens et aux retables des églises.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🎭 La fabrication de masques de théâtre</h2><p class="details"><strong>Repère :</strong> Venise et Bali<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Papier mâché, cuir bouilli ou bois léger, le masque naît d’un moule et d’une main qui connaît les expressions. À Venise, les masques du carnaval se font encore dans de petits ateliers.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🪗 La fabrication d’accordéons</h2><p class="details"><strong>Repère :</strong> Castelfidardo, Italie<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Anches d’acier, soufflet de carton et de cuir, boutons de nacre : un accordéon compte des milliers de pièces assemblées à la main. Castelfidardo, sa capitale, a vu fermer la plupart de ses fabriques.</p></article>
+            <article class="carte" data-categorie="rares"><h2>🧸 Les ours en peluche cousus main</h2><p class="details"><strong>Repère :</strong> Allemagne, Steiff, depuis 1880<br><strong>Famille :</strong> Les gestes rares et fragiles</p><p>Margarete Steiff a cousu le premier ours articulé, en mohair, avec son bouton à l’oreille. Les ours cousus main, rembourrés de laine de bois, sont devenus des pièces de collection recherchées.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪵 La sculpture sur bois de Saint-Jean-Port-Joli</h2><p class="details"><strong>Repère :</strong> Saint-Jean-Port-Joli, Québec, depuis 1930<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Les frères Bourgault y ont fondé une école de sculpture sur bois qui a fait la renommée du village. Habitants, animaux et scènes de la vie d’autrefois naissent sous le couteau des sculpteurs, de génération en génération.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧣 La ceinture fléchée</h2><p class="details"><strong>Repère :</strong> Québec, XIXe siècle, voyageurs et Métis<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Tissée aux doigts, sans métier, la ceinture fléchée aux motifs en flèches et en éclairs servait de ceinture, de corde et de porte-monnaie aux voyageurs. Elle est un emblème du patrimoine québécois et métis.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧶 Le fléché et le catalogne</h2><p class="details"><strong>Repère :</strong> Québec, artisanat domestique d’autrefois<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Le catalogne, tissé avec des retailles de tissu, couvrait les planchers des maisons canadiennes-françaises. Le fléché, tissage aux doigts des ceintures et des jarretières, survit grâce à des artisanes passionnées.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🪟 Le verre soufflé et taillé d’ici</h2><p class="details"><strong>Repère :</strong> Québec, ateliers contemporains<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Verriers québécois soufflent vases et pièces uniques, dans la lignée des verreries d’autrefois. Leurs ateliers, ouverts aux visiteurs, montrent la canne, le four et la magie du verre en fusion.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧺 La vannerie de frêne noir</h2><p class="details"><strong>Repère :</strong> Communautés autochtones du Québec et des Maritimes<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>L’écorce du frêne noir, battue pour en détacher les éclisses, se tresse en paniers souples et solides. Ce savoir wabanaki, transmis par les aînés, dépend d’arbres menacés par un insecte ravageur.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🛶 La construction de canots d’écorce</h2><p class="details"><strong>Repère :</strong> Premières Nations et voyageurs du Canada<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Écorce de bouleau cousue aux racines d’épinette, membrures de cèdre, gomme de sapin pour étancher : le canot d’écorce a porté l’exploration du continent. Quelques constructeurs autochtones et artisans le font encore naître.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧤 Les mocassins et le perlage autochtone</h2><p class="details"><strong>Repère :</strong> Communautés des Premières Nations du Canada<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Peau tannée, broderie de perles de verre ou de piquants de porc-épic teints : chaque motif porte une histoire et une appartenance. Le perlage, art de patience, se transmet dans les familles et les cercles culturels.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⛪ La sculpture et la dorure des églises du Québec</h2><p class="details"><strong>Repère :</strong> Québec, XVIIIe–XIXe siècle<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Les sculpteurs canadiens, comme les Baillairgé, ont orné retables, chaires et statues de bois doré dans les églises paroissiales. Restaurer ces trésors demande les gestes mêmes de leurs créateurs.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>🧀 Les fromages fermiers au lait cru</h2><p class="details"><strong>Repère :</strong> Québec, fromageries artisanales<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Fromagers québécois affinent meules et pâtes molles selon des recettes héritées et inventées, au lait des fermes voisines. Leur savoir-faire a fait du Québec une terre de fromages réputée en Amérique du Nord.</p></article>
+            <article class="carte" data-categorie="quebec"><h2>⚜️ Les artisans du Québec d’aujourd’hui</h2><p class="details"><strong>Repère :</strong> Québec, XXIe siècle, Conseil des métiers d’art<br><strong>Famille :</strong> Le Québec, le Canada et les artisans d’ici</p><p>Verriers, céramistes, joailliers, ébénistes et tisserandes du Québec exposent leurs pièces uniques dans les salons des métiers d’art. Acheter une pièce faite ici, c’est garder vivant un savoir que nulle machine ne remplace.</p></article>
+        </main>
+    </div>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        function appliquerTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            themeToggle.textContent = theme === 'dark' ? '☀️ Écran clair' : '🌙 Écran sombre';
+        }
+
+        const themeEnregistre = localStorage.getItem('theme-encyclopedie');
+        const themeInitial = themeEnregistre === 'light' || themeEnregistre === 'dark'
+            ? themeEnregistre
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        appliquerTheme(themeInitial);
+
+        themeToggle.addEventListener('click', () => {
+            const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            localStorage.setItem('theme-encyclopedie', theme);
+            appliquerTheme(theme);
+        });
+
+        const filtres = document.querySelectorAll('.filtre');
+        const cartes = document.querySelectorAll('.carte');
+
+        cartes.forEach(carte => {
+            const titre = carte.querySelector('h2').textContent.trim();
+            const nom = titre.slice(titre.indexOf(' ') + 1);
+            const recherche = encodeURIComponent(`${nom} artisanat d’art savoir-faire métier`);
+            const liens = document.createElement('div');
+            liens.className = 'liens-recherche';
+
+            [
+                { texte: '🔎 Google', url: `https://www.google.com/search?q=${recherche}` },
+                { texte: '🖼️ Images', url: `https://www.google.com/search?q=${recherche}&tbm=isch` }
+            ].forEach(({ texte, url }) => {
+                const lien = document.createElement('a');
+                lien.className = 'lien-recherche';
+                lien.href = url;
+                lien.target = '_blank';
+                lien.rel = 'noopener';
+                lien.textContent = texte;
+                lien.setAttribute('aria-label', `${texte} : ${nom} artisanat d’art savoir-faire métier (nouvel onglet)`);
+                liens.appendChild(lien);
+            });
+
+            carte.appendChild(liens);
+        });
+
+        filtres.forEach(filtre => {
+            filtre.addEventListener('click', () => {
+                filtres.forEach(bouton => bouton.setAttribute('aria-pressed', bouton === filtre ? 'true' : 'false'));
+                cartes.forEach(carte => {
+                    carte.hidden = filtre.dataset.filtre !== 'toutes' && carte.dataset.categorie !== filtre.dataset.filtre;
+                });
+            });
+        });
+    </script>
+</body>
+</html>
